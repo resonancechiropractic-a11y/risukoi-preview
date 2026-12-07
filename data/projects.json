@@ -13,7 +13,7 @@
           "label": "完成版（Google Flow + キャラ別音声）",
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
-          "file": "videos/docs_videos_risukoi-ep01.mp4",
+          "videoPath": "videos/docs_videos_risukoi-ep01.mp4",
           "sizeMB": 7.96
         }
       ],
