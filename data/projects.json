@@ -1,0 +1,47 @@
+{
+  "projects": [
+    {
+      "id": "sample-rainy-kitten",
+      "title": "【サンプル】雨の日に傘を分け合う子猫と子犬",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "サンプル表示",
+      "updatedAt": "2026-12-07",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "A案：元気な子猫ボイス",
+          "recommended": true,
+          "voiceType": "明るい・テンポ良め",
+          "duration": "0:18",
+          "fileSizeMb": null,
+          "codec": "MP4 / H.264（15MB未満予定）",
+          "videoPath": "",
+          "note": "声のトーンが高めで子どもや動物キャラにぴったり。複数案をタブで切り替えて見比べられます。"
+        },
+        {
+          "id": "ver-b",
+          "label": "B案：やさしいナレーション",
+          "recommended": false,
+          "voiceType": "落ち着いた・癒やし系",
+          "duration": "0:20",
+          "fileSizeMb": null,
+          "codec": "MP4 / H.264（15MB未満予定）",
+          "videoPath": "",
+          "note": "夜にほっこり見たい方向けのゆっくりテンポ版です。実際の動画を登録するとここで再生比較できます。"
+        }
+      ],
+      "sns": {
+        "caption": "雨宿りしていた子犬に、小さな葉っぱの傘をそっと差し出す子猫。\n今日もやさしい時間が流れますように。",
+        "hashtags": "#動物アニメ #ショートアニメ #子猫 #子犬 #癒やし動画"
+      },
+      "checks": [
+        { "ok": true, "label": "字幕が動物の顔や表情に被っていない" },
+        { "ok": true, "label": "音声の誤読・末尾の音切れなし（余白0.4秒）" },
+        { "ok": true, "label": "スマホ向け縦長（9:16）で仕上げ" },
+        { "ok": false, "label": "実動画ファイル（15MB未満 MP4/H.264）を配置すると再生・保存ボタンが有効になります" }
+      ],
+      "memo": "これは試写室の使い方を試すためのサンプル表示です。最初の動画ができたら差し替え・削除できます。"
+    }
+  ]
+}

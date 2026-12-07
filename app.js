@@ -1,0 +1,373 @@
+(() => {
+  const projectListEl = document.getElementById("project-list");
+  const projectCountEl = document.getElementById("project-count");
+  const detailEl = document.getElementById("project-detail");
+  const toastEl = document.getElementById("toast");
+
+  let projects = [];
+  let activeProjectIndex = 0;
+  let activeVariantIndex = 0;
+  let toastTimer = null;
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2600);
+  }
+
+  async function copyText(text, label) {
+    if (!text) {
+      showToast("コピーする内容がありません");
+      return;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      showToast(`${label}をコピーしました`);
+    } catch (err) {
+      showToast("コピーに失敗しました。手動で選択してコピーしてください");
+    }
+  }
+
+  async function shareVideoToCameraRoll(variant, projectTitle, buttonEl) {
+    if (!variant || !variant.videoPath) {
+      showToast("まだ動画ファイルが登録されていません");
+      return;
+    }
+
+    if (!navigator.share) {
+      showToast("このブラウザは共有保存に非対応です。『直接ダウンロード』をご利用ください");
+      return;
+    }
+
+    const originalText = buttonEl.textContent;
+    buttonEl.disabled = true;
+    buttonEl.textContent = "動画を準備中...";
+
+    try {
+      const response = await fetch(variant.videoPath);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const blob = await response.blob();
+      const fileName = variant.videoPath.split("/").pop() || "animal-anime.mp4";
+      const file = new File([blob], fileName, { type: "video/mp4" });
+
+      if (navigator.canShare && !navigator.canShare({ files: [file] })) {
+        showToast("ファイル共有に非対応のため、下の『直接ダウンロード』をご利用ください");
+        return;
+      }
+
+      await navigator.share({
+        files: [file],
+        title: `${projectTitle}（${variant.label}）`,
+        text: "スマホ試写室からの動画ファイル"
+      });
+      showToast("共有メニューを開きました（『ビデオを保存』でカメラロールに入ります）");
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        showToast("共有をキャンセルしました");
+      } else {
+        showToast("共有の準備に失敗しました。『直接ダウンロード』をお試しください");
+      }
+    } finally {
+      buttonEl.disabled = false;
+      buttonEl.textContent = originalText;
+    }
+  }
+
+  function createEl(tag, className, textContent) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (typeof textContent === "string") el.textContent = textContent;
+    return el;
+  }
+
+  function renderProjectList() {
+    projectListEl.innerHTML = "";
+    projectCountEl.textContent = `${projects.length}件`;
+
+    projects.forEach((project, idx) => {
+      const btn = createEl("button", "project-item");
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", idx === activeProjectIndex ? "true" : "false");
+      if (idx === activeProjectIndex) btn.classList.add("is-active");
+
+      const meta = createEl("div", "project-item-meta");
+      meta.appendChild(createEl("span", "", project.updatedAt || ""));
+
+      const status = createEl("span", "status-badge", project.status || "準備中");
+      if (project.status === "公開OK" || project.status === "完成") {
+        status.classList.add("is-ready");
+      }
+      meta.appendChild(status);
+
+      const title = createEl("p", "project-item-title", project.title || "無題の動画");
+      const variantCount = Array.isArray(project.variants) ? project.variants.length : 0;
+      const sub = createEl(
+        "p",
+        "project-item-sub",
+        `${project.aspectRatio || "9:16"} ・ ${variantCount}パターン`
+      );
+
+      btn.appendChild(meta);
+      btn.appendChild(title);
+      btn.appendChild(sub);
+
+      btn.addEventListener("click", () => {
+        activeProjectIndex = idx;
+        activeVariantIndex = 0;
+        renderProjectList();
+        renderDetail();
+      });
+
+      projectListEl.appendChild(btn);
+    });
+  }
+
+  function renderDetail() {
+    detailEl.innerHTML = "";
+    const project = projects[activeProjectIndex];
+    if (!project) {
+      const empty = createEl("div", "empty-state");
+      empty.appendChild(createEl("p", "", "まだ作品が登録されていません。"));
+      detailEl.appendChild(empty);
+      return;
+    }
+
+    const variants = Array.isArray(project.variants) ? project.variants : [];
+    const currentVariant = variants[activeVariantIndex] || variants[0] || null;
+
+    // 1. 作品ヘッダーカード
+    const headerCard = createEl("div", "panel detail-header-card");
+    const titleRow = createEl("div", "detail-title-row");
+    titleRow.appendChild(createEl("h2", "detail-title", project.title || "無題の動画"));
+
+    const statusBadge = createEl("span", "status-badge", project.status || "準備中");
+    if (project.status === "公開OK" || project.status === "完成") {
+      statusBadge.classList.add("is-ready");
+    }
+    titleRow.appendChild(statusBadge);
+    headerCard.appendChild(titleRow);
+
+    const tagRow = createEl("div", "tag-row");
+    if (project.genre) tagRow.appendChild(createEl("span", "info-pill", project.genre));
+    if (project.aspectRatio) tagRow.appendChild(createEl("span", "info-pill", `比率: ${project.aspectRatio}`));
+    if (project.updatedAt) tagRow.appendChild(createEl("span", "info-pill", `更新: ${project.updatedAt}`));
+    headerCard.appendChild(tagRow);
+    detailEl.appendChild(headerCard);
+
+    // 2. 動画プレーヤー＆複数案比較カード
+    const playerCard = createEl("div", "panel");
+    const playerHeader = createEl("div", "panel-header");
+    playerHeader.appendChild(createEl("h2", "", "動画プレビュー＆複数案比較"));
+    playerCard.appendChild(playerHeader);
+
+    if (variants.length > 0) {
+      const tabContainer = createEl("div", "variant-tabs");
+      tabContainer.setAttribute("role", "tablist");
+
+      variants.forEach((variant, vIdx) => {
+        const tab = createEl("button", "variant-tab");
+        tab.type = "button";
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", vIdx === activeVariantIndex ? "true" : "false");
+        if (vIdx === activeVariantIndex) tab.classList.add("is-active");
+
+        tab.appendChild(document.createTextNode(variant.label || `案${vIdx + 1}`));
+        if (variant.recommended) {
+          tab.appendChild(createEl("span", "recommended-dot", "おすすめ"));
+        }
+
+        tab.addEventListener("click", () => {
+          activeVariantIndex = vIdx;
+          renderDetail();
+        });
+        tabContainer.appendChild(tab);
+      });
+      playerCard.appendChild(tabContainer);
+    }
+
+    const isLandscape = (project.aspectRatio || "").includes("16:9");
+    const stage = createEl("div", `video-stage ${isLandscape ? "is-landscape" : "is-portrait"}`);
+
+    if (currentVariant && currentVariant.videoPath) {
+      const video = document.createElement("video");
+      video.src = currentVariant.videoPath;
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.preload = "metadata";
+      stage.appendChild(video);
+    } else {
+      const ph = createEl("div", "video-placeholder");
+      ph.appendChild(createEl("strong", "", "動画ファイル未登録（プレビュー待機中）"));
+      ph.appendChild(
+        createEl(
+          "p",
+          "",
+          "CapCutで書き出したMP4を最適化スクリプトに通すと、ここに動画が表示されます。"
+        )
+      );
+      stage.appendChild(ph);
+    }
+    playerCard.appendChild(stage);
+
+    if (currentVariant) {
+      const specs = createEl("div", "variant-specs");
+      if (currentVariant.voiceType) specs.appendChild(createEl("span", "spec-chip", `声・演出: ${currentVariant.voiceType}`));
+      if (currentVariant.duration) specs.appendChild(createEl("span", "spec-chip", `尺: ${currentVariant.duration}`));
+      if (currentVariant.fileSizeMb !== undefined && currentVariant.fileSizeMb !== null) {
+        specs.appendChild(createEl("span", "spec-chip", `容量: ${currentVariant.fileSizeMb} MB`));
+      }
+      if (currentVariant.codec) specs.appendChild(createEl("span", "spec-chip", `形式: ${currentVariant.codec}`));
+      playerCard.appendChild(specs);
+
+      if (currentVariant.note) {
+        playerCard.appendChild(createEl("p", "variant-note", currentVariant.note));
+      }
+
+      const actionGrid = createEl("div", "action-grid");
+
+      const shareBtn = createEl("button", "btn btn-primary", "カメラロールに保存（共有）");
+      shareBtn.type = "button";
+      shareBtn.disabled = !currentVariant.videoPath;
+      shareBtn.addEventListener("click", () => {
+        shareVideoToCameraRoll(currentVariant, project.title || "動画", shareBtn);
+      });
+      actionGrid.appendChild(shareBtn);
+
+      if (currentVariant.videoPath) {
+        const dlLink = createEl("a", "btn btn-secondary", "直接ダウンロード（MP4）");
+        dlLink.href = currentVariant.videoPath;
+        dlLink.download = currentVariant.videoPath.split("/").pop() || "video.mp4";
+        actionGrid.appendChild(dlLink);
+      } else {
+        const dlBtn = createEl("button", "btn btn-secondary", "直接ダウンロード（MP4）");
+        dlBtn.type = "button";
+        dlBtn.disabled = true;
+        actionGrid.appendChild(dlBtn);
+      }
+
+      playerCard.appendChild(actionGrid);
+      playerCard.appendChild(
+        createEl(
+          "p",
+          "share-hint",
+          "iPhone/Androidでは「カメラロールに保存（共有）」から『ビデオを保存』を選ぶと写真アプリに入ります。"
+        )
+      );
+    }
+    detailEl.appendChild(playerCard);
+
+    // 3. SNS投稿文＆ハッシュタグ 1タップコピーカード
+    const snsCard = createEl("div", "panel");
+    const snsHeader = createEl("div", "panel-header");
+    snsHeader.appendChild(createEl("h2", "", "SNS投稿文＆ハッシュタグ"));
+
+    const snsCaption = (project.sns && project.sns.caption) || "";
+    const snsTags = (project.sns && project.sns.hashtags) || "";
+    const combinedSns = [snsCaption, snsTags].filter(Boolean).join("\n\n");
+
+    const copyAllBtn = createEl("button", "btn btn-primary btn-small", "すべてコピー");
+    copyAllBtn.type = "button";
+    copyAllBtn.addEventListener("click", () => copyText(combinedSns, "投稿文とハッシュタグ"));
+    snsHeader.appendChild(copyAllBtn);
+    snsCard.appendChild(snsHeader);
+
+    const snsBlock = createEl("div", "sns-block");
+
+    const captionBox = createEl("div", "copy-box");
+    const captionBoxHead = createEl("div", "copy-box-header");
+    captionBoxHead.appendChild(createEl("span", "copy-box-label", "投稿文"));
+    const copyCapBtn = createEl("button", "btn btn-secondary btn-small", "投稿文をコピー");
+    copyCapBtn.type = "button";
+    copyCapBtn.addEventListener("click", () => copyText(snsCaption, "投稿文"));
+    captionBoxHead.appendChild(copyCapBtn);
+    captionBox.appendChild(captionBoxHead);
+    captionBox.appendChild(createEl("pre", "copy-text", snsCaption || "（未入力）"));
+    snsBlock.appendChild(captionBox);
+
+    const tagBox = createEl("div", "copy-box");
+    const tagBoxHead = createEl("div", "copy-box-header");
+    tagBoxHead.appendChild(createEl("span", "copy-box-label", "ハッシュタグ"));
+    const copyTagBtn = createEl("button", "btn btn-secondary btn-small", "タグをコピー");
+    copyTagBtn.type = "button";
+    copyTagBtn.addEventListener("click", () => copyText(snsTags, "ハッシュタグ"));
+    tagBoxHead.appendChild(copyTagBtn);
+    tagBox.appendChild(tagBoxHead);
+    tagBox.appendChild(createEl("pre", "copy-text", snsTags || "（未入力）"));
+    snsBlock.appendChild(tagBox);
+
+    snsCard.appendChild(snsBlock);
+    detailEl.appendChild(snsCard);
+
+    // 4. 自動チェック結果＆制作メモカード
+    const memoCard = createEl("div", "panel");
+    const memoHeader = createEl("div", "panel-header");
+    memoHeader.appendChild(createEl("h2", "", "チェック結果＆制作メモ"));
+    memoCard.appendChild(memoHeader);
+
+    if (Array.isArray(project.checks) && project.checks.length > 0) {
+      const list = createEl("ul", "check-list");
+      project.checks.forEach((chk) => {
+        const li = createEl("li", "check-item");
+        const mark = createEl("span", `check-mark ${chk.ok ? "is-ok" : ""}`, chk.ok ? "✓" : "・");
+        li.appendChild(mark);
+        li.appendChild(createEl("span", "", chk.label || ""));
+        list.appendChild(li);
+      });
+      memoCard.appendChild(list);
+    }
+
+    if (project.memo) {
+      const memoHeading = createEl("p", "copy-box-label", "制作メモ");
+      memoHeading.style.margin = "14px 0 6px 0";
+      memoCard.appendChild(memoHeading);
+      memoCard.appendChild(createEl("p", "memo-text", project.memo));
+    }
+
+    detailEl.appendChild(memoCard);
+  }
+
+  async function init() {
+    try {
+      const res = await fetch("./data/projects.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      projects = Array.isArray(data.projects) ? data.projects : [];
+      renderProjectList();
+      renderDetail();
+    } catch (err) {
+      projectCountEl.textContent = "0件";
+      detailEl.innerHTML = "";
+      const empty = createEl("div", "empty-state");
+      empty.appendChild(
+        createEl(
+          "p",
+          "",
+          "作品一覧（data/projects.json）を読み込めませんでした。GitHub Pages またはローカルサーバー経由で開いてください。"
+        )
+      );
+      detailEl.appendChild(empty);
+    }
+  }
+
+  init();
+})();

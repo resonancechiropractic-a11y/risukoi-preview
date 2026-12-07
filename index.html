@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>動物アニメ試写室 | 専用マスターページ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">専用試写室</span>
+        <h1>動物アニメ マスターページ</h1>
+      </div>
+      <p class="header-sub">複数案の比較・カメラロール保存・SNS投稿文コピーを1画面で</p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- 作品一覧 -->
+    <section class="panel project-list-panel" aria-labelledby="project-list-heading">
+      <div class="panel-header">
+        <h2 id="project-list-heading">作品一覧</h2>
+        <span id="project-count" class="count-pill">0件</span>
+      </div>
+      <div id="project-list" class="project-list" role="tablist" aria-label="作品一覧"></div>
+    </section>
+
+    <!-- 選択中の作品詳細 -->
+    <section id="project-detail" class="detail-area" aria-live="polite">
+      <div class="empty-state">
+        <p>作品データを読み込み中です...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Private Preview Room（検索非公開: noindex / nofollow）</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
