@@ -10,11 +10,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（クロエ・ソロ / 声優ボイス）",
+          "label": "改訂版（クロエの部屋・カメラワーク強化）",
           "recommended": true,
           "voiceType": "Gemini TTS (Aoede)",
           "videoPath": "videos/docs_videos_risukoi-ep02.mp4",
-          "sizeMB": 6.22
+          "sizeMB": 4.12
         }
       ],
       "sns": {
@@ -28,11 +28,15 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.22 MB）で配置済み"
+          "label": "15MB未満（4.12 MB）で配置済み"
         },
         {
           "ok": true,
           "label": "字幕セーフゾーン・音声余白対応済み"
+        },
+        {
+          "ok": true,
+          "label": "ズーム/画角変更・クロエの部屋・スマホカバー反映済み"
         }
       ]
     },
