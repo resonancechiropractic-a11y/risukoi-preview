@@ -10,11 +10,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "ドラマ風カメラワーク版（4カット・キャラ別音声）",
+          "label": "改訂版（ハートラテ＆曇るハンナ・アップ→ズームアウト）",
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
           "videoPath": "videos/docs_videos_risukoi-ep03.mp4",
-          "sizeMB": 2.87
+          "sizeMB": 4.45
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（2.87 MB）で配置済み"
+          "label": "15MB未満（4.45 MB）で配置済み"
         },
         {
           "ok": true,
@@ -36,7 +36,7 @@
         },
         {
           "ok": true,
-          "label": "ドラマ風4カット（寄り・切り返し・横パン・真顔引き）適用済み"
+          "label": "ハートラテ店員＆曇るハンナ（アップ→ズームアウト演出）反映済み"
         }
       ]
     },
