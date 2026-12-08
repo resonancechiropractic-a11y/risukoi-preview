@@ -1,6 +1,114 @@
 {
   "projects": [
     {
+      "id": "risukoi-h11",
+      "title": "H11「自分のためには買えない女」",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-09",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow + 声優ボイス）",
+          "recommended": true,
+          "voiceType": "Gemini TTS (Zephyr)",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4",
+          "sizeMB": 4.88
+        }
+      ],
+      "sns": {
+        "caption": "友だちへの5000円のプレゼントは即決なのに、自分用の1500円のハンドクリームは棚に戻しちゃう…🐿️💭\nでも「毎日使うなら1日いくら？」って聞かれたら納得しちゃうよね！",
+        "hashtags": "#りすこい #あるある #自分へのご褒美 #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（4.88 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "字幕セーフゾーン・音声余白対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-h05",
+      "title": "H05「優しさを愛だと思った女」",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-09",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow + 声優ボイス）",
+          "recommended": true,
+          "voiceType": "Gemini TTS (Zephyr)",
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4",
+          "sizeMB": 3.73
+        }
+      ],
+      "sns": {
+        "caption": "カフェで「いつものですね！」って覚えててくれたと思ったら、他のお客さん全員にも言ってたとき…🐿️☕️\nすごい記憶力……（笑）",
+        "hashtags": "#りすこい #カフェあるある #勘違い #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（3.73 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "字幕セーフゾーン・音声余白対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-c01",
+      "title": "C01「仕事ができる女の検索履歴」",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-09",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow + 声優ボイス）",
+          "recommended": true,
+          "voiceType": "Gemini TTS (Aoede)",
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4",
+          "sizeMB": 5.31
+        }
+      ],
+      "sns": {
+        "caption": "職場では「何でも知ってますね！」って言われるのに、ひとりになった瞬間の検索履歴がリアルすぎる…🐿️📱\n「怖い先輩と思われない方法」見ちゃうよね？",
+        "hashtags": "#りすこい #仕事あるある #先輩の悩み #OLの日常 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（5.31 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "字幕セーフゾーン・音声余白対応済み"
+        }
+      ]
+    },
+    {
       "id": "risukoi-ep03",
       "title": "第3話「優しさを愛だと思った女」（H05）",
       "genre": "動物アニメ",
