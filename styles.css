@@ -550,3 +550,65 @@ html, body {
   background: #d94848 !important;
   color: #fff !important;
 }
+
+/* 採用・不採用 判定UI & フィルター */
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.filter-pill {
+  border: 1px solid #dfd3c3;
+  background: #fffdf9;
+  color: #5b4b3e;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.filter-pill.is-active {
+  background: #8c5a3c;
+  color: #fff;
+  border-color: #8c5a3c;
+}
+.filter-copy-btn {
+  margin-left: auto;
+  background: #f5ede2;
+}
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.decision-btn {
+  font-size: 14px;
+  padding: 10px 6px;
+}
+.decision-btn.is-selected-adopted {
+  background: #2e8555 !important;
+  color: #fff !important;
+  border-color: #2e8555 !important;
+}
+.decision-btn.is-selected-hold {
+  background: #d9822b !important;
+  color: #fff !important;
+  border-color: #d9822b !important;
+}
+.decision-btn.is-selected-rejected {
+  background: #c94a4a !important;
+  color: #fff !important;
+  border-color: #c94a4a !important;
+}
+.status-badge.is-adopted {
+  background: #e6f4ec;
+  color: #1f6b43;
+}
+.status-badge.is-hold {
+  background: #fdf2e4;
+  color: #a65b12;
+}
+.status-badge.is-rejected {
+  background: #fceaea;
+  color: #a63232;
+}

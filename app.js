@@ -7,6 +7,29 @@
   let projects = [];
   let activeProjectIndex = 0;
   let activeVariantIndex = 0;
+  let activeFilter = "all";
+
+  function getDecision(id) {
+    try {
+      return localStorage.getItem(`risukoi-decision-${id}`) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function setDecision(id, val) {
+    try {
+      if (val) localStorage.setItem(`risukoi-decision-${id}`, val);
+      else localStorage.removeItem(`risukoi-decision-${id}`);
+    } catch (_) {}
+  }
+
+  function decisionLabel(val) {
+    if (val === "adopted") return "✅ 採用";
+    if (val === "hold") return "⏳ 保留";
+    if (val === "rejected") return "🗑 不採用";
+    return "未判定";
+  }
   let toastTimer = null;
 
   function showToast(message) {
@@ -101,7 +124,41 @@
     projectListEl.innerHTML = "";
     projectCountEl.textContent = `${projects.length}件`;
 
+    // フィルター＆判定結果コピーバー
+    const filterBar = createEl("div", "filter-bar");
+    const filters = [
+      { id: "all", label: "すべて" },
+      { id: "pending", label: "未判定" },
+      { id: "adopted", label: "採用" },
+      { id: "rejected", label: "不採用" }
+    ];
+    filters.forEach((f) => {
+      const fBtn = createEl("button", `filter-pill ${activeFilter === f.id ? "is-active" : ""}`, f.label);
+      fBtn.type = "button";
+      fBtn.addEventListener("click", () => {
+        activeFilter = f.id;
+        renderProjectList();
+      });
+      filterBar.appendChild(fBtn);
+    });
+    const copySummaryBtn = createEl("button", "filter-pill filter-copy-btn", "📋 判定をコピー");
+    copySummaryBtn.type = "button";
+    copySummaryBtn.addEventListener("click", () => {
+      const lines = projects.map((p) => {
+        const d = getDecision(p.id);
+        return `- [${p.id}] ${decisionLabel(d)} : ${p.title}`;
+      });
+      copyText("【試写室 判定まとめ】\n" + lines.join("\n"), "判定まとめ");
+    });
+    filterBar.appendChild(copySummaryBtn);
+    projectListEl.appendChild(filterBar);
+
     projects.forEach((project, idx) => {
+      const dec = getDecision(project.id);
+      if (activeFilter === "pending" && dec) return;
+      if (activeFilter === "adopted" && dec !== "adopted") return;
+      if (activeFilter === "rejected" && dec !== "rejected") return;
+
       const btn = createEl("button", "project-item");
       btn.type = "button";
       btn.setAttribute("role", "tab");
@@ -111,8 +168,9 @@
       const meta = createEl("div", "project-item-meta");
       meta.appendChild(createEl("span", "", project.updatedAt || ""));
 
-      const status = createEl("span", "status-badge", project.status || "準備中");
-      if (project.status === "公開OK" || project.status === "完成") {
+      const badgeText = dec ? decisionLabel(dec) : (project.status || "準備中");
+      const status = createEl("span", `status-badge ${dec ? "is-" + dec : ""}`, badgeText);
+      if (!dec && (project.status === "公開OK" || project.status === "完成")) {
         status.classList.add("is-ready");
       }
       meta.appendChild(status);
@@ -275,6 +333,40 @@
       );
     }
     detailEl.appendChild(playerCard);
+
+    // 2.2 ① 採用・不採用の仕分けパネル
+    const decisionCard = createEl("div", "panel");
+    const decisionHeader = createEl("div", "panel-header");
+    decisionHeader.appendChild(createEl("h2", "", "① 採用・不採用を選ぶ"));
+    const curDec = getDecision(project.id);
+    decisionHeader.appendChild(
+      createEl("span", `status-badge ${curDec ? "is-" + curDec : ""}`, decisionLabel(curDec))
+    );
+    decisionCard.appendChild(decisionHeader);
+
+    const decisionGrid = createEl("div", "decision-grid");
+    const choices = [
+      { val: "adopted", label: "✅ 採用する" },
+      { val: "hold", label: "⏳ 保留" },
+      { val: "rejected", label: "🗑 不採用" }
+    ];
+    choices.forEach((c) => {
+      const dBtn = createEl(
+        "button",
+        `btn decision-btn ${curDec === c.val ? "is-selected-" + c.val : "btn-secondary"}`,
+        c.label
+      );
+      dBtn.type = "button";
+      dBtn.addEventListener("click", () => {
+        setDecision(project.id, curDec === c.val ? "" : c.val);
+        renderProjectList();
+        renderDetail();
+        showToast(`${c.label} に設定しました`);
+      });
+      decisionGrid.appendChild(dBtn);
+    });
+    decisionCard.appendChild(decisionGrid);
+    detailEl.appendChild(decisionCard);
 
     // 2.5 音声で修正メモ＆コピーカード
     const feedbackCard = createEl("div", "panel");
