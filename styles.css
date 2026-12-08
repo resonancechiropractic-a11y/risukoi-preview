@@ -525,3 +525,28 @@ html, body {
   max-width: calc(100vw - 32px);
   text-align: center;
 }
+
+/* 音声修正メモ */
+.feedback-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dfd3c3;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-family: inherit;
+  background: #fffdf9;
+  color: #3a2e25;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.feedback-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn.is-recording {
+  background: #d94848 !important;
+  color: #fff !important;
+}

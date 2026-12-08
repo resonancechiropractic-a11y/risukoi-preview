@@ -1,6 +1,42 @@
 {
   "projects": [
     {
+      "id": "risukoi-ep02",
+      "title": "第2話「卵は100円安い方を選ぶのに、高級クリームは即決」",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-08",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（クロエ・ソロ / 声優ボイス）",
+          "recommended": true,
+          "voiceType": "Gemini TTS (Aoede)",
+          "videoPath": "videos/docs_videos_risukoi-ep02.mp4",
+          "sizeMB": 6.22
+        }
+      ],
+      "sns": {
+        "caption": "スーパーの卵は10円でも悩むのに、デパコスは3秒でポチる現象なに…？🐿️💸\nでも「必要経費」だもんね！共感したらいいねしてね✨",
+        "hashtags": "#りすこい #美容あるある #デパコス #節約と浪費 #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（6.22 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "字幕セーフゾーン・音声余白対応済み"
+        }
+      ]
+    },
+    {
       "id": "risukoi-ep01",
       "title": "第1話「デート前の“必要経費”と、5歳の『なんで？』」",
       "genre": "動物アニメ",

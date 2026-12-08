@@ -276,6 +276,111 @@
     }
     detailEl.appendChild(playerCard);
 
+    // 2.5 音声で修正メモ＆コピーカード
+    const feedbackCard = createEl("div", "panel");
+    const feedbackHeader = createEl("div", "panel-header");
+    feedbackHeader.appendChild(createEl("h2", "", "🎤 音声で修正メモ"));
+
+    const micBtn = createEl("button", "btn btn-primary btn-small", "🎤 音声入力");
+    micBtn.type = "button";
+    feedbackHeader.appendChild(micBtn);
+    feedbackCard.appendChild(feedbackHeader);
+
+    const storageKey = `risukoi-feedback-${project.id || "default"}`;
+    const textarea = document.createElement("textarea");
+    textarea.className = "feedback-textarea";
+    textarea.rows = 3;
+    textarea.placeholder = "「🎤 音声入力」を押して話すか、ここへ直接入力してください（例：クロエの声をもう少し高くしたい）";
+    try {
+      textarea.value = localStorage.getItem(storageKey) || "";
+    } catch (_) {}
+    textarea.addEventListener("input", () => {
+      try {
+        localStorage.setItem(storageKey, textarea.value);
+      } catch (_) {}
+    });
+    feedbackCard.appendChild(textarea);
+
+    const feedbackActions = createEl("div", "feedback-actions");
+    const copyFeedbackBtn = createEl("button", "btn btn-secondary btn-small", "📋 修正指示をコピー");
+    copyFeedbackBtn.type = "button";
+    copyFeedbackBtn.addEventListener("click", () => {
+      const msg = textarea.value.trim();
+      if (!msg) {
+        showToast("修正メモが空です");
+        return;
+      }
+      copyText(`[${project.id}] 修正指示：\n${msg}`, "修正指示");
+    });
+
+    const clearFeedbackBtn = createEl("button", "btn btn-secondary btn-small", "クリア");
+    clearFeedbackBtn.type = "button";
+    clearFeedbackBtn.addEventListener("click", () => {
+      textarea.value = "";
+      try {
+        localStorage.removeItem(storageKey);
+      } catch (_) {}
+      showToast("メモをクリアしました");
+    });
+    feedbackActions.appendChild(copyFeedbackBtn);
+    feedbackActions.appendChild(clearFeedbackBtn);
+    feedbackCard.appendChild(feedbackActions);
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      micBtn.textContent = "🎤 キーボード音声可";
+      micBtn.addEventListener("click", () => {
+        textarea.focus();
+        showToast("このブラウザではキーボードのマイクボタンをご利用ください");
+      });
+    } else {
+      let recognition = null;
+      let listening = false;
+      micBtn.addEventListener("click", () => {
+        if (listening && recognition) {
+          recognition.stop();
+          return;
+        }
+        recognition = new SpeechRec();
+        recognition.lang = "ja-JP";
+        recognition.interimResults = false;
+        recognition.continuous = true;
+        recognition.onstart = () => {
+          listening = true;
+          micBtn.textContent = "⏹ 録音停止";
+          micBtn.classList.add("is-recording");
+        };
+        recognition.onresult = (event) => {
+          let added = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+              added += event.results[i][0].transcript;
+            }
+          }
+          if (added) {
+            textarea.value = (textarea.value ? textarea.value + "\n" : "") + added;
+            try {
+              localStorage.setItem(storageKey, textarea.value);
+            } catch (_) {}
+          }
+        };
+        recognition.onerror = () => {
+          listening = false;
+          micBtn.textContent = "🎤 音声入力";
+          micBtn.classList.remove("is-recording");
+          showToast("マイクの許可を確認してください");
+        };
+        recognition.onend = () => {
+          listening = false;
+          micBtn.textContent = "🎤 音声入力";
+          micBtn.classList.remove("is-recording");
+        };
+        recognition.start();
+      });
+    }
+
+    detailEl.appendChild(feedbackCard);
+
     // 3. SNS投稿文＆ハッシュタグ 1タップコピーカード
     const snsCard = createEl("div", "panel");
     const snsHeader = createEl("div", "panel-header");
