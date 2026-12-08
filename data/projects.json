@@ -14,7 +14,7 @@
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
           "videoPath": "videos/docs_videos_risukoi-ep03.mp4",
-          "sizeMB": 4.45
+          "sizeMB": 4.47
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.45 MB）で配置済み"
+          "label": "15MB未満（4.47 MB）で配置済み"
         },
         {
           "ok": true,
