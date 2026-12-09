@@ -38,7 +38,7 @@
     },
     {
       "id": "risukoi-h05",
-      "title": "H05「優しさを愛だと思った女」",
+      "title": "H05「優しさを愛だと思った女」（v2.11準拠）",
       "genre": "動物アニメ",
       "aspectRatio": "9:16",
       "status": "試写確認中",
@@ -46,11 +46,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow + 声優ボイス）",
+          "label": "v2.11準拠版（2匹のみ・話者切替・連続構図）",
           "recommended": true,
-          "voiceType": "Gemini TTS (Zephyr)",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4",
-          "sizeMB": 3.73
+          "voiceType": "キャラ別（edge-tts：店員男性声 / ハンナ自然成人声）",
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=v211",
+          "sizeMB": 3.72
         }
       ],
       "sns": {
@@ -64,11 +64,15 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（3.73 MB）で配置済み"
+          "label": "15MB未満（3.72 MB）で配置済み"
         },
         {
           "ok": true,
-          "label": "字幕セーフゾーン・音声余白対応済み"
+          "label": "v2.11準拠（指定キャラ2匹のみ・背景キャラなし・話者交代・連続構図）"
+        },
+        {
+          "ok": true,
+          "label": "字幕セーフゾーン・顔被りなし・末尾余白対応済み"
         }
       ]
     },
