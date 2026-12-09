@@ -13,7 +13,7 @@
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
           "voiceType": "Gemini TTS (Zephyr)",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=wm1",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=wm2",
           "sizeMB": 5.73
         }
       ],
@@ -53,8 +53,8 @@
           "label": "完成版（Google Flow 3Dアニメ + Gemini TTS 話者別声優）",
           "recommended": true,
           "voiceType": "Gemini TTS（店員: Puck / ハンナ: Zephyr）",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=wm1",
-          "sizeMB": 6.31
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=wm2",
+          "sizeMB": 6.28
         }
       ],
       "sns": {
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.31 MB）で配置済み"
+          "label": "15MB未満（6.28 MB）で配置済み"
         },
         {
           "ok": true,
@@ -97,8 +97,8 @@
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
           "voiceType": "Gemini TTS (Aoede)",
-          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=wm1",
-          "sizeMB": 6.48
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=wm2",
+          "sizeMB": 6.47
         }
       ],
       "sns": {
@@ -112,7 +112,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.48 MB）で配置済み"
+          "label": "15MB未満（6.47 MB）で配置済み"
         },
         {
           "ok": true,
@@ -137,8 +137,8 @@
           "label": "改訂版（ハートラテ＆曇るハンナ・アップ→ズームアウト）",
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
-          "videoPath": "videos/docs_videos_risukoi-ep03.mp4?v=wm1",
-          "sizeMB": 5.74
+          "videoPath": "videos/docs_videos_risukoi-ep03.mp4?v=wm2",
+          "sizeMB": 5.75
         }
       ],
       "sns": {
@@ -152,7 +152,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.74 MB）で配置済み"
+          "label": "15MB未満（5.75 MB）で配置済み"
         },
         {
           "ok": true,
@@ -181,8 +181,8 @@
           "label": "改訂版（クロエの部屋・カメラワーク強化）",
           "recommended": true,
           "voiceType": "Gemini TTS (Aoede)",
-          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=wm1",
-          "sizeMB": 5.07
+          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=wm2",
+          "sizeMB": 5.05
         }
       ],
       "sns": {
@@ -196,7 +196,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.07 MB）で配置済み"
+          "label": "15MB未満（5.05 MB）で配置済み"
         },
         {
           "ok": true,
@@ -225,8 +225,8 @@
           "label": "完成版（Google Flow + キャラ別音声）",
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
-          "videoPath": "videos/docs_videos_risukoi-ep01.mp4?v=wm1",
-          "sizeMB": 5.11
+          "videoPath": "videos/docs_videos_risukoi-ep01.mp4?v=wm2",
+          "sizeMB": 5.13
         }
       ],
       "sns": {
@@ -240,7 +240,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.11 MB）で配置済み"
+          "label": "15MB未満（5.13 MB）で配置済み"
         },
         {
           "ok": true,
