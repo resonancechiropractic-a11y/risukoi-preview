@@ -8,6 +8,7 @@
   let activeProjectIndex = 0;
   let activeVariantIndex = 0;
   let activeFilter = "all";
+  let localServerAvailable = false;
 
   function getDecision(id) {
     try {
@@ -473,6 +474,113 @@
 
     detailEl.appendChild(feedbackCard);
 
+    // 2.8 ③ 確定してSNSへ自動投稿パネル
+    const publishCard = createEl("div", "panel");
+    const pubHeader = createEl("div", "panel-header");
+    pubHeader.appendChild(createEl("h2", "", "🚀 ③ 確定してSNSへ投稿する"));
+    pubHeader.appendChild(
+      createEl(
+        "span",
+        `status-badge ${localServerAvailable ? "is-ready" : ""}`,
+        localServerAvailable ? "直接投稿OK" : "指示コピーモード"
+      )
+    );
+    publishCard.appendChild(pubHeader);
+
+    const pubOptions = createEl("div", "publish-options");
+    const ytCheckLabel = createEl("label", "publish-check");
+    const ytCheck = document.createElement("input");
+    ytCheck.type = "checkbox";
+    ytCheck.checked = true;
+    ytCheckLabel.appendChild(ytCheck);
+    ytCheckLabel.appendChild(document.createTextNode(" YouTube Shorts"));
+
+    const igCheckLabel = createEl("label", "publish-check");
+    const igCheck = document.createElement("input");
+    igCheck.type = "checkbox";
+    igCheck.checked = true;
+    igCheckLabel.appendChild(igCheck);
+    igCheckLabel.appendChild(document.createTextNode(" Instagram リール"));
+
+    const privacySelect = document.createElement("select");
+    privacySelect.className = "publish-select";
+    const optPriv = document.createElement("option");
+    optPriv.value = "private";
+    optPriv.textContent = "YouTube：非公開（確認用）";
+    const optPub = document.createElement("option");
+    optPub.value = "public";
+    optPub.textContent = "YouTube：公開（すぐ公開）";
+    privacySelect.appendChild(optPriv);
+    privacySelect.appendChild(optPub);
+
+    pubOptions.appendChild(ytCheckLabel);
+    pubOptions.appendChild(igCheckLabel);
+    pubOptions.appendChild(privacySelect);
+    publishCard.appendChild(pubOptions);
+
+    const publishBtn = createEl(
+      "button",
+      "btn btn-primary publish-run-btn",
+      localServerAvailable ? "🚀 確定して自動投稿を実行" : "📋 投稿指示をコピー（外出先用）"
+    );
+    publishBtn.type = "button";
+
+    const pubResultEl = createEl("pre", "publish-result", "");
+    pubResultEl.style.display = "none";
+
+    publishBtn.addEventListener("click", async () => {
+      const targets = [];
+      if (ytCheck.checked) targets.push("youtube");
+      if (igCheck.checked) targets.push("instagram");
+      if (targets.length === 0) {
+        showToast("投稿先を1つ以上選んでください");
+        return;
+      }
+
+      if (!localServerAvailable) {
+        const cmdText = `[${project.id}] 投稿確定！\n投稿先: ${targets.join(" + ")} / YouTube設定: ${privacySelect.value}\nこの内容で自動投稿を実行してください。`;
+        copyText(cmdText, "投稿指示");
+        return;
+      }
+
+      if (!window.confirm(`「${project.title}」を ${targets.join(" と ")} へ自動投稿しますか？`)) {
+        return;
+      }
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = "⏳ 自動投稿を実行中...";
+      pubResultEl.style.display = "block";
+      pubResultEl.textContent = "送信中...（10〜40秒ほどかかります）";
+
+      try {
+        const res = await fetch("/api/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            project_id: project.id,
+            targets,
+            privacy: privacySelect.value
+          })
+        });
+        const data = await res.json();
+        const lines = [];
+        if (Array.isArray(data.logs)) lines.push(...data.logs);
+        if (Array.isArray(data.errors)) lines.push(...data.errors);
+        pubResultEl.textContent = lines.join("\n\n") || (data.ok ? "投稿完了しました！" : "エラーが発生しました");
+        showToast(data.ok ? "自動投稿が完了しました！" : "一部エラーがあります");
+      } catch (err) {
+        pubResultEl.textContent = `通信エラー: ${err.message}`;
+        showToast("サーバーとの通信に失敗しました");
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = "🚀 確定して自動投稿を実行";
+      }
+    });
+
+    publishCard.appendChild(publishBtn);
+    publishCard.appendChild(pubResultEl);
+    detailEl.appendChild(publishCard);
+
     // 3. SNS投稿文＆ハッシュタグ 1タップコピーカード
     const snsCard = createEl("div", "panel");
     const snsHeader = createEl("div", "panel-header");
@@ -545,6 +653,15 @@
 
   async function init() {
     try {
+      try {
+        const hRes = await fetch("/api/health", { cache: "no-store" });
+        if (hRes.ok) {
+          const hData = await hRes.json();
+          localServerAvailable = Boolean(hData && hData.ok);
+        }
+      } catch (_) {
+        localServerAvailable = false;
+      }
       const res = await fetch("./data/projects.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
