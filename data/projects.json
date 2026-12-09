@@ -13,8 +13,8 @@
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
           "voiceType": "Gemini TTS (Zephyr)",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4",
-          "sizeMB": 4.88
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=wm1",
+          "sizeMB": 5.73
         }
       ],
       "sns": {
@@ -28,11 +28,15 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.88 MB）で配置済み"
+          "label": "15MB未満（5.73 MB）で配置済み"
         },
         {
           "ok": true,
           "label": "字幕セーフゾーン・音声余白対応済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（りすこい）反映済み"
         }
       ]
     },
@@ -49,8 +53,8 @@
           "label": "完成版（Google Flow 3Dアニメ + Gemini TTS 話者別声優）",
           "recommended": true,
           "voiceType": "Gemini TTS（店員: Puck / ハンナ: Zephyr）",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=flow1",
-          "sizeMB": 5.41
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=wm1",
+          "sizeMB": 6.31
         }
       ],
       "sns": {
@@ -64,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.41 MB）で配置済み"
+          "label": "15MB未満（6.31 MB）で配置済み"
         },
         {
           "ok": true,
@@ -73,6 +77,10 @@
         {
           "ok": true,
           "label": "字幕セーフゾーン・顔被りなし・末尾余白対応済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（りすこい）反映済み"
         }
       ]
     },
@@ -89,8 +97,8 @@
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
           "voiceType": "Gemini TTS (Aoede)",
-          "videoPath": "videos/docs_videos_risukoi-c01.mp4",
-          "sizeMB": 5.31
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=wm1",
+          "sizeMB": 6.48
         }
       ],
       "sns": {
@@ -104,11 +112,15 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.31 MB）で配置済み"
+          "label": "15MB未満（6.48 MB）で配置済み"
         },
         {
           "ok": true,
           "label": "字幕セーフゾーン・音声余白対応済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（りすこい）反映済み"
         }
       ]
     },
@@ -125,8 +137,8 @@
           "label": "改訂版（ハートラテ＆曇るハンナ・アップ→ズームアウト）",
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
-          "videoPath": "videos/docs_videos_risukoi-ep03.mp4?v=oliver",
-          "sizeMB": 4.47
+          "videoPath": "videos/docs_videos_risukoi-ep03.mp4?v=wm1",
+          "sizeMB": 5.74
         }
       ],
       "sns": {
@@ -140,7 +152,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.47 MB）で配置済み"
+          "label": "15MB未満（5.74 MB）で配置済み"
         },
         {
           "ok": true,
@@ -149,6 +161,10 @@
         {
           "ok": true,
           "label": "ハートラテ店員＆曇るハンナ（アップ→ズームアウト演出）反映済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（りすこい）反映済み"
         }
       ]
     },
@@ -165,8 +181,8 @@
           "label": "改訂版（クロエの部屋・カメラワーク強化）",
           "recommended": true,
           "voiceType": "Gemini TTS (Aoede)",
-          "videoPath": "videos/docs_videos_risukoi-ep02.mp4",
-          "sizeMB": 4.12
+          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=wm1",
+          "sizeMB": 5.07
         }
       ],
       "sns": {
@@ -180,7 +196,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.12 MB）で配置済み"
+          "label": "15MB未満（5.07 MB）で配置済み"
         },
         {
           "ok": true,
@@ -189,6 +205,10 @@
         {
           "ok": true,
           "label": "ズーム/画角変更・クロエの部屋・スマホカバー反映済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（りすこい）反映済み"
         }
       ]
     },
@@ -205,8 +225,8 @@
           "label": "完成版（Google Flow + キャラ別音声）",
           "recommended": true,
           "voiceType": "キャラ別（edge-tts）",
-          "videoPath": "videos/docs_videos_risukoi-ep01.mp4",
-          "sizeMB": 7.96
+          "videoPath": "videos/docs_videos_risukoi-ep01.mp4?v=wm1",
+          "sizeMB": 5.11
         }
       ],
       "sns": {
@@ -220,11 +240,15 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（7.96 MB）に最適化済み"
+          "label": "15MB未満（5.11 MB）で配置済み"
         },
         {
           "ok": true,
           "label": "字幕セーフゾーン・音声余白対応済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（りすこい）反映済み"
         }
       ]
     },
