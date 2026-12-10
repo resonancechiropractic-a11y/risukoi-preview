@@ -1,6 +1,86 @@
 {
   "projects": [
     {
+      "id": "risukoi-p05",
+      "title": "P05「一生寝なくても平気！」（エマ＆ポポ・夜のリビング）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-10",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
+          "recommended": true,
+          "voiceType": "edge-tts（エマ＋ポポ声分け・元暖炉音活用）",
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=flow1",
+          "sizeMB": 6.14
+        }
+      ],
+      "sns": {
+        "caption": "「ぼく、もう7歳だから一生寝なくても平気だもん！」と大宣言したポポ🐿️✨\n……10分後、どんぐりを抱えたまま秒速で爆睡💤\n「一生って、10分のことだったんだね」って笑うママあるある！",
+        "hashtags": "#りすこい #子育てあるある #寝落ち #ママの日常 #癒やし動画 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（6.14 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋話者切替・口閉じ字幕ルール適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-d01",
+      "title": "D01「ダイエット宣言、3秒で終了」（3人夕食会・ハッピーエンド）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-10",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・エマ×クロエ×ハンナ3人掛け合い）",
+          "recommended": true,
+          "voiceType": "edge-tts（3キャラ声分け＋元笑い声活用）",
+          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=flow1",
+          "sizeMB": 8.93
+        }
+      ],
+      "sns": {
+        "caption": "「今月から本気でダイエット始めたんだよね！」→「エマさん、今それ唐揚げ4個目ですよ」🍗🐿️\nハンナの「よく噛んでるからゼロカロリーじゃない？」に呆れつつ、結局みんなで大笑いするシェアハウスの夜✨",
+        "hashtags": "#りすこい #ダイエットあるある #女子会 #シェアハウス #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（8.93 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋3キャラ声分け＆口閉じ字幕ルール適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
       "id": "risukoi-r003",
       "title": "R003「高級クリームを絶対に使い切りたい女」（夜パジャマ・新オチ版）",
       "genre": "動物アニメ",
