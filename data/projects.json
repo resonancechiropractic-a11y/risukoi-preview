@@ -92,9 +92,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元SFX）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv7",
-          "sizeMB": 5.41
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元SFX＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv8",
+          "sizeMB": 5.43
         }
       ],
       "sns": {

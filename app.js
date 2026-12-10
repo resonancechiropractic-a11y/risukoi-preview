@@ -600,8 +600,36 @@
       return `${clean} #りすこい #ショートアニメ`;
     };
 
+    const deriveVoicevoxCredits = (variant) => {
+      const vt = (variant && variant.voiceType) || "";
+      if (!vt.includes("VOICEVOX")) return "";
+      const known = [
+        ["ブイブイ・コバコ", "VOICEVOX:ブイブイ・コバコ"],
+        ["あんこもん", "VOICEVOX:あんこもん"],
+        ["雨晴はう", "VOICEVOX:雨晴はう"],
+        ["春歌ナナ", "VOICEVOX:春歌ナナ"],
+        ["玄野武宏", "VOICEVOX:玄野武宏"],
+        ["春日部つむぎ", "VOICEVOX:春日部つむぎ"],
+        ["つむぎ", "VOICEVOX:春日部つむぎ"],
+        ["冥鳴ひまり", "VOICEVOX:冥鳴ひまり"],
+        ["もち子", "VOICEVOX:もち子さん"],
+      ];
+      const found = [];
+      for (const [key, credit] of known) {
+        if (vt.includes(key) && !found.includes(credit)) {
+          found.push(credit);
+        }
+      }
+      return found.length > 0 ? `声: ${found.join(" / ")}` : "";
+    };
+
     const ytTitle = deriveYoutubeTitle(project);
-    const snsCaption = (project.sns && project.sns.caption) || "";
+    const rawCaption = (project.sns && (project.sns.caption || project.sns.text)) || "";
+    const voiceCredit = deriveVoicevoxCredits(currentVariant);
+    const snsCaption =
+      voiceCredit && !rawCaption.includes("VOICEVOX:")
+        ? [rawCaption, voiceCredit].filter(Boolean).join("\n\n")
+        : rawCaption;
     const snsTags = (project.sns && project.sns.hashtags) || "";
     const combinedSns = [snsCaption, snsTags].filter(Boolean).join("\n\n");
 
