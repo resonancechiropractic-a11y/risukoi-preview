@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "risukoi-r003",
-      "title": "R003「高級クリームを絶対に使い切りたい女」（v2.11準拠）",
+      "title": "R003「高級クリームを絶対に使い切りたい女」（案1・新品開けないオチ）",
       "genre": "動物アニメ",
       "aspectRatio": "9:16",
       "status": "試写確認中",
@@ -10,15 +10,15 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow 3Dアニメ・クロエ声優ボイス）",
+          "label": "完成版（Google Flow 3Dアニメ・案1 新品開けないオチ）",
           "recommended": true,
-          "voiceType": "edge-tts（クロエ: 抑揚調整・口パク同期・元SFX活用）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=flow2",
-          "sizeMB": 4.33
+          "voiceType": "edge-tts（クロエ: 感情メリハリ・口パク同期・元SFX活用）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=option1b",
+          "sizeMB": 4.32
         }
       ],
       "sns": {
-        "caption": "高級クリームの容器を綿棒で最後の一滴まで集めながら、「送料無料」の通知で即ポチするのに古い容器も絶対に諦めない…🐿️✨\nわかる人いませんか？",
+        "caption": "1万円の高級クリーム、最後の一滴まで使い切るのが礼儀…！🐿️✨\n待ちに待った新品が届いても「これ完全に空っぽにするまで新品は開けません！」ってなる人いませんか？🧴",
         "hashtags": "#りすこい #美容あるある #デパコス #スキンケア #大人女子 #ショートアニメ"
       },
       "checks": [
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.33 MB）で配置済み"
+          "label": "15MB未満（4.32 MB）で配置済み"
         },
         {
           "ok": true,
