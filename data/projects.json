@@ -12,9 +12,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ）",
-          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv4",
-          "sizeMB": 5.24
+          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv5",
+          "sizeMB": 5.26
         }
       ],
       "sns": {
@@ -52,9 +52,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×クロエ×ハンナ3人掛け合い）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / クロエ:あんこもん感情切替 / ハンナ:雨晴はう）",
-          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv6",
-          "sizeMB": 7.45
+          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / クロエ:あんこもん感情切替 / ハンナ:雨晴はう＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv7",
+          "sizeMB": 7.47
         }
       ],
       "sns": {
@@ -132,9 +132,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元ピアノ音）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv6",
-          "sizeMB": 3.31
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元ピアノ音＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv7",
+          "sizeMB": 3.33
         }
       ],
       "sns": {
@@ -172,9 +172,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:雨晴はう / クロエ:あんこもん感情切替）",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv6",
-          "sizeMB": 3.18
+          "voiceType": "VOICEVOX（ハンナ:雨晴はう / クロエ:あんこもん感情切替＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv7",
+          "sizeMB": 3.2
         }
       ],
       "sns": {
@@ -212,9 +212,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ + Gemini TTS 話者別声優）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:雨晴はう / 店員:玄野武宏）",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv4",
-          "sizeMB": 4.43
+          "voiceType": "VOICEVOX（ハンナ:雨晴はう / 店員:玄野武宏＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv5",
+          "sizeMB": 4.46
         }
       ],
       "sns": {
@@ -256,9 +256,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替 / 後輩:玄野武宏）",
-          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv6",
-          "sizeMB": 6.43
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替 / 後輩:玄野武宏＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv7",
+          "sizeMB": 6.48
         }
       ],
       "sns": {
@@ -340,9 +340,9 @@
           "id": "ver-a",
           "label": "改訂版（クロエの部屋・カメラワーク強化）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替）",
-          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=vv6",
-          "sizeMB": 5.0
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=vv7",
+          "sizeMB": 5.06
         }
       ],
       "sns": {
