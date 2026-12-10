@@ -12,9 +12,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:波音リツ / ポポ:満別花丸ボーイ）",
-          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv3",
-          "sizeMB": 5.1
+          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ）",
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv4",
+          "sizeMB": 5.24
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.10 MB）で配置済み"
+          "label": "15MB未満（5.24 MB）で配置済み"
         },
         {
           "ok": true,
@@ -52,9 +52,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×クロエ×ハンナ3人掛け合い）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:波音リツ / クロエ:WhiteCUL / ハンナ:もち子さん）",
-          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv3",
-          "sizeMB": 7.22
+          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / クロエ:もち子さん / ハンナ:雨晴はう）",
+          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv4",
+          "sizeMB": 7.23
         }
       ],
       "sns": {
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（7.22 MB）で配置済み"
+          "label": "15MB未満（7.23 MB）で配置済み"
         },
         {
           "ok": true,
