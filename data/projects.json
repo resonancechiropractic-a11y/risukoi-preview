@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "risukoi-r003",
-      "title": "R003「高級クリームを絶対に使い切りたい女」（案1・新品開けないオチ）",
+      "title": "R003「高級クリームを絶対に使い切りたい女」（夜パジャマ・新オチ版）",
       "genre": "動物アニメ",
       "aspectRatio": "9:16",
       "status": "試写確認中",
@@ -10,15 +10,15 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow 3Dアニメ・案1 新品開けないオチ）",
+          "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
           "voiceType": "edge-tts（クロエ: 感情メリハリ・口パク同期・元SFX活用）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=option1b",
-          "sizeMB": 4.32
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=night1",
+          "sizeMB": 5.97
         }
       ],
       "sns": {
-        "caption": "1万円の高級クリーム、最後の一滴まで使い切るのが礼儀…！🐿️✨\n待ちに待った新品が届いても「これ完全に空っぽにするまで新品は開けません！」ってなる人いませんか？🧴",
+        "caption": "1万円の高級クリーム、最後の一滴まで使い切るのが礼儀…！🐿️🧴\n待ちに待った新品が宅配BOXに届いても「これ完全に空っぽにするまで新品は開けません！」\n…なのに暗い部屋でスマホ見ながら本音が漏れる夜🌙",
         "hashtags": "#りすこい #美容あるある #デパコス #スキンケア #大人女子 #ショートアニメ"
       },
       "checks": [
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.32 MB）で配置済み"
+          "label": "15MB未満（5.97 MB）で配置済み"
         },
         {
           "ok": true,
