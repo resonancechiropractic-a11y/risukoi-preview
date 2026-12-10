@@ -12,9 +12,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "Gemini TTS（クロエ: Aoede）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=flow1",
-          "sizeMB": 2.69
+          "voiceType": "edge-tts（クロエ: 抑揚調整・口パク同期・元SFX活用）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=flow2",
+          "sizeMB": 4.33
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（2.69 MB）で配置済み"
+          "label": "15MB未満（4.33 MB）で配置済み"
         },
         {
           "ok": true,
@@ -92,9 +92,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "Gemini TTS（ハンナ: Zephyr / クロエ: Aoede）",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=chloe1",
-          "sizeMB": 3.92
+          "voiceType": "ハンナ（修正済み女性声＋Zephyr） / クロエ（Aoede）",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=chloe2",
+          "sizeMB": 3.88
         }
       ],
       "sns": {
@@ -108,7 +108,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（3.92 MB）で配置済み"
+          "label": "15MB未満（3.88 MB）で配置済み"
         },
         {
           "ok": true,
