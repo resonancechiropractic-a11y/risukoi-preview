@@ -86,12 +86,19 @@ html, body {
   padding-bottom: 40px;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 640px) {
+  .main-layout {
+    grid-template-columns: 215px 1fr;
+    align-items: start;
+    gap: 14px;
+    padding-top: 14px;
+  }
+}
+
+@media (min-width: 960px) {
   .main-layout {
     grid-template-columns: 260px 1fr;
-    align-items: start;
     gap: 18px;
-    padding-top: 16px;
   }
 }
 
@@ -142,17 +149,18 @@ html, body {
   -webkit-overflow-scrolling: touch;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 640px) {
   .project-list-panel {
     position: sticky;
-    top: 14px;
+    top: 12px;
     align-self: start;
+    padding: 12px;
   }
   .project-list {
     flex-direction: column;
     overflow-x: visible;
     overflow-y: auto;
-    max-height: 74vh;
+    max-height: 76vh;
     padding-right: 4px;
     padding-bottom: 0;
   }
@@ -171,11 +179,11 @@ html, body {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 640px) {
   .project-item {
     flex: none;
     width: 100%;
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
 }
 
