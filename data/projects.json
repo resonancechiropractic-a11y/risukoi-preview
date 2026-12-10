@@ -42,7 +42,7 @@
     },
     {
       "id": "risukoi-r006",
-      "title": "R006「友達の結婚を素直に喜べなかった日」（v2.11準拠）",
+      "title": "R006「友達の結婚を素直に喜べなかった日」（案C・独り占めオチ）",
       "genre": "動物アニメ",
       "aspectRatio": "9:16",
       "status": "試写確認中",
@@ -50,15 +50,15 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow 3Dアニメ・クロエボイス）",
+          "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "edge-tts（クロエ: NanamiNeural ※Gemini TTS日次上限のため）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=flow1",
-          "sizeMB": 2.78
+          "voiceType": "edge-tts（クロエ: 感情メリハリ調整＋元ピアノ音活用）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=optionC1",
+          "sizeMB": 4.08
         }
       ],
       "sns": {
-        "caption": "友達の結婚報告に「おめでとう！」って返したあと、ちょっとだけ寂しくなる夜もあるよね…🐿️🍨\n好きなアイスを食べて、「私も私のペースでいこ。」",
+        "caption": "友達の結婚報告に「おめでとう！」と送りつつ、心の中では「いいなぁ…私も誰かに養われたい…」と本音がポロリ🐿️💭\nでも高級アイスをひと口食べたら「独り占めできる今のほうが最高かも！」になっちゃうクロエ🍨✨",
         "hashtags": "#りすこい #大人女子の日常 #結婚報告 #共感 #癒やし動画 #ショートアニメ"
       },
       "checks": [
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（2.78 MB）で配置済み"
+          "label": "15MB未満（4.08 MB）で配置済み"
         },
         {
           "ok": true,
