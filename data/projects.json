@@ -10,11 +10,19 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
-          "recommended": true,
+          "label": "A案：エマ＝ブイブイ・コバコ",
+          "recommended": false,
           "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ＋夜オルゴールBGM）",
           "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv7",
           "sizeMB": 5.38
+        },
+        {
+          "id": "ver-b",
+          "label": "B案：エマ＝九州そら（あまあま・優しいママ）",
+          "recommended": true,
+          "voiceType": "VOICEVOX（エマ:九州そら / ポポ:春歌ナナ＋夜オルゴールBGM）",
+          "videoPath": "videos/docs_videos_risukoi-p05-sora.mp4?v=vv1",
+          "sizeMB": 5.83
         }
       ],
       "sns": {

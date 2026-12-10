@@ -605,6 +605,7 @@
       if (!vt.includes("VOICEVOX")) return "";
       const known = [
         ["ブイブイ・コバコ", "VOICEVOX:ブイブイ・コバコ"],
+        ["九州そら", "VOICEVOX:九州そら"],
         ["あんこもん", "VOICEVOX:あんこもん"],
         ["雨晴はう", "VOICEVOX:雨晴はう"],
         ["春歌ナナ", "VOICEVOX:春歌ナナ"],
