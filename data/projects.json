@@ -10,11 +10,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "A案：エマ＝ブイブイ・コバコ",
+          "label": "A案：エマ＝ブイブイ・コバコ（ゆったり）",
           "recommended": false,
           "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ＋夜オルゴールBGM）",
-          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv7",
-          "sizeMB": 5.38
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv8",
+          "sizeMB": 5.57
         },
         {
           "id": "ver-b",
@@ -23,6 +23,14 @@
           "voiceType": "VOICEVOX（エマ:九州そら / ポポ:春歌ナナ＋夜オルゴールBGM）",
           "videoPath": "videos/docs_videos_risukoi-p05-sora.mp4?v=vv1",
           "sizeMB": 5.83
+        },
+        {
+          "id": "ver-c",
+          "label": "C案：エマ＝満別花丸（元気→ノーマル）",
+          "recommended": false,
+          "voiceType": "VOICEVOX（エマ:満別花丸 / ポポ:春歌ナナ＋夜オルゴールBGM）",
+          "videoPath": "videos/docs_videos_risukoi-p05-hanamaru.mp4?v=vv1",
+          "sizeMB": 5.29
         }
       ],
       "sns": {

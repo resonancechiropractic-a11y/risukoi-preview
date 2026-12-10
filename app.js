@@ -606,6 +606,7 @@
       const known = [
         ["ブイブイ・コバコ", "VOICEVOX:ブイブイ・コバコ"],
         ["九州そら", "VOICEVOX:九州そら"],
+        ["満別花丸", "VOICEVOX:満別花丸"],
         ["あんこもん", "VOICEVOX:あんこもん"],
         ["雨晴はう", "VOICEVOX:雨晴はう"],
         ["春歌ナナ", "VOICEVOX:春歌ナナ"],
