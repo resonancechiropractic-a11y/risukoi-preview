@@ -12,8 +12,8 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv5",
+          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / ポポ:春歌ナナ＋夜オルゴールBGM）",
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv6",
           "sizeMB": 5.26
         }
       ],
@@ -92,8 +92,8 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元SFX＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv8",
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元SFX＋夜オルゴールBGM）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv9",
           "sizeMB": 5.43
         }
       ],
@@ -132,8 +132,8 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元ピアノ音＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv7",
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元ピアノ音＋壮大オーケストラ演出）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv8",
           "sizeMB": 3.33
         }
       ],
@@ -212,8 +212,8 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ + Gemini TTS 話者別声優）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:雨晴はう / 店員:玄野武宏＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv5",
+          "voiceType": "VOICEVOX（ハンナ:雨晴はう / 店員:玄野武宏＋カフェボサノバBGM）",
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv6",
           "sizeMB": 4.46
         }
       ],
@@ -256,8 +256,8 @@
           "id": "ver-a",
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替 / 後輩:玄野武宏＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv7",
+          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替 / 後輩:玄野武宏＋スパイ風BGM）",
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv8",
           "sizeMB": 6.48
         }
       ],
