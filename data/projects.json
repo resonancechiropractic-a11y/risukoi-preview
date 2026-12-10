@@ -12,9 +12,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
           "recommended": true,
-          "voiceType": "edge-tts（エマ＋ポポ声分け・元暖炉音活用）",
-          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=flow1",
-          "sizeMB": 6.14
+          "voiceType": "VOICEVOX（エマ:九州そら / ポポ:白上虎太郎）",
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv1",
+          "sizeMB": 6.53
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.14 MB）で配置済み"
+          "label": "15MB未満（6.53 MB）で配置済み"
         },
         {
           "ok": true,
@@ -52,9 +52,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×クロエ×ハンナ3人掛け合い）",
           "recommended": true,
-          "voiceType": "edge-tts（3キャラ声分け＋元笑い声活用）",
-          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=flow1",
-          "sizeMB": 8.93
+          "voiceType": "VOICEVOX（エマ:九州そら / クロエ:四国めたん / ハンナ:もち子さん）",
+          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv1",
+          "sizeMB": 9.27
         }
       ],
       "sns": {
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（8.93 MB）で配置済み"
+          "label": "15MB未満（9.27 MB）で配置済み"
         },
         {
           "ok": true,
@@ -92,9 +92,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
-          "voiceType": "edge-tts（クロエ: 感情メリハリ・口パク同期・元SFX活用）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=night1",
-          "sizeMB": 5.97
+          "voiceType": "VOICEVOX（クロエ:四国めたん＋元SFX）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv1",
+          "sizeMB": 5.63
         }
       ],
       "sns": {
@@ -108,7 +108,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.97 MB）で配置済み"
+          "label": "15MB未満（5.63 MB）で配置済み"
         },
         {
           "ok": true,
@@ -132,9 +132,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "edge-tts（クロエ: 感情メリハリ調整＋元ピアノ音活用）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=optionC1",
-          "sizeMB": 4.08
+          "voiceType": "VOICEVOX（クロエ:四国めたん＋元ピアノ音）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv1",
+          "sizeMB": 3.59
         }
       ],
       "sns": {
@@ -148,7 +148,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.08 MB）で配置済み"
+          "label": "15MB未満（3.59 MB）で配置済み"
         },
         {
           "ok": true,
@@ -172,9 +172,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "ハンナ（修正済み女性声＋Zephyr） / クロエ（Aoede）",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=chloe2",
-          "sizeMB": 3.88
+          "voiceType": "VOICEVOX（ハンナ:もち子さん / クロエ:四国めたん）",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv1",
+          "sizeMB": 3.72
         }
       ],
       "sns": {
@@ -188,7 +188,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（3.88 MB）で配置済み"
+          "label": "15MB未満（3.72 MB）で配置済み"
         },
         {
           "ok": true,
