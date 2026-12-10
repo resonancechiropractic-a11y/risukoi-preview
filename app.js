@@ -586,6 +586,17 @@
     const snsHeader = createEl("div", "panel-header");
     snsHeader.appendChild(createEl("h2", "", "SNS投稿文＆ハッシュタグ"));
 
+    const deriveYoutubeTitle = (p) => {
+      if (p.sns && p.sns.youtubeTitle) return p.sns.youtubeTitle;
+      const raw = p.title || "";
+      const bracketMatch = raw.match(/「([^」]+)」/);
+      const clean = bracketMatch
+        ? bracketMatch[1].trim()
+        : raw.replace(/^[A-Z]\d+\s*/, "").replace(/（[^）]*）/g, "").trim();
+      return `${clean} #りすこい #ショートアニメ`;
+    };
+
+    const ytTitle = deriveYoutubeTitle(project);
     const snsCaption = (project.sns && project.sns.caption) || "";
     const snsTags = (project.sns && project.sns.hashtags) || "";
     const combinedSns = [snsCaption, snsTags].filter(Boolean).join("\n\n");
@@ -598,9 +609,20 @@
 
     const snsBlock = createEl("div", "sns-block");
 
+    const ytTitleBox = createEl("div", "copy-box");
+    const ytTitleHead = createEl("div", "copy-box-header");
+    ytTitleHead.appendChild(createEl("span", "copy-box-label", "YouTube Shorts 用タイトル（内部IDなし）"));
+    const copyYtBtn = createEl("button", "btn btn-secondary btn-small", "タイトルをコピー");
+    copyYtBtn.type = "button";
+    copyYtBtn.addEventListener("click", () => copyText(ytTitle, "YouTube Shorts 用タイトル"));
+    ytTitleHead.appendChild(copyYtBtn);
+    ytTitleBox.appendChild(ytTitleHead);
+    ytTitleBox.appendChild(createEl("pre", "copy-text", ytTitle));
+    snsBlock.appendChild(ytTitleBox);
+
     const captionBox = createEl("div", "copy-box");
     const captionBoxHead = createEl("div", "copy-box-header");
-    captionBoxHead.appendChild(createEl("span", "copy-box-label", "投稿文"));
+    captionBoxHead.appendChild(createEl("span", "copy-box-label", "投稿文（TikTok・インスタ・YouTube概要欄）"));
     const copyCapBtn = createEl("button", "btn btn-secondary btn-small", "投稿文をコピー");
     copyCapBtn.type = "button";
     copyCapBtn.addEventListener("click", () => copyText(snsCaption, "投稿文"));
