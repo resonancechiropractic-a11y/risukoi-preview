@@ -92,8 +92,8 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:WhiteCUL＋元SFX）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv3",
+          "voiceType": "VOICEVOX（クロエ:もち子さん＋元SFX）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv4",
           "sizeMB": 5.27
         }
       ],
@@ -132,9 +132,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:WhiteCUL＋元ピアノ音）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv3",
-          "sizeMB": 3.29
+          "voiceType": "VOICEVOX（クロエ:もち子さん＋元ピアノ音）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv4",
+          "sizeMB": 3.51
         }
       ],
       "sns": {
@@ -148,7 +148,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（3.29 MB）で配置済み"
+          "label": "15MB未満（3.51 MB）で配置済み"
         },
         {
           "ok": true,
@@ -172,9 +172,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:もち子さん / クロエ:WhiteCUL）",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv3",
-          "sizeMB": 3.23
+          "voiceType": "VOICEVOX（ハンナ:雨晴はう / クロエ:もち子さん）",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv4",
+          "sizeMB": 3.18
         }
       ],
       "sns": {
@@ -188,7 +188,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（3.23 MB）で配置済み"
+          "label": "15MB未満（3.18 MB）で配置済み"
         },
         {
           "ok": true,
@@ -212,9 +212,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ + Gemini TTS 話者別声優）",
           "recommended": true,
-          "voiceType": "Gemini TTS（店員: Puck / ハンナ: Zephyr）",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=wm2",
-          "sizeMB": 6.28
+          "voiceType": "VOICEVOX（ハンナ:雨晴はう / 店員:玄野武宏）",
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv4",
+          "sizeMB": 4.43
         }
       ],
       "sns": {
@@ -228,7 +228,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.28 MB）で配置済み"
+          "label": "15MB未満（4.43 MB）で配置済み"
         },
         {
           "ok": true,
