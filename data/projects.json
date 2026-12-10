@@ -52,9 +52,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×クロエ×ハンナ3人掛け合い）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / クロエ:もち子さん / ハンナ:雨晴はう）",
-          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv4",
-          "sizeMB": 7.23
+          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / クロエ:低めつむぎ / ハンナ:雨晴はう）",
+          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv5",
+          "sizeMB": 7.18
         }
       ],
       "sns": {
@@ -92,9 +92,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:もち子さん＋元SFX）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv4",
-          "sizeMB": 5.27
+          "voiceType": "VOICEVOX（クロエ:低めつむぎ＋元SFX）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv5",
+          "sizeMB": 5.02
         }
       ],
       "sns": {
@@ -132,9 +132,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:もち子さん＋元ピアノ音）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv4",
-          "sizeMB": 3.51
+          "voiceType": "VOICEVOX（クロエ:低めつむぎ＋元ピアノ音）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv5",
+          "sizeMB": 3.21
         }
       ],
       "sns": {
@@ -172,9 +172,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:雨晴はう / クロエ:もち子さん）",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv4",
-          "sizeMB": 3.18
+          "voiceType": "VOICEVOX（ハンナ:雨晴はう / クロエ:低めつむぎ）",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv5",
+          "sizeMB": 3.17
         }
       ],
       "sns": {
@@ -256,9 +256,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
-          "voiceType": "Gemini TTS (Aoede)",
-          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=wm2",
-          "sizeMB": 6.47
+          "voiceType": "VOICEVOX（クロエ:低めつむぎ / 後輩:玄野武宏）",
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv5",
+          "sizeMB": 6.39
         }
       ],
       "sns": {
@@ -340,9 +340,9 @@
           "id": "ver-a",
           "label": "改訂版（クロエの部屋・カメラワーク強化）",
           "recommended": true,
-          "voiceType": "Gemini TTS (Aoede)",
-          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=wm2",
-          "sizeMB": 5.05
+          "voiceType": "VOICEVOX（クロエ:低めつむぎ）",
+          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=vv5",
+          "sizeMB": 4.96
         }
       ],
       "sns": {
