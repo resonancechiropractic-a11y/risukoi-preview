@@ -125,8 +125,10 @@
     projectListEl.innerHTML = "";
     projectCountEl.textContent = `${projects.length}件`;
 
-    // フィルター＆判定結果コピーバー
-    const filterBar = createEl("div", "filter-bar");
+    // フィルター＆判定結果コピーバー（一覧の上に横並び配置）
+    const filterHost = document.getElementById("project-filter-bar");
+    const filterBar = filterHost || createEl("div", "filter-bar");
+    if (filterHost) filterHost.innerHTML = "";
     const filters = [
       { id: "all", label: "すべて" },
       { id: "pending", label: "未判定" },
@@ -142,7 +144,7 @@
       });
       filterBar.appendChild(fBtn);
     });
-    const copySummaryBtn = createEl("button", "filter-pill filter-copy-btn", "📋 判定をコピー");
+    const copySummaryBtn = createEl("button", "filter-pill filter-copy-btn", "📋 判定コピー");
     copySummaryBtn.type = "button";
     copySummaryBtn.addEventListener("click", () => {
       const lines = projects.map((p) => {
@@ -152,7 +154,7 @@
       copyText("【試写室 判定まとめ】\n" + lines.join("\n"), "判定まとめ");
     });
     filterBar.appendChild(copySummaryBtn);
-    projectListEl.appendChild(filterBar);
+    if (!filterHost) projectListEl.appendChild(filterBar);
 
     projects.forEach((project, idx) => {
       const dec = getDecision(project.id);
@@ -274,7 +276,7 @@
       video.playsInline = true;
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
-      video.preload = "metadata";
+      video.preload = "auto";
       stage.appendChild(video);
     } else {
       const ph = createEl("div", "video-placeholder");
