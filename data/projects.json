@@ -1,24 +1,104 @@
 {
   "projects": [
     {
-      "id": "risukoi-h11",
-      "title": "H11「自分のためには買えない女」",
+      "id": "risukoi-r003",
+      "title": "R003「高級クリームを絶対に使い切りたい女」（v2.11準拠）",
       "genre": "動物アニメ",
       "aspectRatio": "9:16",
       "status": "試写確認中",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-10",
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow + 声優ボイス）",
+          "label": "完成版（Google Flow 3Dアニメ・クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "Gemini TTS (Zephyr)",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=wm2",
-          "sizeMB": 5.73
+          "voiceType": "Gemini TTS（クロエ: Aoede）",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=flow1",
+          "sizeMB": 2.69
         }
       ],
       "sns": {
-        "caption": "友だちへの5000円のプレゼントは即決なのに、自分用の1500円のハンドクリームは棚に戻しちゃう…🐿️💭\nでも「毎日使うなら1日いくら？」って聞かれたら納得しちゃうよね！",
+        "caption": "高級クリームの容器を綿棒で最後の一滴まで集めながら、「送料無料」の通知で即ポチするのに古い容器も絶対に諦めない…🐿️✨\nわかる人いませんか？",
+        "hashtags": "#りすこい #美容あるある #デパコス #スキンケア #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（2.69 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋v2.11準拠（話者切替・カメラワーク）"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-r006",
+      "title": "R006「友達の結婚を素直に喜べなかった日」（v2.11準拠）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-10",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・クロエボイス）",
+          "recommended": true,
+          "voiceType": "edge-tts（クロエ: NanamiNeural ※Gemini TTS日次上限のため）",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=flow1",
+          "sizeMB": 2.78
+        }
+      ],
+      "sns": {
+        "caption": "友達の結婚報告に「おめでとう！」って返したあと、ちょっとだけ寂しくなる夜もあるよね…🐿️🍨\n好きなアイスを食べて、「私も私のペースでいこ。」",
+        "hashtags": "#りすこい #大人女子の日常 #結婚報告 #共感 #癒やし動画 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（2.78 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋v2.11準拠（話者切替・カメラワーク）"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-h11",
+      "title": "H11「自分のためには買えない女」（v2.11準拠・クロエ共演）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-10",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
+          "recommended": true,
+          "voiceType": "Gemini TTS（ハンナ: Zephyr / クロエ: Aoede）",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=chloe1",
+          "sizeMB": 3.92
+        }
+      ],
+      "sns": {
+        "caption": "友だちへの5000円のプレゼントは即決なのに、自分用の1500円のハンドクリームは棚に戻しちゃう…🐿️💭\nクロエの「毎日使うなら1日いくらよ？」に納得しちゃうよね！",
         "hashtags": "#りすこい #あるある #自分へのご褒美 #大人女子 #ショートアニメ"
       },
       "checks": [
@@ -28,15 +108,15 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（5.73 MB）で配置済み"
+          "label": "15MB未満（3.92 MB）で配置済み"
         },
         {
           "ok": true,
-          "label": "字幕セーフゾーン・音声余白対応済み"
+          "label": "Google Flow 3Dアニメ＋v2.11準拠（話者切替・カメラワーク）"
         },
         {
           "ok": true,
-          "label": "ブランド透かし（りすこい）反映済み"
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
         }
       ]
     },
