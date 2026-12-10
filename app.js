@@ -267,7 +267,9 @@
 
     if (currentVariant && currentVariant.videoPath) {
       const video = document.createElement("video");
-      video.src = currentVariant.videoPath;
+      video.src = currentVariant.videoPath.includes("#")
+        ? currentVariant.videoPath
+        : `${currentVariant.videoPath}#t=0.1`;
       video.controls = true;
       video.playsInline = true;
       video.setAttribute("playsinline", "");
