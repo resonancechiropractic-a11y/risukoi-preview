@@ -1,6 +1,46 @@
 {
   "projects": [
     {
+      "id": "risukoi-r008",
+      "title": "R008「若い頃のメイク」（エマ×ポポ・翌朝の細眉オチ）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-12",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・最新ボイス＋コミカルBGM）",
+          "recommended": true,
+          "voiceType": "Gemini TTS（エマ:Aoede）＋VOICEVOX（ポポ:春歌ナナ）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv1",
+          "sizeMB": 6.85
+        }
+      ],
+      "sns": {
+        "caption": "【若い頃のメイク】\n昔の写真を見ながら細眉メイクを再現していたエマに、ポポが「ママ、昔は眉毛なかったの？」🐿️💄\n「これがおしゃれだったのよ〜！」と得意げに答えた翌朝、ポポの衝撃の一言にエマ盛大にずっこけ😂",
+        "hashtags": "#りすこい #メイクあるある #子育てあるある #細眉 #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（6.85 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋最新固定ボイス＋オリジナルBGM適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
       "id": "risukoi-n03",
       "title": "N03「年齢なんて関係ない」（エマ×クロエ・営業スマイルオチ）",
       "genre": "動物アニメ",
