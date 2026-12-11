@@ -1,6 +1,86 @@
 {
   "projects": [
     {
+      "id": "risukoi-n03",
+      "title": "N03「年齢なんて関係ない」（エマ×クロエ・営業スマイルオチ）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-11",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・最新ボイス＋コミカルBGM）",
+          "recommended": true,
+          "voiceType": "Gemini TTS（エマ:Aoede / クロエ:Leda 1.07・0.98）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv1",
+          "sizeMB": 3.99
+        }
+      ],
+      "sns": {
+        "caption": "「29歳でこのメイク、ありかな？」→「似合うように調整すればいいのよ！」💄🐿️\n自信を取り戻したクロエの「制服もいけるかも！」に対する、エマの目が笑ってない完璧な営業スマイル「……ねっ！！」😂",
+        "hashtags": "#りすこい #メイクあるある #大人女子 #営業スマイル #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（3.99 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋最新固定ボイス＋オリジナルBGM適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-c02",
+      "title": "C02「未読スルーを待っていた女」（クロエ・ドラマ夢中オチ）",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-11",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "完成版（Google Flow 3Dアニメ・最新ボイス＋夜オルゴールBGM）",
+          "recommended": true,
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋元SFX＋夜オルゴールBGM",
+          "videoPath": "videos/docs_videos_risukoi-c02.mp4?v=vv1",
+          "sizeMB": 5.27
+        }
+      ],
+      "sns": {
+        "caption": "「未読スルーかな？やっと盛り上がってきたのに…」と落ち込んで暇つぶしにドラマを見始めたクロエ🐿️📱\n気づけばどハマりして、いざ通知が来たら「今いちばんいいとこだから、あとで！」とスマホを伏せるあるある🌙",
+        "hashtags": "#りすこい #恋愛あるある #未読スルー #大人女子の日常 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（5.27 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ＋最新固定ボイス＋オリジナルBGM適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
       "id": "risukoi-p05",
       "title": "P05「一生寝なくても平気！」（エマ＆ポポ・夜のリビング）",
       "genre": "動物アニメ",
