@@ -10,11 +10,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "改訂版（白跡の完全眉毛なしポポ＋涙なしずっこけ・最新ボイス）",
+          "label": "改訂版（眉尻まで真っ白ポポ＋無音翌朝＋単一BGM・自然な男の子声）",
           "recommended": true,
-          "voiceType": "Gemini TTS（エマ:Aoede / ポポ:Leda高め）＋コミカルBGM",
-          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv2",
-          "sizeMB": 6.86
+          "voiceType": "Gemini TTS（エマ:Aoede / ポポ:Leda 1.12・0.94）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv3",
+          "sizeMB": 6.71
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.85 MB）で配置済み"
+          "label": "15MB未満（6.71 MB）で配置済み"
         },
         {
           "ok": true,
@@ -50,15 +50,15 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "改訂版（派手→華やか大人メイク＋ハの字まゆげ困り顔・ボサノバBGM）",
+          "label": "改訂版（同一背景＋華やか大人メイク＋滑らかスライド＆ハの字まゆげ）",
           "recommended": true,
           "voiceType": "Gemini TTS（エマ:Aoede / クロエ:Leda 1.07・0.98）＋カフェボサノバBGM",
-          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv3",
-          "sizeMB": 4.65
+          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv4",
+          "sizeMB": 4.84
         }
       ],
       "sns": {
-        "caption": "【年齢なんて関係ない】\n派手なメイクで「29歳でこのメイク、ありかな？」と不安なクロエに、エマが「似合うように調整すればいいのよ！」とアドバイス💄🐿️\n落ち着いた華やかメイクで大満足したクロエの「制服もいけるかも！」に、思わず目が点のエマ「……えっ！」😂",
+        "caption": "【年齢なんて関係ない】\n派手なメイクで「29歳でこのメイク、ありかな？」と不安なクロエに、エマが「似合うように調整すれば大丈夫よ！」とアドバイス💄🐿️\n華やかな大人メイクで大満足したクロエの「制服もいけるかも！」に、思わず目が点のエマ「……えっ！」😂",
         "hashtags": "#りすこい #メイクあるある #大人女子 #ビフォーアフター #ショートアニメ"
       },
       "checks": [
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.88 MB）で配置済み"
+          "label": "15MB未満（4.84 MB）で配置済み"
         },
         {
           "ok": true,
