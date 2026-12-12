@@ -10,11 +10,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
+          "label": "完成版（公式オリバー＆ポポ共演・最新Gemini TTS＋カフェボサノバBGM）",
           "recommended": true,
-          "voiceType": "仮音声（edge-tts）＋おしゃれエレピ＆フルートBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre4",
-          "sizeMB": 8.52
+          "voiceType": "Gemini TTS（エマ:Aoede / オリバー:Charon / ポポ:Leda高め）＋カフェボサノバBGM",
+          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=vv1",
+          "sizeMB": 7.82
         }
       ],
       "sns": {
@@ -50,11 +50,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
+          "label": "完成版（公式ルシファー吹き出し・最新Gemini TTS＋アイドルポップBGM）",
           "recommended": true,
-          "voiceType": "仮音声（edge-tts）＋キラキラアイドルポップBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=pre3",
-          "sizeMB": 6.25
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋キラキラアイドルポップBGM",
+          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=vv1",
+          "sizeMB": 5.81
         }
       ],
       "sns": {
@@ -293,8 +293,8 @@
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
           "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋元SFX＋夜オルゴールBGM",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv10",
-          "sizeMB": 5.8
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv11",
+          "sizeMB": 5.89
         }
       ],
       "sns": {
@@ -333,12 +333,12 @@
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
           "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋冒頭オルゴール＋ピアノ音＋壮大オーケストラ演出",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv10",
-          "sizeMB": 3.74
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv11",
+          "sizeMB": 3.99
         }
       ],
       "sns": {
-        "caption": "友達の結婚報告に「おめでとう！」と送りつつ、心の中では「いいなぁ…私も誰かに養われたい…」と本音がポロリ🐿️💭\nでも高級アイスをひと口食べたら「独り占めできる今のほうが最高かも！」になっちゃうクロエ🍨✨\n\n🌰 公式オンラインショップはこちら：https://powerplate-news.com/shop/",
+        "caption": "友達の結婚報告に「おめでとう！」と送りつつ、心の中では「いいなぁ…私も誰かに養われたい…」と本音がポロリ🐿️💭\nでも高級アイスをひと口食べたら「独り占めできる今のほうが最高っしょ！」になっちゃうクロエ🍨✨\n\n🌰 公式オンラインショップはこちら：https://powerplate-news.com/shop/",
         "hashtags": "#りすこい #大人女子の日常 #結婚報告 #共感 #癒やし動画 #ショートアニメ"
       },
       "checks": [
@@ -540,9 +540,9 @@
           "id": "ver-a",
           "label": "改訂版（クロエの部屋・カメラワーク強化）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=vv7",
-          "sizeMB": 5.06
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-ep02.mp4?v=vv8",
+          "sizeMB": 5.82
         }
       ],
       "sns": {
