@@ -27,8 +27,8 @@
       "aspect": "portrait",
       "variants": [
         {
-          "label": "完成版（公式リック・ハンナ・リック母・Gemini TTS＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-rick-02.mp4?v=1",
+          "label": "v2修正版（西洋風実家・洋食・ハンナ頭身統一）",
+          "videoPath": "videos/docs_videos_risukoi-rick-02.mp4?v=2",
           "recommended": true
         }
       ],
