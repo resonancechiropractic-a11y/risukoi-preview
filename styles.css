@@ -689,3 +689,97 @@ html, body {
   white-space: pre-wrap;
   word-break: break-all;
 }
+
+/* SNS分析レポート */
+.trend-section {
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+.trend-panel {
+  padding: 20px;
+}
+.trend-header {
+  margin-bottom: 14px;
+}
+.trend-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+.trend-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.trend-table th,
+.trend-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ece3d7;
+  text-align: left;
+}
+.trend-table th {
+  background: #faf5ed;
+  font-weight: 700;
+  color: #5c4b3b;
+}
+.trend-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.trend-link {
+  color: #8c4a27;
+  text-decoration: none;
+  font-weight: 600;
+}
+.trend-link:hover {
+  text-decoration: underline;
+}
+.trend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.trend-card {
+  background: #fffdf9;
+  border: 1px solid #e8dfd3;
+  border-radius: 12px;
+  padding: 16px;
+}
+.trend-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 15px;
+  color: #3a2e25;
+}
+.trend-body-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  color: #4a3d33;
+}
+.trend-ideas-list {
+  margin: 0 0 14px 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.trend-plan-box {
+  background: #faf4ea;
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #eadcc9;
+}
+.trend-plan-box h4 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  color: #6b381b;
+}
+.trend-plan-summary {
+  margin: 0 0 8px 0;
+  font-size: 12.5px;
+  color: #5c4b3b;
+}
+.trend-scene-item {
+  font-size: 13px;
+  padding: 4px 0;
+  border-top: 1px dashed #e2d5c3;
+}

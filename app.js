@@ -747,6 +747,7 @@
       projects = Array.isArray(data.projects) ? data.projects : [];
       renderProjectList();
       renderDetail();
+      await loadSnsReport();
     } catch (err) {
       projectCountEl.textContent = "0件";
       detailEl.innerHTML = "";
@@ -759,6 +760,100 @@
         )
       );
       detailEl.appendChild(empty);
+    }
+  }
+
+  async function loadSnsReport() {
+    const sec = document.getElementById("sns-trend-section");
+    if (!sec) return;
+    try {
+      const res = await fetch("./data/sns_report.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const rep = await res.json();
+      sec.innerHTML = "";
+
+      const panel = createEl("div", "panel trend-panel");
+      const header = createEl("div", "panel-header trend-header");
+      const titleEl = createEl("h2", "", "📊 SNS上位動画分析 ＆ 次回企画レポート");
+      titleEl.id = "trend-heading";
+      header.appendChild(titleEl);
+      header.appendChild(createEl("span", "count-pill", `更新: ${rep.updated_at || "-"}`));
+      panel.appendChild(header);
+
+      // 1. 成績テーブル
+      const videos = Array.isArray(rep.videos) ? rep.videos : [];
+      if (videos.length > 0) {
+        const tblWrap = createEl("div", "trend-table-wrap");
+        const tbl = createEl("table", "trend-table");
+        const thead = createEl("thead");
+        const hr = createEl("tr");
+        ["媒体", "タイトル", "再生", "いいね", "保存", "シェア", "コメント"].forEach((h) => {
+          hr.appendChild(createEl("th", "", h));
+        });
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tbody = createEl("tbody");
+        videos.forEach((v) => {
+          const tr = createEl("tr");
+          tr.appendChild(createEl("td", "", v.platform || ""));
+          const titleTd = createEl("td");
+          if (v.url) {
+            const a = createEl("a", "trend-link", v.title || "");
+            a.href = v.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            titleTd.appendChild(a);
+          } else {
+            titleTd.textContent = v.title || "";
+          }
+          tr.appendChild(titleTd);
+          [v.views, v.likes, v.saves, v.shares, v.comments].forEach((n) => {
+            tr.appendChild(createEl("td", "num", String(n ?? 0)));
+          });
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        tblWrap.appendChild(tbl);
+        panel.appendChild(tblWrap);
+      }
+
+      // 2. 傾向分析 ＆ 次回おすすめ企画
+      const grid = createEl("div", "trend-grid");
+      const analysisCard = createEl("div", "trend-card");
+      analysisCard.appendChild(createEl("h3", "", "🔍 上位動画の勝ちパターン分析"));
+      const cleanAnalysis = (rep.analysis_markdown || "").replace(/^##.*\n+/, "").trim();
+      analysisCard.appendChild(createEl("p", "trend-body-text", cleanAnalysis));
+      grid.appendChild(analysisCard);
+
+      const ideasCard = createEl("div", "trend-card");
+      ideasCard.appendChild(createEl("h3", "", "💡 次回おすすめ企画トップ3"));
+      const ol = createEl("ol", "trend-ideas-list");
+      (rep.next_ideas || []).forEach((idea) => {
+        ol.appendChild(createEl("li", "", idea));
+      });
+      ideasCard.appendChild(ol);
+
+      const plan = rep.selected_plan || {};
+      if (plan.title) {
+        const planBox = createEl("div", "trend-plan-box");
+        planBox.appendChild(createEl("h4", "", `🎬 自動設計された次回台本：${plan.title}`));
+        if (plan.summary) planBox.appendChild(createEl("p", "trend-plan-summary", plan.summary));
+        (plan.scenes || []).forEach((sc) => {
+          const item = createEl("div", "trend-scene-item");
+          item.appendChild(
+            createEl("strong", "", `シーン${sc.scene_no}（${sc.character} / 約${sc.duration_sec}秒）`)
+          );
+          item.appendChild(createEl("span", "", `：${sc.subtitle}`));
+          planBox.appendChild(item);
+        });
+        ideasCard.appendChild(planBox);
+      }
+      grid.appendChild(ideasCard);
+      panel.appendChild(grid);
+      sec.appendChild(panel);
+      sec.hidden = false;
+    } catch (_) {
+      // レポート未生成時は非表示のまま
     }
   }
 
