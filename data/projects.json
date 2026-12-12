@@ -533,7 +533,7 @@
       "title": "第2話「卵は100円安い方を選ぶのに、高級クリームは即決」",
       "genre": "動物アニメ",
       "aspectRatio": "9:16",
-      "status": "試写確認中",
+      "status": "採用（投稿済み）",
       "updatedAt": "2026-12-08",
       "variants": [
         {
@@ -570,7 +570,8 @@
           "ok": true,
           "label": "ブランド透かし（りす恋）反映済み"
         }
-      ]
+      ],
+      "decision": "adopted"
     },
     {
       "id": "risukoi-ep01",

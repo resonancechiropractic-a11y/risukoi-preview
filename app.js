@@ -12,10 +12,11 @@
 
   function getDecision(id) {
     try {
-      return localStorage.getItem(`risukoi-decision-${id}`) || "";
-    } catch (_) {
-      return "";
-    }
+      const local = localStorage.getItem(`risukoi-decision-${id}`);
+      if (local) return local;
+    } catch (_) {}
+    const proj = projects.find((p) => p.id === id);
+    return (proj && proj.decision) ? proj.decision : "";
   }
 
   function setDecision(id, val) {
