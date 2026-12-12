@@ -13,8 +13,8 @@
           "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
           "recommended": true,
           "voiceType": "仮音声（edge-tts）＋コミカルBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre1",
-          "sizeMB": 8.96
+          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre2",
+          "sizeMB": 8.52
         }
       ],
       "sns": {
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（8.96 MB）で配置済み"
+          "label": "15MB未満（8.52 MB）で配置済み"
         },
         {
           "ok": true,
@@ -53,8 +53,8 @@
           "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
           "recommended": true,
           "voiceType": "仮音声（edge-tts）＋元足音SFX＋コミカルBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=pre1",
-          "sizeMB": 6.74
+          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=pre2",
+          "sizeMB": 6.26
         }
       ],
       "sns": {
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.74 MB）で配置済み"
+          "label": "15MB未満（6.26 MB）で配置済み"
         },
         {
           "ok": true,
