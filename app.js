@@ -647,7 +647,7 @@
     const snsTitle = deriveCleanSnsTitle(project);
     const rawCaption = (project.sns && (project.sns.caption || project.sns.text)) || "";
     const cleanedCaption = rawCaption
-      .replace(/『りすこい[^』]*』\s*第\d+話[^。\n]*[。✨🌰]*/g, "")
+      .replace(/『(?:りすこい|りす恋)[^』]*』\s*第\d+話[^。\n]*[。✨🌰]*/g, "")
       .replace(/^【[^】]+】\s*\n?/, "")
       .trim();
     const voiceCredit = deriveVoicevoxCredits(currentVariant);

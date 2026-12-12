@@ -27,6 +27,8 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .container {
@@ -108,6 +110,16 @@ html, body {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.detail-area,
+.project-list-panel,
+.trend-section,
+.trend-card {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-header {
@@ -782,4 +794,58 @@ html, body {
   font-size: 13px;
   padding: 4px 0;
   border-top: 1px dashed #e2d5c3;
+  overflow-wrap: anywhere;
+}
+
+.copy-box-text,
+.memo-text,
+.trend-body-text,
+.trend-link {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding: 0 10px;
+  }
+  .site-header {
+    padding: 12px 0;
+  }
+  .site-header h1 {
+    font-size: 18px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .video-stage.is-portrait {
+    width: 100%;
+    height: auto;
+    max-height: 76vh;
+    aspect-ratio: 9 / 16;
+  }
+  .video-stage.is-portrait video {
+    width: 100%;
+    height: 100%;
+  }
+  .decision-grid {
+    gap: 6px;
+  }
+  .decision-btn {
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+  .trend-panel {
+    padding: 12px;
+  }
+  .trend-grid {
+    grid-template-columns: 1fr;
+  }
+  .trend-table {
+    font-size: 12px;
+  }
+  .trend-table th,
+  .trend-table td {
+    padding: 6px;
+  }
 }
