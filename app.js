@@ -25,11 +25,11 @@
   }
 
   function syncToCloud(id, decisionVal, memoVal) {
-    if (!SYNC_API_URL) return;
+    if (!SYNC_API_URL) return Promise.resolve();
     const payload = { project_id: id };
     if (decisionVal !== undefined) payload.decision = decisionVal;
     if (memoVal !== undefined) payload.memo = memoVal;
-    fetch(SYNC_API_URL, {
+    return fetch(SYNC_API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload),
@@ -775,7 +775,8 @@
             }
           }
         } catch (_) {}
-        // 過去のローカル判定（localStorage）でクラウド未登録のものがあれば自動同期
+        // 過去のローカル判定（localStorage）でクラウド未登録のものがあれば順番に自動同期
+        const pendingSyncs = [];
         projects.forEach((p) => {
           const pid = p && p.id;
           if (!pid) return;
@@ -792,9 +793,21 @@
               decision: hasCloudDec ? sharedState[pid].decision : localDec,
               memo: hasCloudMemo ? sharedState[pid].memo : localMemo,
             });
-            syncToCloud(pid, hasCloudDec ? undefined : (localDec || undefined), hasCloudMemo ? undefined : (localMemo || undefined));
+            pendingSyncs.push({
+              pid,
+              dec: hasCloudDec ? undefined : (localDec || undefined),
+              memo: hasCloudMemo ? undefined : (localMemo || undefined),
+            });
           }
         });
+        if (pendingSyncs.length > 0) {
+          (async () => {
+            for (const item of pendingSyncs) {
+              await syncToCloud(item.pid, item.dec, item.memo);
+            }
+            showToast(`${pendingSyncs.length}件の判定をクラウドへ同期しました`);
+          })();
+        }
       }
       renderProjectList();
       renderDetail();
