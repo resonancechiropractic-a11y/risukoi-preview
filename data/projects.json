@@ -212,9 +212,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・夜パジャマ＆すっぴん・暗い部屋オチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元SFX＋夜オルゴールBGM）",
-          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv9",
-          "sizeMB": 5.43
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋元SFX＋夜オルゴールBGM",
+          "videoPath": "videos/docs_videos_risukoi-r003.mp4?v=vv10",
+          "sizeMB": 5.8
         }
       ],
       "sns": {
@@ -252,9 +252,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替＋元ピアノ音＋壮大オーケストラ演出）",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv8",
-          "sizeMB": 3.33
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋元ピアノ音＋壮大オーケストラ演出",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv9",
+          "sizeMB": 3.73
         }
       ],
       "sns": {
@@ -376,9 +376,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow + 声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（クロエ:あんこもん感情切替 / 後輩:玄野武宏＋スパイ風BGM）",
-          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv8",
-          "sizeMB": 6.48
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98 / 後輩:Puck）＋スパイ風BGM",
+          "videoPath": "videos/docs_videos_risukoi-c01.mp4?v=vv9",
+          "sizeMB": 6.57
         }
       ],
       "sns": {
