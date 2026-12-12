@@ -1,6 +1,44 @@
 {
   "projects": [
     {
+      "id": "risukoi-rick-01",
+      "title": "「今日は奢るよ！税込400円までね！」",
+      "status": "試写確認中",
+      "date": "2026-12-12",
+      "aspect": "portrait",
+      "variants": [
+        {
+          "label": "完成版（公式リック＆ハンナ・Gemini TTS＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-rick-01.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "客席2人だけの小さな舞台のあと、ファミレスで「今日は奢るよ！800円分ポイントあるから、税込400円までね！」とドヤ顔するリック🐿️💸\n満面の笑みで拍手するハンナの優しさが尊すぎる…！✨\n\n🌰 公式オンラインショップはこちら：https://powerplate-news.com/shop/",
+        "hashtags": "#りす恋 #動物アニメ #ショートアニメ #恋愛あるある #お笑い芸人 #大人女子 #癒やし動画 #3Dアニメ"
+      },
+      "memo": "Google Flow（素材モード：公式リック・ハンナ参照）＋Gemini TTS＋playful_comedy.wav。音声試聴チェック合格済み。"
+    },
+    {
+      "id": "risukoi-rick-02",
+      "title": "「食べ放題デート（前編）」",
+      "status": "試写確認中",
+      "date": "2026-12-12",
+      "aspect": "portrait",
+      "variants": [
+        {
+          "label": "完成版（公式リック・ハンナ・リック母・Gemini TTS＋BGM）",
+          "videoPath": "videos/docs_videos_risukoi-rick-02.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "「今日は食べ放題行こう！ちょっと遠いけど！」と連れて行かれた先がまさかのリックの実家！？🐿️🏠\n「おかわり自由だよ！」に突然の訪問で大パニックのハンナが可愛すぎる😂✨\n\n🌰 公式オンラインショップはこちら：https://powerplate-news.com/shop/",
+        "hashtags": "#りす恋 #動物アニメ #ショートアニメ #デートあるある #実家 #恋愛コメディ #癒やし動画 #3Dアニメ"
+      },
+      "memo": "Google Flow（素材モード：公式リック・ハンナ・リック母参照）＋Gemini TTS＋playful_comedy.wav。音声試聴チェック合格済み。"
+    },
+    {
       "id": "risukoi-r009",
       "title": "「服はあるのに、着たい服がない」",
       "genre": "動物アニメ",
