@@ -10,15 +10,15 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "改訂版（眉尻まで真っ白ポポ＋無音翌朝＋単一BGM・自然な男の子声）",
+          "label": "完成版（翌朝の連続登場＋眉尻まで真っ白ポポ＋マグ置きのやれやれオチ）",
           "recommended": true,
-          "voiceType": "Gemini TTS（エマ:Aoede / ポポ:Leda 1.12・0.94）＋コミカルBGM",
-          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv3",
-          "sizeMB": 6.71
+          "voiceType": "Gemini TTS（エマ:Aoede / ポポ:Leda 1.17高め）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv4",
+          "sizeMB": 6.72
         }
       ],
       "sns": {
-        "caption": "【若い頃のメイク】\n昔の写真を見ながら細眉メイクを再現していたエマに、ポポが「ママ、昔は眉毛なかったの？」🐿️💄\n「これがおしゃれだったのよ〜！」と得意げに答えた翌朝、ポポの衝撃の一言にエマ盛大にずっこけ😂",
+        "caption": "【若い頃のメイク】\n昔の写真を見ながら細眉メイクを再現していたエマに、ポポが「ママ、昔は眉毛なかったの？」🐿️💄\n「これがおしゃれだったのよ〜！」と得意げに答えた翌朝、真っ白な眉毛で駆け寄ってきたポポに、エマは思わず頭を抱えて「はぁ……やれやれ……」😂",
         "hashtags": "#りすこい #メイクあるある #子育てあるある #細眉 #大人女子 #ショートアニメ"
       },
       "checks": [
@@ -28,7 +28,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（6.71 MB）で配置済み"
+          "label": "15MB未満（6.72 MB）で配置済み"
         },
         {
           "ok": true,
@@ -50,11 +50,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "改訂版（同一背景＋華やか大人メイク＋滑らかスライド＆ハの字まゆげ）",
+          "label": "完成版（同一背景＋華やか大人メイク＋滑らかスライド＆口パク同期「えっ！」）",
           "recommended": true,
           "voiceType": "Gemini TTS（エマ:Aoede / クロエ:Leda 1.07・0.98）＋カフェボサノバBGM",
-          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv4",
-          "sizeMB": 4.84
+          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv5",
+          "sizeMB": 5.03
         }
       ],
       "sns": {
@@ -68,7 +68,7 @@
         },
         {
           "ok": true,
-          "label": "15MB未満（4.84 MB）で配置済み"
+          "label": "15MB未満（5.03 MB）で配置済み"
         },
         {
           "ok": true,
