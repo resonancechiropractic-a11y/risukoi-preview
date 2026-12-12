@@ -252,9 +252,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・案C 独り占めオチ）",
           "recommended": true,
-          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋元ピアノ音＋壮大オーケストラ演出",
-          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv9",
-          "sizeMB": 3.73
+          "voiceType": "Gemini TTS（クロエ:Leda 1.07・0.98）＋冒頭オルゴール＋ピアノ音＋壮大オーケストラ演出",
+          "videoPath": "videos/docs_videos_risukoi-r006.mp4?v=vv10",
+          "sizeMB": 3.74
         }
       ],
       "sns": {
@@ -290,11 +290,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
+          "label": "完成版（棚戻し＆笑顔オチ・ハンナ×クロエ最新Gemini TTS）",
           "recommended": true,
           "voiceType": "Gemini TTS（ハンナ:Zephyr / クロエ:Leda）＋ほっこりBGM",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv8",
-          "sizeMB": 3.82
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv9",
+          "sizeMB": 5.99
         }
       ],
       "sns": {
