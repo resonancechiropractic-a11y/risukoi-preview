@@ -145,6 +145,7 @@
       { id: "all", label: "すべて" },
       { id: "pending", label: "未判定" },
       { id: "adopted", label: "採用" },
+      { id: "hold", label: "保留" },
       { id: "rejected", label: "不採用" }
     ];
     filters.forEach((f) => {
@@ -172,6 +173,7 @@
       const dec = getDecision(project.id);
       if (activeFilter === "pending" && dec) return;
       if (activeFilter === "adopted" && dec !== "adopted") return;
+      if (activeFilter === "hold" && dec !== "hold") return;
       if (activeFilter === "rejected" && dec !== "rejected") return;
 
       const btn = createEl("button", "project-item");
