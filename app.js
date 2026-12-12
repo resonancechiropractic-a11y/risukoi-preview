@@ -121,6 +121,18 @@
     return el;
   }
 
+  function cleanDisplayTitle(rawTitle) {
+    const raw = (rawTitle || "").trim();
+    if (!raw) return "無題の動画";
+    const bracketMatch = raw.match(/「([^」]+)」/);
+    if (bracketMatch) return bracketMatch[1].trim();
+    return raw
+      .replace(/^[A-Za-z]\d+\s*/, "")
+      .replace(/^第\d+話\s*/, "")
+      .replace(/（[^）]*）/g, "")
+      .trim() || raw;
+  }
+
   function renderProjectList() {
     projectListEl.innerHTML = "";
     projectCountEl.textContent = `${projects.length}件`;
@@ -178,7 +190,7 @@
       }
       meta.appendChild(status);
 
-      const title = createEl("p", "project-item-title", project.title || "無題の動画");
+      const title = createEl("p", "project-item-title", cleanDisplayTitle(project.title));
       const variantCount = Array.isArray(project.variants) ? project.variants.length : 0;
       const sub = createEl(
         "p",
@@ -217,7 +229,7 @@
     // 1. 作品ヘッダーカード
     const headerCard = createEl("div", "panel detail-header-card");
     const titleRow = createEl("div", "detail-title-row");
-    titleRow.appendChild(createEl("h2", "detail-title", project.title || "無題の動画"));
+    titleRow.appendChild(createEl("h2", "detail-title", cleanDisplayTitle(project.title)));
 
     const statusBadge = createEl("span", "status-badge", project.status || "準備中");
     if (project.status === "公開OK" || project.status === "完成") {
@@ -590,14 +602,11 @@
     const snsHeader = createEl("div", "panel-header");
     snsHeader.appendChild(createEl("h2", "", "SNS投稿文＆ハッシュタグ"));
 
-    const deriveYoutubeTitle = (p) => {
-      if (p.sns && p.sns.youtubeTitle) return p.sns.youtubeTitle;
-      const raw = p.title || "";
-      const bracketMatch = raw.match(/「([^」]+)」/);
-      const clean = bracketMatch
-        ? bracketMatch[1].trim()
-        : raw.replace(/^[A-Z]\d+\s*/, "").replace(/（[^）]*）/g, "").trim();
-      return `${clean} #りすこい #ショートアニメ`;
+    const deriveCleanSnsTitle = (p) => {
+      if (p.sns && p.sns.youtubeTitle) {
+        return p.sns.youtubeTitle.replace(/#[^\s#]+/g, "").trim();
+      }
+      return cleanDisplayTitle(p.title);
     };
 
     const deriveVoicevoxCredits = (variant) => {
@@ -625,13 +634,17 @@
       return found.length > 0 ? `声: ${found.join(" / ")}` : "";
     };
 
-    const ytTitle = deriveYoutubeTitle(project);
+    const snsTitle = deriveCleanSnsTitle(project);
     const rawCaption = (project.sns && (project.sns.caption || project.sns.text)) || "";
+    const cleanedCaption = rawCaption
+      .replace(/『りすこい[^』]*』\s*第\d+話[^。\n]*[。✨🌰]*/g, "")
+      .replace(/^【[^】]+】\s*\n?/, "")
+      .trim();
     const voiceCredit = deriveVoicevoxCredits(currentVariant);
     const snsCaption =
-      voiceCredit && !rawCaption.includes("VOICEVOX:")
-        ? [rawCaption, voiceCredit].filter(Boolean).join("\n\n")
-        : rawCaption;
+      voiceCredit && !cleanedCaption.includes("VOICEVOX:")
+        ? [snsTitle, cleanedCaption, voiceCredit].filter(Boolean).join("\n\n")
+        : [snsTitle, cleanedCaption].filter(Boolean).join("\n\n");
     const snsTags = (project.sns && project.sns.hashtags) || "";
     const combinedSns = [snsCaption, snsTags].filter(Boolean).join("\n\n");
 
@@ -645,13 +658,13 @@
 
     const ytTitleBox = createEl("div", "copy-box");
     const ytTitleHead = createEl("div", "copy-box-header");
-    ytTitleHead.appendChild(createEl("span", "copy-box-label", "YouTube Shorts 用タイトル（内部IDなし）"));
+    ytTitleHead.appendChild(createEl("span", "copy-box-label", "3SNS共通タイトル（YouTube・インスタ・TikTok／内部ID・タグなし）"));
     const copyYtBtn = createEl("button", "btn btn-secondary btn-small", "タイトルをコピー");
     copyYtBtn.type = "button";
-    copyYtBtn.addEventListener("click", () => copyText(ytTitle, "YouTube Shorts 用タイトル"));
+    copyYtBtn.addEventListener("click", () => copyText(snsTitle, "3SNS共通タイトル"));
     ytTitleHead.appendChild(copyYtBtn);
     ytTitleBox.appendChild(ytTitleHead);
-    ytTitleBox.appendChild(createEl("pre", "copy-text", ytTitle));
+    ytTitleBox.appendChild(createEl("pre", "copy-text", snsTitle));
     snsBlock.appendChild(ytTitleBox);
 
     const captionBox = createEl("div", "copy-box");
