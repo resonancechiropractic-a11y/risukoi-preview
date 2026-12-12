@@ -1,6 +1,86 @@
 {
   "projects": [
     {
+      "id": "risukoi-r009",
+      "title": "「服はあるのに、着たい服がない」",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-12",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
+          "recommended": true,
+          "voiceType": "仮音声（edge-tts）＋コミカルBGM ※17:05に最新Gemini TTSへ自動切替",
+          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre1",
+          "sizeMB": 8.96
+        }
+      ],
+      "sns": {
+        "caption": "【服はあるのに、着たい服がない】\nクローゼットから服をポイポイ出しながら「服はあるのに、着たい服がない〜！」→閃いた顔で「あ、この前買った服にしよう！」🐿️👗\n歯医者のオリバー先生に上品に挨拶して帰宅したら、首元にセールの値札タグが…！ハサミで切る横でどんぐりモグモグのポポに癒やされる😂",
+        "hashtags": "#りすこい #服あるある #コーデ悩み #大人女子 #歯医者 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（8.96 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ（公式オリバー＆ポポ共演）＋オリジナルBGM適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
+      "id": "risukoi-n07",
+      "title": "「推しの言いつけ、守れない女」",
+      "genre": "動物アニメ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-12",
+      "variants": [
+        {
+          "id": "ver-a",
+          "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
+          "recommended": true,
+          "voiceType": "仮音声（edge-tts）＋元足音SFX＋コミカルBGM ※17:05に最新Gemini TTSへ自動切替",
+          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=pre1",
+          "sizeMB": 6.74
+        }
+      ],
+      "sns": {
+        "caption": "【推しの言いつけ、守れない女】\n推しのルシファー様から「明日のライブのために早く寝てね！」と言われて「うん、絶対寝る！」と誓ったクロエ🐿️✨\nなのに深夜3時、誰にも迷惑かけない無音・全力つま先立ちリハーサル…翌朝「……推しの言いつけ、1ミリも守れなかった」😂",
+        "hashtags": "#りすこい #推し活あるある #推し活 #ライブ前日 #大人女子 #ショートアニメ"
+      },
+      "checks": [
+        {
+          "ok": true,
+          "label": "スマホ向け比率（9:16）で確認済み"
+        },
+        {
+          "ok": true,
+          "label": "15MB未満（6.74 MB）で配置済み"
+        },
+        {
+          "ok": true,
+          "label": "Google Flow 3Dアニメ（公式ルシファー登場）＋オリジナルBGM適用済み"
+        },
+        {
+          "ok": true,
+          "label": "ブランド透かし（© りすこい）＆字幕セーフゾーン対応済み"
+        }
+      ]
+    },
+    {
       "id": "risukoi-r008",
       "title": "R008「若い頃のメイク」（エマ×ポポ・翌朝の細眉オチ）",
       "genre": "動物アニメ",
