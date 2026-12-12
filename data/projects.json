@@ -12,8 +12,8 @@
           "id": "ver-a",
           "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
           "recommended": true,
-          "voiceType": "仮音声（edge-tts）＋パリ風ファッションスウィングBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre3",
+          "voiceType": "仮音声（edge-tts）＋おしゃれエレピ＆フルートBGM ※17:05に最新Gemini TTSへ自動切替",
+          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre4",
           "sizeMB": 8.52
         }
       ],
