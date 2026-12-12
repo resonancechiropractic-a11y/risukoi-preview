@@ -10,11 +10,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "完成版（Google Flow 3Dアニメ・最新ボイス＋コミカルBGM）",
+          "label": "改訂版（白跡の完全眉毛なしポポ＋涙なしずっこけ・最新ボイス）",
           "recommended": true,
-          "voiceType": "Gemini TTS（エマ:Aoede）＋VOICEVOX（ポポ:春歌ナナ）＋コミカルBGM",
-          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv1",
-          "sizeMB": 6.85
+          "voiceType": "Gemini TTS（エマ:Aoede / ポポ:Leda高め）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-r008.mp4?v=vv2",
+          "sizeMB": 6.86
         }
       ],
       "sns": {
@@ -50,11 +50,11 @@
       "variants": [
         {
           "id": "ver-a",
-          "label": "改訂版（ビフォー派手メイク→アフター大人メイク・えっ！オチ）",
+          "label": "改訂版（派手→華やか大人メイク＋ハの字まゆげ困り顔・ボサノバBGM）",
           "recommended": true,
-          "voiceType": "Gemini TTS（エマ:Aoede / クロエ:Leda 1.07・0.98）＋コミカルBGM",
-          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv2",
-          "sizeMB": 4.88
+          "voiceType": "Gemini TTS（エマ:Aoede / クロエ:Leda 1.07・0.98）＋カフェボサノバBGM",
+          "videoPath": "videos/docs_videos_risukoi-n03.mp4?v=vv3",
+          "sizeMB": 4.65
         }
       ],
       "sns": {
@@ -132,9 +132,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×ポポ）",
           "recommended": true,
-          "voiceType": "Gemini TTS（エマ:Aoede）＋VOICEVOX（ポポ:春歌ナナ）＋夜オルゴールBGM",
-          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv10",
-          "sizeMB": 5.67
+          "voiceType": "Gemini TTS（エマ:Aoede / ポポ:Leda高め）＋夜オルゴールBGM",
+          "videoPath": "videos/docs_videos_risukoi-p05.mp4?v=vv11",
+          "sizeMB": 5.93
         }
       ],
       "sns": {
@@ -172,9 +172,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・エマ×クロエ×ハンナ3人掛け合い）",
           "recommended": true,
-          "voiceType": "VOICEVOX（エマ:ブイブイ・コバコ / クロエ:あんこもん感情切替 / ハンナ:雨晴はう＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv8",
-          "sizeMB": 7.68
+          "voiceType": "Gemini TTS（エマ:Aoede / クロエ:Leda / ハンナ:Zephyr）＋コミカルBGM",
+          "videoPath": "videos/docs_videos_risukoi-d01.mp4?v=vv9",
+          "sizeMB": 8.25
         }
       ],
       "sns": {
@@ -292,9 +292,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ・ハンナ×クロエ声優ボイス）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:雨晴はう / クロエ:あんこもん感情切替＋BGM）",
-          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv7",
-          "sizeMB": 3.2
+          "voiceType": "Gemini TTS（ハンナ:Zephyr / クロエ:Leda）＋ほっこりBGM",
+          "videoPath": "videos/docs_videos_risukoi-h11.mp4?v=vv8",
+          "sizeMB": 3.82
         }
       ],
       "sns": {
@@ -332,9 +332,9 @@
           "id": "ver-a",
           "label": "完成版（Google Flow 3Dアニメ + Gemini TTS 話者別声優）",
           "recommended": true,
-          "voiceType": "VOICEVOX（ハンナ:雨晴はう / 店員:玄野武宏＋カフェボサノバBGM）",
-          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv6",
-          "sizeMB": 4.46
+          "voiceType": "Gemini TTS（ハンナ:Zephyr）＋VOICEVOX（店員:玄野武宏）＋カフェボサノバBGM",
+          "videoPath": "videos/docs_videos_risukoi-h05.mp4?v=vv7",
+          "sizeMB": 4.97
         }
       ],
       "sns": {
