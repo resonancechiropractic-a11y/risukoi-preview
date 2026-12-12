@@ -4,13 +4,18 @@
   const detailEl = document.getElementById("project-detail");
   const toastEl = document.getElementById("toast");
 
+  const SYNC_API_URL = "https://script.google.com/macros/s/AKfycbz-qXq-IpG_E3o1rmPXk2X1Ei5bJmaZRomYyJRw6rN4GB4DFh1sW-zWjhXkXyq6dZ-l/exec";
   let projects = [];
+  let sharedState = {};
   let activeProjectIndex = 0;
   let activeVariantIndex = 0;
   let activeFilter = "all";
   let localServerAvailable = false;
 
   function getDecision(id) {
+    if (sharedState[id] && sharedState[id].decision !== undefined) {
+      return sharedState[id].decision;
+    }
     try {
       const local = localStorage.getItem(`risukoi-decision-${id}`);
       if (local) return local;
@@ -19,11 +24,25 @@
     return (proj && proj.decision) ? proj.decision : "";
   }
 
+  function syncToCloud(id, decisionVal, memoVal) {
+    if (!SYNC_API_URL) return;
+    const payload = { project_id: id };
+    if (decisionVal !== undefined) payload.decision = decisionVal;
+    if (memoVal !== undefined) payload.memo = memoVal;
+    fetch(SYNC_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  }
+
   function setDecision(id, val) {
+    sharedState[id] = Object.assign({}, sharedState[id] || {}, { decision: val || "" });
     try {
       if (val) localStorage.setItem(`risukoi-decision-${id}`, val);
       else localStorage.removeItem(`risukoi-decision-${id}`);
     } catch (_) {}
+    syncToCloud(id, val || "", undefined);
   }
 
   function decisionLabel(val) {
@@ -746,6 +765,17 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       projects = Array.isArray(data.projects) ? data.projects : [];
+      if (SYNC_API_URL) {
+        try {
+          const sRes = await fetch(`${SYNC_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            if (sData && sData.ok && sData.decisions) {
+              sharedState = sData.decisions;
+            }
+          }
+        } catch (_) {}
+      }
       renderProjectList();
       renderDetail();
       await loadSnsReport();
