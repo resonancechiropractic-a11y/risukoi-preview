@@ -141,12 +141,20 @@
     const filterHost = document.getElementById("project-filter-bar");
     const filterBar = filterHost || createEl("div", "filter-bar");
     if (filterHost) filterHost.innerHTML = "";
+    const counts = { all: projects.length, pending: 0, adopted: 0, hold: 0, rejected: 0 };
+    projects.forEach((p) => {
+      const d = getDecision(p.id);
+      if (d === "adopted") counts.adopted += 1;
+      else if (d === "hold") counts.hold += 1;
+      else if (d === "rejected") counts.rejected += 1;
+      else counts.pending += 1;
+    });
     const filters = [
-      { id: "all", label: "すべて" },
-      { id: "pending", label: "未判定" },
-      { id: "adopted", label: "採用" },
-      { id: "hold", label: "保留" },
-      { id: "rejected", label: "不採用" }
+      { id: "all", label: `すべて（${counts.all}）` },
+      { id: "pending", label: `未判定（${counts.pending}）` },
+      { id: "adopted", label: `採用（${counts.adopted}）` },
+      { id: "hold", label: `保留（${counts.hold}）` },
+      { id: "rejected", label: `不採用（${counts.rejected}）` }
     ];
     filters.forEach((f) => {
       const fBtn = createEl("button", `filter-pill ${activeFilter === f.id ? "is-active" : ""}`, f.label);
