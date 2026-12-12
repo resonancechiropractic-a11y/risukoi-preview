@@ -775,6 +775,26 @@
             }
           }
         } catch (_) {}
+        // 過去のローカル判定（localStorage）でクラウド未登録のものがあれば自動同期
+        projects.forEach((p) => {
+          const pid = p && p.id;
+          if (!pid) return;
+          const hasCloudDec = sharedState[pid] && sharedState[pid].decision !== undefined && sharedState[pid].decision !== "";
+          const hasCloudMemo = sharedState[pid] && sharedState[pid].memo !== undefined && sharedState[pid].memo !== "";
+          let localDec = "";
+          let localMemo = "";
+          try {
+            localDec = localStorage.getItem(`risukoi-decision-${pid}`) || "";
+            localMemo = localStorage.getItem(`risukoi-memo-${pid}`) || "";
+          } catch (_) {}
+          if ((!hasCloudDec && localDec) || (!hasCloudMemo && localMemo)) {
+            sharedState[pid] = Object.assign({}, sharedState[pid] || {}, {
+              decision: hasCloudDec ? sharedState[pid].decision : localDec,
+              memo: hasCloudMemo ? sharedState[pid].memo : localMemo,
+            });
+            syncToCloud(pid, hasCloudDec ? undefined : (localDec || undefined), hasCloudMemo ? undefined : (localMemo || undefined));
+          }
+        });
       }
       renderProjectList();
       renderDetail();
