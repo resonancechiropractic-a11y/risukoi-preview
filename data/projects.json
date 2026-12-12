@@ -12,8 +12,8 @@
           "id": "ver-a",
           "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
           "recommended": true,
-          "voiceType": "仮音声（edge-tts）＋コミカルBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre2",
+          "voiceType": "仮音声（edge-tts）＋パリ風ファッションスウィングBGM ※17:05に最新Gemini TTSへ自動切替",
+          "videoPath": "videos/docs_videos_risukoi-r009.mp4?v=pre3",
           "sizeMB": 8.52
         }
       ],
@@ -52,9 +52,9 @@
           "id": "ver-a",
           "label": "仮音声プレビュー（映像確認用・17:05に最新Gemini TTSへ自動切替予定）",
           "recommended": true,
-          "voiceType": "仮音声（edge-tts）＋元足音SFX＋コミカルBGM ※17:05に最新Gemini TTSへ自動切替",
-          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=pre2",
-          "sizeMB": 6.26
+          "voiceType": "仮音声（edge-tts）＋キラキラアイドルポップBGM ※17:05に最新Gemini TTSへ自動切替",
+          "videoPath": "videos/docs_videos_risukoi-n07.mp4?v=pre3",
+          "sizeMB": 6.25
         }
       ],
       "sns": {
