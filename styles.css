@@ -361,8 +361,16 @@ html, body {
   background: #141311;
 }
 
+.video-stage.is-landscape {
+  width: 100%;
+  min-height: 200px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
 .video-stage.is-landscape video {
+  width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: contain;
 }
 
 .video-placeholder {
@@ -848,4 +856,11 @@ html, body {
   .trend-table td {
     padding: 6px;
   }
+}
+
+/* 長尺動画（16:9）プレビューセクション */
+.long-layout {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 2px dashed rgba(139, 94, 60, 0.22);
 }

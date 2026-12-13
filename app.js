@@ -1,16 +1,41 @@
 (() => {
-  const projectListEl = document.getElementById("project-list");
-  const projectCountEl = document.getElementById("project-count");
-  const detailEl = document.getElementById("project-detail");
   const toastEl = document.getElementById("toast");
 
   const SYNC_API_URL = "https://script.google.com/macros/s/AKfycbz-qXq-IpG_E3o1rmPXk2X1Ei5bJmaZRomYyJRw6rN4GB4DFh1sW-zWjhXkXyq6dZ-l/exec";
   let projects = [];
   let sharedState = {};
-  let activeProjectIndex = 0;
-  let activeVariantIndex = 0;
-  let activeFilter = "all";
   let localServerAvailable = false;
+
+  const shortSection = {
+    id: "short",
+    listEl: document.getElementById("project-list"),
+    countEl: document.getElementById("project-count"),
+    detailEl: document.getElementById("project-detail"),
+    filterHostId: "project-filter-bar",
+    items: [],
+    activeIndex: 0,
+    activeVariant: 0,
+    activeFilter: "all",
+    emptyMsg: "まだショート動画が登録されていません。",
+  };
+
+  const longSection = {
+    id: "long",
+    listEl: document.getElementById("long-project-list"),
+    countEl: document.getElementById("long-project-count"),
+    detailEl: document.getElementById("long-project-detail"),
+    filterHostId: "long-project-filter-bar",
+    items: [],
+    activeIndex: 0,
+    activeVariant: 0,
+    activeFilter: "all",
+    emptyMsg: "長尺動画（16:9・夜更かし読書会）はまだ登録されていません。作成されるとここに横長プレイヤーで表示されます。",
+  };
+
+  function isLongProject(project) {
+    if (!project) return false;
+    return project.format === "long" || String(project.aspectRatio || "").includes("16:9");
+  }
 
   function getDecision(id) {
     if (sharedState[id] && sharedState[id].decision !== undefined) {
@@ -153,16 +178,20 @@
       .trim() || raw;
   }
 
-  function renderProjectList() {
-    projectListEl.innerHTML = "";
-    projectCountEl.textContent = `${projects.length}件`;
+  function renderProjectList(sec = shortSection) {
+    const listEl = sec.listEl;
+    const countEl = sec.countEl;
+    if (!listEl || !countEl) return;
+    const items = sec.items;
+    listEl.innerHTML = "";
+    countEl.textContent = `${items.length}件`;
 
     // フィルター＆判定結果コピーバー（一覧の上に横並び配置）
-    const filterHost = document.getElementById("project-filter-bar");
+    const filterHost = document.getElementById(sec.filterHostId);
     const filterBar = filterHost || createEl("div", "filter-bar");
     if (filterHost) filterHost.innerHTML = "";
-    const counts = { all: projects.length, pending: 0, adopted: 0, hold: 0, rejected: 0 };
-    projects.forEach((p) => {
+    const counts = { all: items.length, pending: 0, adopted: 0, hold: 0, rejected: 0 };
+    items.forEach((p) => {
       const d = getDecision(p.id);
       if (d === "adopted") counts.adopted += 1;
       else if (d === "hold") counts.hold += 1;
@@ -177,38 +206,38 @@
       { id: "rejected", label: `不採用（${counts.rejected}）` }
     ];
     filters.forEach((f) => {
-      const fBtn = createEl("button", `filter-pill ${activeFilter === f.id ? "is-active" : ""}`, f.label);
+      const fBtn = createEl("button", `filter-pill ${sec.activeFilter === f.id ? "is-active" : ""}`, f.label);
       fBtn.type = "button";
       fBtn.addEventListener("click", () => {
-        activeFilter = f.id;
-        renderProjectList();
+        sec.activeFilter = f.id;
+        renderProjectList(sec);
       });
       filterBar.appendChild(fBtn);
     });
     const copySummaryBtn = createEl("button", "filter-pill filter-copy-btn", "📋 判定コピー");
     copySummaryBtn.type = "button";
     copySummaryBtn.addEventListener("click", () => {
-      const lines = projects.map((p) => {
+      const lines = items.map((p) => {
         const d = getDecision(p.id);
         return `- [${p.id}] ${decisionLabel(d)} : ${p.title}`;
       });
       copyText("【試写室 判定まとめ】\n" + lines.join("\n"), "判定まとめ");
     });
     filterBar.appendChild(copySummaryBtn);
-    if (!filterHost) projectListEl.appendChild(filterBar);
+    if (!filterHost) listEl.appendChild(filterBar);
 
-    projects.forEach((project, idx) => {
+    items.forEach((project, idx) => {
       const dec = getDecision(project.id);
-      if (activeFilter === "pending" && dec) return;
-      if (activeFilter === "adopted" && dec !== "adopted") return;
-      if (activeFilter === "hold" && dec !== "hold") return;
-      if (activeFilter === "rejected" && dec !== "rejected") return;
+      if (sec.activeFilter === "pending" && dec) return;
+      if (sec.activeFilter === "adopted" && dec !== "adopted") return;
+      if (sec.activeFilter === "hold" && dec !== "hold") return;
+      if (sec.activeFilter === "rejected" && dec !== "rejected") return;
 
       const btn = createEl("button", "project-item");
       btn.type = "button";
       btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", idx === activeProjectIndex ? "true" : "false");
-      if (idx === activeProjectIndex) btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", idx === sec.activeIndex ? "true" : "false");
+      if (idx === sec.activeIndex) btn.classList.add("is-active");
 
       const meta = createEl("div", "project-item-meta");
       meta.appendChild(createEl("span", "", project.updatedAt || ""));
@@ -233,28 +262,30 @@
       btn.appendChild(sub);
 
       btn.addEventListener("click", () => {
-        activeProjectIndex = idx;
-        activeVariantIndex = 0;
-        renderProjectList();
-        renderDetail();
+        sec.activeIndex = idx;
+        sec.activeVariant = 0;
+        renderProjectList(sec);
+        renderDetail(sec);
       });
 
-      projectListEl.appendChild(btn);
+      listEl.appendChild(btn);
     });
   }
 
-  function renderDetail() {
+  function renderDetail(sec = shortSection) {
+    const detailEl = sec.detailEl;
+    if (!detailEl) return;
     detailEl.innerHTML = "";
-    const project = projects[activeProjectIndex];
+    const project = sec.items[sec.activeIndex];
     if (!project) {
       const empty = createEl("div", "empty-state");
-      empty.appendChild(createEl("p", "", "まだ作品が登録されていません。"));
+      empty.appendChild(createEl("p", "", sec.emptyMsg));
       detailEl.appendChild(empty);
       return;
     }
 
     const variants = Array.isArray(project.variants) ? project.variants : [];
-    const currentVariant = variants[activeVariantIndex] || variants[0] || null;
+    const currentVariant = variants[sec.activeVariant] || variants[0] || null;
 
     // 1. 作品ヘッダーカード
     const headerCard = createEl("div", "panel detail-header-card");
@@ -289,8 +320,8 @@
         const tab = createEl("button", "variant-tab");
         tab.type = "button";
         tab.setAttribute("role", "tab");
-        tab.setAttribute("aria-selected", vIdx === activeVariantIndex ? "true" : "false");
-        if (vIdx === activeVariantIndex) tab.classList.add("is-active");
+        tab.setAttribute("aria-selected", vIdx === sec.activeVariant ? "true" : "false");
+        if (vIdx === sec.activeVariant) tab.classList.add("is-active");
 
         tab.appendChild(document.createTextNode(variant.label || `案${vIdx + 1}`));
         if (variant.recommended) {
@@ -298,8 +329,8 @@
         }
 
         tab.addEventListener("click", () => {
-          activeVariantIndex = vIdx;
-          renderDetail();
+          sec.activeVariant = vIdx;
+          renderDetail(sec);
         });
         tabContainer.appendChild(tab);
       });
@@ -406,8 +437,8 @@
       dBtn.type = "button";
       dBtn.addEventListener("click", () => {
         setDecision(project.id, curDec === c.val ? "" : c.val);
-        renderProjectList();
-        renderDetail();
+        renderProjectList(sec);
+        renderDetail(sec);
         showToast(`${c.label} に設定しました`);
       });
       decisionGrid.appendChild(dBtn);
@@ -809,21 +840,28 @@
           })();
         }
       }
-      renderProjectList();
-      renderDetail();
+      shortSection.items = projects.filter((p) => !isLongProject(p));
+      longSection.items = projects.filter((p) => isLongProject(p));
+      renderProjectList(shortSection);
+      renderDetail(shortSection);
+      renderProjectList(longSection);
+      renderDetail(longSection);
       await loadSnsReport();
     } catch (err) {
-      projectCountEl.textContent = "0件";
-      detailEl.innerHTML = "";
-      const empty = createEl("div", "empty-state");
-      empty.appendChild(
-        createEl(
-          "p",
-          "",
-          "作品一覧（data/projects.json）を読み込めませんでした。GitHub Pages またはローカルサーバー経由で開いてください。"
-        )
-      );
-      detailEl.appendChild(empty);
+      if (shortSection.countEl) shortSection.countEl.textContent = "0件";
+      if (longSection.countEl) longSection.countEl.textContent = "0件";
+      if (shortSection.detailEl) {
+        shortSection.detailEl.innerHTML = "";
+        const empty = createEl("div", "empty-state");
+        empty.appendChild(
+          createEl(
+            "p",
+            "",
+            "作品一覧（data/projects.json）を読み込めませんでした。GitHub Pages またはローカルサーバー経由で開いてください。"
+          )
+        );
+        shortSection.detailEl.appendChild(empty);
+      }
     }
   }
 
