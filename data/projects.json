@@ -100,8 +100,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "v5完成版（約1分20秒 / 音声字幕完全一致・クロエ表情修正・ソフトフェード）",
-          "videoPath": "videos/risukoi-book01-1min.mp4?v=5",
+          "label": "v6完成版（約1分20秒 / 木枠・どんぐり・羊皮紙フレーム＋音声字幕完全一致）",
+          "videoPath": "videos/risukoi-book01-1min.mp4?v=6",
           "recommended": true
         },
         {
