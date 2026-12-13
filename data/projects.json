@@ -100,8 +100,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "v2 ワイプ版（約1分36秒 / 上3/4＋下1/4ワイプ＆ドラマパート入り）",
-          "videoPath": "videos/risukoi-book01-1min.mp4?v=1",
+          "label": "v2修正版（約1分20秒 / 話者一致・多アングル・和室清＆坊っちゃん）",
+          "videoPath": "videos/risukoi-book01-1min.mp4?v=2",
           "recommended": true
         },
         {
