@@ -1,6 +1,78 @@
 {
   "projects": [
     {
+      "id": "risukoi-c03",
+      "title": "「効率厨の休日」",
+      "concept": "仕事は超効率的なのに、休日のソファでは動かず横着して大惨事になるギャップ。",
+      "duration": "約10秒",
+      "character": "クロエ",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-c03.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "仕事は超効率的なのに、休日のズボラさで全部台無しにする現象なに？☕️😂\n最初から立てばよかった…ってなる人、挙手〜！🙋‍♀️🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #あるある #休日の過ごし方 #ズボラあるある #3Dアニメ"
+      }
+    },
+    {
+      "id": "risukoi-c04",
+      "title": "「インドア女子の憂鬱」",
+      "concept": "めんどくさい女子会、実は全員が中止を望んでいたインドア女子あるある。",
+      "duration": "約10秒",
+      "character": "クロエ・友人1・友人2",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-c04.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "約束の日が近づくほど「誰かリスケしてくれ…」って祈っちゃうのわかる？📱🛏️\n中止が決まった瞬間の幸福感、共感したらいいねしてね😂🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #あるある #インドア派 #女子会あるある #3Dアニメ"
+      }
+    },
+    {
+      "id": "risukoi-c05",
+      "title": "「仕事帰りのドラストあるある」",
+      "concept": "化粧水1本選ぶのに1時間悩み、閉店アナウンスで結局ネットで調べることにする。",
+      "duration": "約10秒",
+      "character": "クロエ",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-c05.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "ドラストで成分表と口コミ見比べてたら、平気で1時間経ってる現象なに？🧴📱\n結局決められずに帰った経験ある人、正直に教えて😂🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #あるある #ドラッグストア #美容あるある #3Dアニメ"
+      }
+    },
+    {
+      "id": "risukoi-h12",
+      "title": "「ハンナ先生の帰宅後」",
+      "concept": "保育園では完璧な先生なのに、帰宅後は力尽きてお風呂もイヤイヤになるギャップ。",
+      "duration": "約11秒",
+      "character": "ハンナ・ポポ",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-h12.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "外ではちゃんとしてるのに、帰宅した瞬間お風呂すら無理になるのわかる？🛁💦\n仕事終わりの自分、だいたいこうなる人〜！🙋‍♀️🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #あるある #仕事終わり #大人女子 #3Dアニメ"
+      }
+    },
+    {
       "id": "risukoi-book01-sample",
       "title": "「【夜更かし読書会】夏目漱石『坊っちゃん』（サンプル）」",
       "format": "long",
