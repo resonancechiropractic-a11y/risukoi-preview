@@ -100,9 +100,14 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "v1サンプル（約39秒 / Google Flow 16:9 × 固定ボイス）",
-          "videoPath": "videos/risukoi-book01-sample.mp4?v=1",
+          "label": "v2 ワイプ版（約1分36秒 / 上3/4＋下1/4ワイプ＆ドラマパート入り）",
+          "videoPath": "videos/risukoi-book01-1min.mp4?v=1",
           "recommended": true
+        },
+        {
+          "label": "v1シンプル版（約39秒 / Google Flow 16:9 × 固定ボイス）",
+          "videoPath": "videos/risukoi-book01-sample.mp4?v=1",
+          "recommended": false
         }
       ],
       "sns": {
