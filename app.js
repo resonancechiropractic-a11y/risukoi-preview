@@ -496,56 +496,206 @@
     feedbackActions.appendChild(clearFeedbackBtn);
     feedbackCard.appendChild(feedbackActions);
 
+    const micStatusEl = createEl("div", "mic-status");
+    micStatusEl.style.cssText = "display:none;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#8a6a4b;";
+    const micStatusText = createEl("span", "", "🎤 聞き取り中...");
+    const micMeterWrap = createEl("div", "");
+    micMeterWrap.style.cssText = "flex:1;height:6px;background:#efe6dc;border-radius:999px;overflow:hidden;max-width:160px;";
+    const micMeterFill = createEl("div", "");
+    micMeterFill.style.cssText = "height:100%;width:0%;background:#e06d3b;transition:width 60ms linear;";
+    micMeterWrap.appendChild(micMeterFill);
+    micStatusEl.appendChild(micStatusText);
+    micStatusEl.appendChild(micMeterWrap);
+    feedbackCard.insertBefore(micStatusEl, textarea);
+
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       micBtn.textContent = "🎤 キーボード音声可";
       micBtn.addEventListener("click", () => {
         textarea.focus();
-        showToast("このブラウザではキーボードのマイクボタンをご利用ください");
+        showToast("テキスト欄で Mac の音声入力（Fnキー2回押し）をご利用ください");
       });
     } else {
       let recognition = null;
-      let listening = false;
-      micBtn.addEventListener("click", () => {
-        if (listening && recognition) {
-          recognition.stop();
-          return;
+      let wantListening = false;
+      let baseText = "";
+      let committedText = "";
+      let mediaStream = null;
+      let audioCtx = null;
+      let meterRaf = null;
+
+      const stopMeter = () => {
+        if (meterRaf) {
+          cancelAnimationFrame(meterRaf);
+          meterRaf = null;
         }
+        if (audioCtx) {
+          audioCtx.close().catch(() => {});
+          audioCtx = null;
+        }
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        micMeterFill.style.width = "0%";
+        micStatusEl.style.display = "none";
+      };
+
+      const startMeter = async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return true;
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true
+            }
+          });
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            audioCtx = new AC();
+            const src = audioCtx.createMediaStreamSource(mediaStream);
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(analyser);
+            const buf = new Uint8Array(analyser.frequencyBinCount);
+            const tick = () => {
+              if (!wantListening) return;
+              analyser.getByteTimeDomainData(buf);
+              let sum = 0;
+              for (let i = 0; i < buf.length; i++) {
+                const v = (buf[i] - 128) / 128;
+                sum += v * v;
+              }
+              const rms = Math.sqrt(sum / buf.length);
+              const pct = Math.min(100, Math.round(rms * 420));
+              micMeterFill.style.width = `${pct}%`;
+              meterRaf = requestAnimationFrame(tick);
+            };
+            tick();
+          }
+          return true;
+        } catch (err) {
+          const name = (err && err.name) || "";
+          if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+            showToast("ブラウザ／Macの『システム設定 → プライバシーとセキュリティ → マイク』でこのアプリをオンにしてください");
+          } else if (name === "NotFoundError") {
+            showToast("マイクが見つかりません。接続を確認してください");
+          } else {
+            showToast(`マイク起動エラー（${name || "unknown"}）。テキスト欄でMacの音声入力（Fn2回）が使えます`);
+          }
+          return false;
+        }
+      };
+
+      const stopListening = () => {
+        wantListening = false;
+        if (recognition) {
+          try { recognition.stop(); } catch (_) {}
+          recognition = null;
+        }
+        stopMeter();
+        micBtn.textContent = "🎤 音声入力";
+        micBtn.classList.remove("is-recording");
+      };
+
+      const startRecognitionSession = () => {
         recognition = new SpeechRec();
         recognition.lang = "ja-JP";
-        recognition.interimResults = false;
+        recognition.interimResults = true;
         recognition.continuous = true;
+        recognition.maxAlternatives = 1;
+
         recognition.onstart = () => {
-          listening = true;
           micBtn.textContent = "⏹ 録音停止";
           micBtn.classList.add("is-recording");
+          micStatusEl.style.display = "flex";
+          micStatusText.textContent = "🎤 聞き取り中...（そのまま話してください）";
         };
+
         recognition.onresult = (event) => {
-          let added = "";
+          let interim = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
+            const tr = event.results[i][0].transcript;
             if (event.results[i].isFinal) {
-              added += event.results[i][0].transcript;
+              committedText += (committedText ? "\n" : "") + tr.trim();
+            } else {
+              interim += tr;
             }
           }
-          if (added) {
-            textarea.value = (textarea.value ? textarea.value + "\n" : "") + added;
-            try {
-              localStorage.setItem(storageKey, textarea.value);
-            } catch (_) {}
+          const combined = [baseText, committedText, interim.trim()].filter(Boolean).join("\n");
+          textarea.value = combined;
+          try {
+            localStorage.setItem(storageKey, textarea.value);
+          } catch (_) {}
+          micStatusText.textContent = interim ? `🎤 認識中: ${interim.slice(0, 24)}...` : "🎤 聞き取り中...";
+        };
+
+        recognition.onerror = (event) => {
+          const code = (event && event.error) || "unknown";
+          if (code === "no-speech") {
+            // 無音タイムアウトは止めずに自動再開
+            return;
+          }
+          if (code === "aborted" && !wantListening) {
+            return;
+          }
+          stopListening();
+          if (code === "not-allowed" || code === "service-not-allowed") {
+            showToast("マイク許可または音声認識サービスが拒否されました（Chromeで開くか、テキスト欄でMac音声入力 Fn2回 をお使いください）");
+          } else if (code === "network") {
+            textarea.focus();
+            showToast("この内蔵ブラウザはWeb音声認識に非対応です。Chromeで開くか、このままテキスト欄でMacの音声入力（Fnキー2回押し）をお使いください！");
+          } else if (code === "audio-capture") {
+            showToast("マイクから音を拾えません。Macの入力デバイス設定を確認してください");
+          } else {
+            showToast(`音声認識エラー（${code}）。テキスト欄でMacの音声入力（Fn2回）が使えます`);
           }
         };
-        recognition.onerror = () => {
-          listening = false;
-          micBtn.textContent = "🎤 音声入力";
-          micBtn.classList.remove("is-recording");
-          showToast("マイクの許可を確認してください");
-        };
+
         recognition.onend = () => {
-          listening = false;
-          micBtn.textContent = "🎤 音声入力";
-          micBtn.classList.remove("is-recording");
+          if (wantListening) {
+            // 連続認識が途切れたら自動で再開
+            baseText = textarea.value.trim();
+            committedText = "";
+            setTimeout(() => {
+              if (wantListening) {
+                try {
+                  startRecognitionSession();
+                } catch (_) {
+                  stopListening();
+                }
+              }
+            }, 150);
+          } else {
+            stopMeter();
+            micBtn.textContent = "🎤 音声入力";
+            micBtn.classList.remove("is-recording");
+          }
         };
-        recognition.start();
+
+        try {
+          recognition.start();
+        } catch (err) {
+          stopListening();
+          showToast("音声入力を開始できませんでした。テキスト欄でMacの音声入力（Fn2回）をお使いください");
+        }
+      };
+
+      micBtn.addEventListener("click", async () => {
+        if (wantListening) {
+          stopListening();
+          return;
+        }
+        wantListening = true;
+        baseText = textarea.value.trim();
+        committedText = "";
+        const ok = await startMeter();
+        if (!ok) {
+          wantListening = false;
+          return;
+        }
+        startRecognitionSession();
       });
     }
 
