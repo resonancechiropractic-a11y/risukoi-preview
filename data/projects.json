@@ -283,12 +283,12 @@
       "format": "long",
       "genre": "夜更かし読書会",
       "aspectRatio": "16:9",
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-15",
       "status": "試写確認中",
       "variants": [
         {
-          "label": "第6〜7章 完結編 v3（約4分15秒 / 文字サイズ統一＆2枚字幕・なだらか遷移・清再会引き・4人ラスト）",
-          "videoPath": "videos/risukoi-book01-block3.mp4?v=3",
+          "label": "第6〜7章 完結編 v4（約4分15秒 / 清再会キスなしハグ・卵連続投げ・4人個別顔＆衣装統一）",
+          "videoPath": "videos/risukoi-book01-block3.mp4?v=4",
           "recommended": true
         }
       ],
