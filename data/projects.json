@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "id": "risukoi-rick-02",
+      "title": "「食べ放題デート（前編）」",
+      "status": "試写確認中",
+      "date": "2026-12-12",
+      "aspect": "portrait",
+      "variants": [
+        {
+          "label": "v2修正版（西洋風実家・洋食・ハンナ頭身統一）",
+          "videoPath": "videos/docs_videos_risukoi-rick-02.mp4?v=2",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "「食べ放題行こう！」って連れて行かれた先、まさかの場所すぎた…🏠🐿️\nこんなサプライズされたらどうする？😂",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛あるある #デート #カップル #大人女子"
+      },
+      "memo": "Google Flow（素材モード：公式リック・ハンナ・リック母参照）＋Gemini TTS＋playful_comedy.wav。音声試聴チェック合格済み。"
+    },
+    {
       "id": "risukoi-h13",
       "title": "「部屋を移動すると記憶が消える件」",
       "concept": "部屋を移動した瞬間に用事を忘れてリビングに戻るループあるある。",
@@ -323,25 +342,6 @@
         "hashtags": "#りす恋 #ショートアニメ #恋愛あるある #デート #カップル #大人女子"
       },
       "memo": "Google Flow（素材モード：公式リック・ハンナ参照）＋Gemini TTS＋playful_comedy.wav。音声試聴チェック合格済み。"
-    },
-    {
-      "id": "risukoi-rick-02",
-      "title": "「食べ放題デート（前編）」",
-      "status": "試写確認中",
-      "date": "2026-12-12",
-      "aspect": "portrait",
-      "variants": [
-        {
-          "label": "v2修正版（西洋風実家・洋食・ハンナ頭身統一）",
-          "videoPath": "videos/docs_videos_risukoi-rick-02.mp4?v=2",
-          "recommended": true
-        }
-      ],
-      "sns": {
-        "caption": "「食べ放題行こう！」って連れて行かれた先、まさかの場所すぎた…🏠🐿️\nこんなサプライズされたらどうする？😂",
-        "hashtags": "#りす恋 #ショートアニメ #恋愛あるある #デート #カップル #大人女子"
-      },
-      "memo": "Google Flow（素材モード：公式リック・ハンナ・リック母参照）＋Gemini TTS＋playful_comedy.wav。音声試聴チェック合格済み。"
     },
     {
       "id": "risukoi-r009",
