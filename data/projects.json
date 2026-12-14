@@ -100,8 +100,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "第1〜3章 完成版（約3分40秒 / 全24セリフ・夜窓・丸枠ワイプ・木枠統一）",
-          "videoPath": "videos/risukoi-book01-block1.mp4?v=1",
+          "label": "第1〜3章 完成版 v2（約3分40秒 / 全24セリフ・職員室シーン修正済み）",
+          "videoPath": "videos/risukoi-book01-block1.mp4?v=2",
           "recommended": true
         }
       ],
