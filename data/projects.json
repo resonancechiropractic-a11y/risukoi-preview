@@ -191,7 +191,7 @@
       "variants": [
         {
           "label": "本番 (9:16)",
-          "videoPath": "videos/docs_videos_risukoi-c04.mp4"
+          "videoPath": "videos/docs_videos_risukoi-c04.mp4?v=2"
         }
       ],
       "sns": {
@@ -245,8 +245,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "第1〜3章 完成版 v5（約4分36秒 / 冒頭耳修正・笑顔化・子供時代＆氷水屋シーン追加）",
-          "videoPath": "videos/risukoi-book01-block1.mp4?v=5",
+          "label": "第1〜3章 完成版 v6（約4分36秒 / 清と坊っちゃん家事シーン・赤シャツ＆野だいこ発話者のみ口パク）",
+          "videoPath": "videos/risukoi-book01-block1.mp4?v=6",
           "recommended": true
         }
       ],
@@ -254,7 +254,7 @@
         "caption": "今夜は夏目漱石『坊っちゃん』第1〜3章をりす恋メンバーで夜更かし読書会📖✨\n明治の小説なのに、現代の「ブラック職場＆マウント合戦」そのもの！？\n\n📺 YouTubeの本編はプロフィール欄のリンクからどうぞ👇",
         "hashtags": "#りす恋 #夜更かし読書会 #坊っちゃん #夏目漱石 #読書 #大人女子"
       },
-      "memo": "第1〜3章（29セリフ・約4分36秒）。ポポ耳修正・クロエ笑顔終了・子供時代＆家族＆氷水屋（山嵐）シーン追加。"
+      "memo": "第1〜3章（29セリフ・約4分36秒）。清の家事手伝いシーンを清＆坊っちゃんに変更、赤シャツ・野だいこ発話時のみ本人が口を開け他キャラは口閉じに統一。"
     },
     {
       "id": "risukoi-book01-block2",
