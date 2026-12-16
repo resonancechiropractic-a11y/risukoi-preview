@@ -37,6 +37,13 @@
     return project.format === "long" || String(project.aspectRatio || "").includes("16:9");
   }
 
+  function isPosted(project) {
+    if (!project || !project.id) return false;
+    if (project.posted === true) return true;
+    const postRec = sharedState[`__posted__${project.id}`];
+    return Boolean(postRec && postRec.decision === "posted");
+  }
+
   function getDecision(id) {
     if (sharedState[id] && sharedState[id].decision !== undefined) {
       return sharedState[id].decision;
@@ -990,8 +997,8 @@
           })();
         }
       }
-      shortSection.items = projects.filter((p) => !isLongProject(p));
-      longSection.items = projects.filter((p) => isLongProject(p));
+      shortSection.items = projects.filter((p) => !isLongProject(p) && !isPosted(p));
+      longSection.items = projects.filter((p) => isLongProject(p) && !isPosted(p));
       renderProjectList(shortSection);
       renderDetail(shortSection);
       renderProjectList(longSection);
