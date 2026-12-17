@@ -41,7 +41,7 @@
       "variants": [
         {
           "label": "本番 (9:16)",
-          "videoPath": "videos/docs_videos_risukoi-g01.mp4"
+          "videoPath": "videos/docs_videos_risukoi-g01.mp4?v=2"
         }
       ],
       "sns": {
@@ -63,7 +63,7 @@
       "variants": [
         {
           "label": "本番 (9:16)",
-          "videoPath": "videos/docs_videos_risukoi-g02.mp4"
+          "videoPath": "videos/docs_videos_risukoi-g02.mp4?v=2"
         }
       ],
       "sns": {
@@ -85,7 +85,7 @@
       "variants": [
         {
           "label": "本番 (9:16)",
-          "videoPath": "videos/docs_videos_risukoi-g03.mp4"
+          "videoPath": "videos/docs_videos_risukoi-g03.mp4?v=2"
         }
       ],
       "sns": {
