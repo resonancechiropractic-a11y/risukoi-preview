@@ -1114,26 +1114,33 @@
         return tblWrap;
       };
 
-      const sortTop5 = (list) =>
-        [...list]
-          .sort((a, b) => (b.views || 0) - (a.views || 0) || (b.likes || 0) - (a.likes || 0))
-          .slice(0, 5);
-
-      // 1-A. 長尺動画（16:9）ベスト5
+      // 1-A. 長尺動画（16:9）の再生数セクション
       const longVideos = Array.isArray(rep.long_videos) ? rep.long_videos : [];
       if (longVideos.length > 0) {
-        const topLong = sortTop5(longVideos);
-        panel.appendChild(createEl("h3", "", `📖 長尺動画 ベスト5（全${longVideos.length}件中）`));
-        panel.appendChild(buildVideoTable(topLong, true));
+        panel.appendChild(createEl("h3", "", `📖 長尺動画の再生数（${longVideos.length}件）`));
+        panel.appendChild(buildVideoTable(longVideos, true));
       }
 
-      // 1-B. ショート・リール ベスト5
+      // 1-B. ショート・リール成績テーブル（ベスト5表示＋6位以降は折りたたみ）
       const videos = Array.isArray(rep.videos) ? rep.videos : [];
-      const shortList = longVideos.length > 0 ? videos.filter((v) => !v.is_long) : videos;
-      if (shortList.length > 0) {
-        const topShort = sortTop5(shortList);
-        panel.appendChild(createEl("h3", "", `📱 ショート・リール ベスト5（全${shortList.length}件中）`));
-        panel.appendChild(buildVideoTable(topShort, false));
+      const shortOrAll = longVideos.length > 0 ? videos.filter((v) => !v.is_long) : videos;
+      if (shortOrAll.length > 0) {
+        const topShorts = shortOrAll.slice(0, 5);
+        const restShorts = shortOrAll.slice(5);
+        panel.appendChild(createEl("h3", "", `📱 ショート・リール ベスト5（全${shortOrAll.length}件）`));
+        panel.appendChild(buildVideoTable(topShorts, false));
+        if (restShorts.length > 0) {
+          const details = document.createElement("details");
+          details.style.marginTop = "8px";
+          const summary = document.createElement("summary");
+          summary.className = "filter-pill";
+          summary.style.cursor = "pointer";
+          summary.style.display = "inline-block";
+          summary.textContent = `📂 6位以降を表示（残り${restShorts.length}件）`;
+          details.appendChild(summary);
+          details.appendChild(buildVideoTable(restShorts, false));
+          panel.appendChild(details);
+        }
       }
 
       // 2. 傾向分析 ＆ 次回おすすめ企画
