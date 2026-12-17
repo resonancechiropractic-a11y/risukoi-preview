@@ -344,10 +344,33 @@
       playerCard.appendChild(tabContainer);
     }
 
+    const isAudioOnly = !!(currentVariant && currentVariant.videoPath && /\.(mp3|wav|m4a)(\?|$)/i.test(currentVariant.videoPath));
     const isLandscape = (project.aspectRatio || "").includes("16:9");
     const stage = createEl("div", `video-stage ${isLandscape ? "is-landscape" : "is-portrait"}`);
 
-    if (currentVariant && currentVariant.videoPath) {
+    if (currentVariant && currentVariant.videoPath && isAudioOnly) {
+      stage.style.minHeight = "180px";
+      stage.style.padding = "24px 20px";
+      stage.style.display = "flex";
+      stage.style.flexDirection = "column";
+      stage.style.alignItems = "center";
+      stage.style.justifyContent = "center";
+      stage.style.gap = "14px";
+      stage.style.background = "linear-gradient(135deg, #2a1d35 0%, #1c1626 100%)";
+      stage.style.color = "#f9f3e8";
+      const badge = createEl("div", "", "🎧 動画制作前・音声チェック版（BGM・効果音入り）");
+      badge.style.fontWeight = "700";
+      badge.style.fontSize = "15px";
+      badge.style.letterSpacing = "0.02em";
+      stage.appendChild(badge);
+      const audio = document.createElement("audio");
+      audio.src = currentVariant.videoPath;
+      audio.controls = true;
+      audio.preload = "auto";
+      audio.style.width = "100%";
+      audio.style.maxWidth = "520px";
+      stage.appendChild(audio);
+    } else if (currentVariant && currentVariant.videoPath) {
       const video = document.createElement("video");
       video.src = currentVariant.videoPath.includes("#")
         ? currentVariant.videoPath
@@ -397,9 +420,9 @@
       actionGrid.appendChild(shareBtn);
 
       if (currentVariant.videoPath) {
-        const dlLink = createEl("a", "btn btn-secondary", "直接ダウンロード（MP4）");
+        const dlLink = createEl("a", "btn btn-secondary", isAudioOnly ? "音声をダウンロード（MP3）" : "直接ダウンロード（MP4）");
         dlLink.href = currentVariant.videoPath;
-        dlLink.download = currentVariant.videoPath.split("/").pop() || "video.mp4";
+        dlLink.download = currentVariant.videoPath.split("/").pop().split("?")[0] || (isAudioOnly ? "audio.mp3" : "video.mp4");
         actionGrid.appendChild(dlLink);
       } else {
         const dlBtn = createEl("button", "btn btn-secondary", "直接ダウンロード（MP4）");
