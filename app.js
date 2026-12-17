@@ -1062,21 +1062,33 @@
       header.appendChild(createEl("span", "count-pill", `更新: ${rep.updated_at || "-"}`));
       panel.appendChild(header);
 
-      // 1. 成績テーブル
-      const videos = Array.isArray(rep.videos) ? rep.videos : [];
-      if (videos.length > 0) {
+      const cs = rep.channel_stats || {};
+      const statsSummary = [];
+      if (cs.youtube_videos !== undefined) {
+        statsSummary.push(`YouTube 登録者 ${cs.youtube_subscribers ?? 0}人 / 総再生 ${cs.youtube_views ?? 0}回 / 動画 ${cs.youtube_videos}本`);
+      }
+      if (cs.ig_media !== undefined) {
+        statsSummary.push(`Instagram フォロワー ${cs.ig_followers ?? 0}人 / 投稿 ${cs.ig_media}件`);
+      }
+      if (statsSummary.length > 0) {
+        panel.appendChild(createEl("p", "project-item-sub", statsSummary.join("　｜　")));
+      }
+
+      const buildVideoTable = (list, includeDuration) => {
         const tblWrap = createEl("div", "trend-table-wrap");
         const tbl = createEl("table", "trend-table");
         const thead = createEl("thead");
         const hr = createEl("tr");
-        ["媒体", "タイトル", "再生", "いいね", "保存", "シェア", "コメント"].forEach((h) => {
-          hr.appendChild(createEl("th", "", h));
-        });
+        const headers = includeDuration
+          ? ["公開", "媒体", "タイトル", "尺", "再生", "いいね", "コメント"]
+          : ["公開", "媒体", "タイトル", "再生", "いいね", "保存", "シェア", "コメント"];
+        headers.forEach((h) => hr.appendChild(createEl("th", "", h)));
         thead.appendChild(hr);
         tbl.appendChild(thead);
         const tbody = createEl("tbody");
-        videos.forEach((v) => {
+        list.forEach((v) => {
           const tr = createEl("tr");
+          tr.appendChild(createEl("td", "", v.published_at || "-"));
           tr.appendChild(createEl("td", "", v.platform || ""));
           const titleTd = createEl("td");
           if (v.url) {
@@ -1089,14 +1101,32 @@
             titleTd.textContent = v.title || "";
           }
           tr.appendChild(titleTd);
-          [v.views, v.likes, v.saves, v.shares, v.comments].forEach((n) => {
+          const nums = includeDuration
+            ? [v.duration || "-", v.views, v.likes, v.comments]
+            : [v.views, v.likes, v.saves, v.shares, v.comments];
+          nums.forEach((n) => {
             tr.appendChild(createEl("td", "num", String(n ?? 0)));
           });
           tbody.appendChild(tr);
         });
         tbl.appendChild(tbody);
         tblWrap.appendChild(tbl);
-        panel.appendChild(tblWrap);
+        return tblWrap;
+      };
+
+      // 1-A. 長尺動画（16:9）の再生数セクション
+      const longVideos = Array.isArray(rep.long_videos) ? rep.long_videos : [];
+      if (longVideos.length > 0) {
+        panel.appendChild(createEl("h3", "", `📖 長尺動画の再生数（${longVideos.length}件）`));
+        panel.appendChild(buildVideoTable(longVideos, true));
+      }
+
+      // 1-B. 全動画（ショート中心・全件）成績テーブル
+      const videos = Array.isArray(rep.videos) ? rep.videos : [];
+      const shortOrAll = longVideos.length > 0 ? videos.filter((v) => !v.is_long) : videos;
+      if (shortOrAll.length > 0) {
+        panel.appendChild(createEl("h3", "", `📱 ショート・リール一覧（${shortOrAll.length}件）`));
+        panel.appendChild(buildVideoTable(shortOrAll, false));
       }
 
       // 2. 傾向分析 ＆ 次回おすすめ企画
