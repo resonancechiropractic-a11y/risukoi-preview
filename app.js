@@ -1114,19 +1114,26 @@
         return tblWrap;
       };
 
-      // 1-A. 長尺動画（16:9）の再生数セクション
+      const sortTop5 = (list) =>
+        [...list]
+          .sort((a, b) => (b.views || 0) - (a.views || 0) || (b.likes || 0) - (a.likes || 0))
+          .slice(0, 5);
+
+      // 1-A. 長尺動画（16:9）ベスト5
       const longVideos = Array.isArray(rep.long_videos) ? rep.long_videos : [];
       if (longVideos.length > 0) {
-        panel.appendChild(createEl("h3", "", `📖 長尺動画の再生数（${longVideos.length}件）`));
-        panel.appendChild(buildVideoTable(longVideos, true));
+        const topLong = sortTop5(longVideos);
+        panel.appendChild(createEl("h3", "", `📖 長尺動画 ベスト5（全${longVideos.length}件中）`));
+        panel.appendChild(buildVideoTable(topLong, true));
       }
 
-      // 1-B. 全動画（ショート中心・全件）成績テーブル
+      // 1-B. ショート・リール ベスト5
       const videos = Array.isArray(rep.videos) ? rep.videos : [];
-      const shortOrAll = longVideos.length > 0 ? videos.filter((v) => !v.is_long) : videos;
-      if (shortOrAll.length > 0) {
-        panel.appendChild(createEl("h3", "", `📱 ショート・リール一覧（${shortOrAll.length}件）`));
-        panel.appendChild(buildVideoTable(shortOrAll, false));
+      const shortList = longVideos.length > 0 ? videos.filter((v) => !v.is_long) : videos;
+      if (shortList.length > 0) {
+        const topShort = sortTop5(shortList);
+        panel.appendChild(createEl("h3", "", `📱 ショート・リール ベスト5（全${shortList.length}件中）`));
+        panel.appendChild(buildVideoTable(topShort, false));
       }
 
       // 2. 傾向分析 ＆ 次回おすすめ企画
