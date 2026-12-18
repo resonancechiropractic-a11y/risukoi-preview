@@ -1,6 +1,97 @@
 {
   "projects": [
     {
+      "id": "risukoi-h19",
+      "title": "「喧嘩中のアイス」",
+      "concept": "喧嘩して無言のハンナとリック。アイスを差し出されたハンナの可愛いツンデレ仲直り。",
+      "duration": "約8秒",
+      "character": "ハンナ・リック",
+      "aspectRatio": "9:16",
+      "category": "romance",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-18",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-h19.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "喧嘩中でも甘いもの差し出されたら負けちゃうよね🍨💕\n「食べる。まだ怒ってるけど」が可愛すぎる…🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛あるある #カップル #仲直り #大人女子",
+        "comment": "喧嘩中のこの仲直りの仕方、許しちゃう？😂 みんなならどうする？👇"
+      }
+    },
+    {
+      "id": "risukoi-e05",
+      "title": "「好きな人の前で大口」",
+      "concept": "気合いを入れてメイクしたのに、歯医者・オリバー先生の前で大口を開けることになったエマの心の叫び。",
+      "duration": "約8秒",
+      "character": "エマ・オリバー",
+      "aspectRatio": "9:16",
+      "category": "romance",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-18",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-e05.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "好きな人の前だから完璧にメイクしてきたのに…歯医者さんって最大級の試練だよね🦷💘\nエマの心の声に共感したらいいねしてね😂🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛あるある #片思い #歯医者 #大人女子",
+        "comment": "好きな人の前で大口開けるの、恥ずかしすぎない？😂🦷"
+      }
+    },
+    {
+      "id": "risukoi-e07",
+      "title": "「会いたくない日に限って」",
+      "concept": "おしゃれして通う日は会えないのに、すっぴん部屋着の日に限ってオリバー先生に遭遇してしまう恋愛あるある。",
+      "duration": "約8秒",
+      "character": "エマ・オリバー",
+      "aspectRatio": "9:16",
+      "category": "romance",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-18",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-e07.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "気合い入れてる日は絶対会えないのに、ボサボサすっぴんの日に限って鉢合わせる法則なんなの！？😱💘\nわかる人、挙手〜🙋‍♀️🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛あるある #片思い #すっぴん #大人女子",
+        "comment": "油断してる日に限って好きな人に会うの、あるあるすぎない！？😂"
+      }
+    },
+    {
+      "id": "risukoi-l01",
+      "title": "「ランダムグッズの罠」",
+      "concept": "推しが出るまでランダムグッズを開封し続けたら、同じメンバーが6個並んでしまった推し活あるある。",
+      "duration": "約8秒",
+      "character": "クロエ",
+      "aspectRatio": "9:16",
+      "status": "試写確認中",
+      "updatedAt": "2026-12-18",
+      "decision": "",
+      "variants": [
+        {
+          "label": "本番 (9:16)",
+          "videoPath": "videos/docs_videos_risukoi-l01.mp4"
+        }
+      ],
+      "sns": {
+        "caption": "推しが出るまで開け続けたら、同じ子ばっかり6個並んだんだけど…🤣✨\nこうなったらもう箱推しするしかないよね？🐿️",
+        "hashtags": "#りす恋 #ショートアニメ #推し活 #ランダムグッズ #あるある #大人女子",
+        "comment": "ランダムグッズで同じキャラばっかり被った経験ある人〜？🙋‍♀️😂"
+      }
+    },
+    {
       "id": "risukoi-book02-block1",
       "title": "「【夜更かし読書会】宮沢賢治『注文の多い料理店』導入〜第3章（ブロック1）」",
       "format": "long",
