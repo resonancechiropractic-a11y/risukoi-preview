@@ -1,6 +1,27 @@
 {
   "projects": [
     {
+      "id": "risukoi-book02-ep01-anim",
+      "title": "「【夜更かし読書会】宮沢賢治『注文の多い料理店』冒頭〜第1章（動くアニメ版）」",
+      "format": "long",
+      "genre": "夜更かし読書会",
+      "aspectRatio": "16:9",
+      "updatedAt": "2026-12-19",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "冒頭(案1)〜第1章 動くアニメ版 v1（約1分06秒 / Flow 4カット＋動く丸ワイプ）",
+          "videoPath": "videos/risukoi-book02-ep01-anim.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "今夜は宮沢賢治『注文の多い料理店』📖✨\n「この店、変な注文多すぎ！！」怪しい西洋料理店に迷い込んだ二人と、ツッコミ全開の読書会メンバー！",
+        "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #読書 #大人女子"
+      },
+      "memo": "冒頭（案1・約29秒）〜第1章（01-A→01-C→01-B・計約65.8秒）。上段3/4はGoogle Flow Veo 3.1 Lite 4カット、下段1/4はframe_template_chumon.png＋動くワイプ。"
+    },
+    {
       "id": "risukoi-book02-opening",
       "title": "「【冒頭サンプル】『注文の多い料理店』バズ冒頭＆動く4人ワイプ版」",
       "format": "long",
