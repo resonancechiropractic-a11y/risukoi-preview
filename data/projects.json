@@ -1,6 +1,27 @@
 {
   "projects": [
     {
+      "id": "risukoi-book02-mv",
+      "title": "「【MV】『注文の多い恋の扉』テーマソング（フル・3分54秒）」",
+      "format": "long",
+      "genre": "夜更かし読書会",
+      "aspectRatio": "16:9",
+      "updatedAt": "2026-12-19",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "フルMV (16:9・歌詞テロップ付き)",
+          "videoPath": "videos/docs_videos_risukoi-book02-mv.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "『注文の多い料理店』テーマソング「注文の多い恋の扉」MV公開🍽️✨\nりす恋・夜更かし読書会の世界観でお届けする恋と魔法のテーマソング🎵",
+        "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #テーマソング #MV #アニメ"
+      },
+      "memo": "Googleドライブの『注文の多い恋の扉（フル 仮）.wav』をもとに制作した1920x1080フルMV（約3分54秒）。既存アニメクリップ4本＋章別3Dイラスト15枚＋校正済み歌詞テロップ。"
+    },
+    {
       "id": "risukoi-book02-ep01-anim",
       "title": "「【夜更かし読書会】宮沢賢治『注文の多い料理店』冒頭〜第1章（動くアニメ版）」",
       "format": "long",
