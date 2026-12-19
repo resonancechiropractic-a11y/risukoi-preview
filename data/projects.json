@@ -31,8 +31,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "冒頭(案1)〜第1章 動くアニメ版 v1（約1分06秒 / Flow 4カット＋動く丸ワイプ）",
-          "videoPath": "videos/risukoi-book02-ep01-anim.mp4?v=1",
+          "label": "冒頭(案1)〜第1章 動くアニメ版 v2（約1分07秒 / 影のみ・雪玄関・猫タイトル・BGM修正済み）",
+          "videoPath": "videos/risukoi-book02-ep01-anim.mp4?v=2",
           "recommended": true
         }
       ],
@@ -40,7 +40,7 @@
         "caption": "今夜は宮沢賢治『注文の多い料理店』📖✨\n「この店、変な注文多すぎ！！」怪しい西洋料理店に迷い込んだ二人と、ツッコミ全開の読書会メンバー！",
         "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #読書 #大人女子"
       },
-      "memo": "冒頭（案1・約29秒）〜第1章（01-A→01-C→01-B・計約65.8秒）。上段3/4はGoogle Flow Veo 3.1 Lite 4カット、下段1/4はframe_template_chumon.png＋動くワイプ。"
+      "memo": "v2修正版（01:06.78）：①影のみフック、②雪・風の山猫軒玄関、③猫4人＋タイトル表示延長、④完全口閉じlistenワイプ、⑤エマ連続ワイプ、⑥クロエ新セリフ＆クール真顔、⑦BGMシームレス化。"
     },
     {
       "id": "risukoi-book02-opening",
