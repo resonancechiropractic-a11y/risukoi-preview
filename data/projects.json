@@ -114,8 +114,8 @@
       "decision": "",
       "variants": [
         {
-          "label": "本番 (9:16・バズ改善フック＆ハーゲンダッツオチ版)",
-          "videoPath": "videos/docs_videos_risukoi-h19.mp4?v=11"
+          "label": "本番 (9:16・v12: 目崩れ解消＆誤読・語尾切れ・改行修正版)",
+          "videoPath": "videos/docs_videos_risukoi-h19.mp4?v=12"
         }
       ],
       "sns": {
@@ -160,8 +160,8 @@
       "decision": "",
       "variants": [
         {
-          "label": "本番 (9:16・バズ改善前フリ＆絶叫オチ版)",
-          "videoPath": "videos/docs_videos_risukoi-e07.mp4?v=9"
+          "label": "本番 (9:16・v10: オリバー名前＆エマ誤読修正・最新台本版)",
+          "videoPath": "videos/docs_videos_risukoi-e07.mp4?v=10"
         }
       ],
       "sns": {
@@ -202,8 +202,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "導入〜第3章 完全動くアニメ版 v3（約2分32秒 / 間カット・話速1.13x・猫クロエ修正・完全同期）",
-          "videoPath": "videos/risukoi-book02-block1.mp4?v=3",
+          "label": "導入〜第3章 完全動くアニメ版 v4（約2分55秒 / 話者口パク完全一致・黄金の間・1セリフ同期・新スキル準拠）",
+          "videoPath": "videos/risukoi-book02-block1.mp4?v=4",
           "recommended": true
         }
       ],
@@ -211,7 +211,7 @@
         "caption": "今夜は宮沢賢治『注文の多い料理店』導入〜第3章をりす恋メンバーで夜更かし読書会📖✨\n山奥で見つけた立派な西洋料理店「山猫軒」。「遠慮はいらない」＝タダだと喜ぶ二人だけど……！？",
         "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #読書 #大人女子"
       },
-      "memo": "v3: セリフ間の余計な間カット＋話速1.13x、01-Bリックリップシンク修正、猫クロエ(ボブヘア維持版)差替、1.0倍速連続シーン同期・禁則処理反映（02:32.26）。"
+      "memo": "v4（新スキル完全準拠・02:54.89 / 13.35MB）: 全元クリップ1秒フレーム確認でリック/エド/猫エマ/猫ポポの話者口パクを100%一致化＋読書会発話中の上段口閉じ徹底、後半35セリフをキャッシュPro音声から1セリフ単位で精密同期、黄金の間（会話0.32s/切替0.48s/場面0.70s）＆話速1.06x適用、verify_video_sync PASS（diff=0.09s）＆4地点画像・音声検品合格。"
     },
     {
       "id": "risukoi-book02-block2",
