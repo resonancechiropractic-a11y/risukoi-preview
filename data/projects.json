@@ -1,6 +1,23 @@
 {
   "projects": [
     {
+      "id": "risukoi-3d-turnarounds",
+      "title": "「【3D設計シート】メイン4人（エマ・クロエ・ハンナ・ポポ）360度Aポーズ確認用」",
+      "format": "long",
+      "genre": "設定資料・3Dモデル",
+      "aspectRatio": "16:9",
+      "updatedAt": "2026-12-20",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "4キャラ360度4面Aポーズ（各5秒×4人＝20秒 / 口閉じ真顔・白背景）",
+          "videoPath": "videos/risukoi-3d-turnarounds.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "memo": "エマ・クロエ・ハンナ・ポポの4面（正面・左横・右横・背面）360度Aポーズ設計シート確認用スライド動画。"
+    },
+    {
       "id": "risukoi-buzz04",
       "title": "「【バズ改善1本目】30代女子、ドラストに入ると記憶を失う説（綿棒買い忘れオチ）」",
       "format": "short",
