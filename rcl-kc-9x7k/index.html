@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>口コミットくん 管理ボード｜RCL 393,360円完全回収＆事業拡大</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --navy: #142238;
+    --navy-soft: #223656;
+    --gold: #b89146;
+    --gold-bg: #fbf6ec;
+    --teal: #0f766e;
+    --teal-bg: #ecfdf5;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(20, 34, 56, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #e5c98b;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.24);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+  /* Progress & KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .kpi {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11px; color: #cbd5e1; }
+  .kpi-value { font-size: 20px; font-weight: 700; margin-top: 2px; color: #fff; }
+  .kpi-sub { font-size: 11px; color: #e5c98b; margin-top: 2px; }
+  .progress-wrap {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #d4af64, #34d399);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #e2e8f0;
+    margin-top: 6px;
+  }
+
+  main { padding: 20px 0 60px; }
+
+  /* Quick Links & Contacts */
+  .quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .qlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .qlink:hover { transform: translateY(-1px); border-color: var(--gold); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .contact-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--navy);
+  }
+  .contact-card.cashback { border-left-color: var(--gold); background: var(--gold-bg); }
+  .contact-title { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .contact-card.cashback .contact-title { color: #8c6925; }
+  .contact-tel { font-size: 20px; font-weight: 800; color: var(--navy); margin: 2px 0; letter-spacing: 0.03em; }
+  .contact-meta { font-size: 12px; color: var(--text); }
+
+  /* Alert Banner */
+  .trap-box {
+    background: var(--danger-bg);
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--danger);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .trap-box h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--danger);
+  }
+  .trap-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #7f1d1d;
+  }
+  .trap-list li { margin-bottom: 4px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Tables */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    background: #f9fafb;
+    white-space: nowrap;
+  }
+  td.center, th.center { text-align: center; }
+  tr.row-done { background: var(--teal-bg); }
+  input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 145, 70, 0.15);
+  }
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li.done { background: var(--teal-bg); }
+  .checklist label { cursor: pointer; flex: 1; font-size: 13.5px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+  .badge-navy { background: #e0e7ff; color: #1e3a8a; }
+  .badge-gold { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-teal { background: #d1fae5; color: #065f46; }
+
+  .seminar-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fcfcfd;
+  }
+  .seminar-card.done { background: var(--teal-bg); border-color: #a7f3d0; }
+  .seminar-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .seminar-title { font-weight: 700; font-size: 14.5px; color: var(--navy); }
+  .zoom-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .zoom-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .zoom-btn:hover { background: #1d4ed8; }
+  .seminar-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .seminar-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .field-label { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 3px; display: block; }
+  .copy-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-copy {
+    flex-shrink: 0;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: var(--navy);
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .btn-copy:hover { background: #e2e8f0; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) {
+    h1 { font-size: 19px; }
+    .contact-tel { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <div class="eyebrow">RESONANCE CHIROPRACTIC YOYOGI PARK · INTERNAL BOARD</div>
+        <h1>口コミットくん 完全回収＆事業拡大ボード</h1>
+        <p class="subtitle">契約日：2026/12/18 ／ 契約満了日：2027/11/30（確定） ／ チェック・メモは自動保存されます</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="exportData()">💾 バックアップ保存</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">📂 復元</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">回収目標キャッシュバック</div>
+        <div class="kpi-value">¥393,360</div>
+        <div class="kpi-sub">32,780円 × 12か月（2028/2月末振込）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">月次アンケート送付（全11回）</div>
+        <div class="kpi-value" id="kpiMonthly">0 / 11 完了</div>
+        <div class="kpi-sub">2027年1月〜11月 毎月必須</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Webセミナー参加（全3種）</div>
+        <div class="kpi-value" id="kpiSeminar">0 / 3 完了</div>
+        <div class="kpi-sub">2027年 1月・3月・5月</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">解約・返金手続き</div>
+        <div class="kpi-value" id="kpiFinal">2027/11 解約</div>
+        <div class="kpi-sub">2028/1/1〜1/31 電話申請</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text">
+      <span>393,360円 完全回収ミッション進捗</span>
+      <span id="progressLabel">0% (0 / 0)</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Quick Links -->
+  <div class="quick-bar">
+    <a class="qlink" href="https://kuchi-commit.com/home" target="_blank" rel="noopener">🏠 管理画面ホーム</a>
+    <a class="qlink" href="https://kuchi-commit.com/survey/question_mails?shop_id=2746840876b2493bdcf524" target="_blank" rel="noopener">✉️ メール管理（毎月の送付＆スクショ）</a>
+    <a class="qlink" href="https://kuchi-commit.com/shop" target="_blank" rel="noopener">🏥 施設・店舗一覧</a>
+    <a class="qlink" href="https://kuchi-commit.com/account/edit" target="_blank" rel="noopener">👤 アカウント編集</a>
+    <a class="qlink" href="https://tayori.com/faq/f6ae2d92d7ad6913126ab9bd33d272a040396c4d/detail/d8f1dd1075d2a0b622daec06187c1fe03e8ae2b3/" target="_blank" rel="noopener">🎓 WEBセミナー一覧</a>
+  </div>
+
+  <!-- Contacts -->
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-title">① 契約満了での解約・ウィジェット発行窓口（口コミットくん運営窓口）</div>
+      <div class="contact-tel">0120-695-794</div>
+      <div class="contact-meta">受付：平日 10:00〜19:00 ／ Mail: <code>kuchi-commit@t-trinity.co.jp</code><br><strong>解約期間：2027年11月1日〜11月30日</strong>（※10月以前の解約はNG）</div>
+    </div>
+    <div class="contact-card cashback">
+      <div class="contact-title">② キャッシュバック申請窓口（販売取次代理店 株式会社J&amp;C）</div>
+      <div class="contact-tel">050-5784-5792</div>
+      <div class="contact-meta">受付：平日 12:00〜19:00（土日祝・年末年始等除く）<br><strong>申請期間：2028年1月1日〜1月31日（電話のみ・期限厳守）</strong></div>
+    </div>
+  </div>
+
+  <!-- 5 Traps -->
+  <div class="trap-box">
+    <h2>⚠️ 対象外にされる「5大トラップ」— これだけは絶対に踏まない</h2>
+    <ol class="trap-list">
+      <li><strong>QRコード回答だけで済ませない</strong>：毎月必ず <strong>「メール管理」から実在の患者様へ1件以上送信</strong>し、履歴画面をスクショ保存（回答・口コミ投稿の有無は不問）。</li>
+      <li><strong>2027年11月は「アンケート送付 → 解約電話」の順</strong>：先に解約してアカウントが止まると11月分の送付実績が作れなくなる。</li>
+      <li><strong>Webセミナーは「1月・3月・5月」に「3種類すべて別種」</strong>：Zoom登録の <code>口コミットくんご登録メールアドレス</code> 欄は必ず契約時のログイン用アドレスを入力。</li>
+      <li><strong>10月以前に解約しない</strong>：満了月（2027年11月）より前の解約は途中解約となり解約金発生＋キャッシュバック喪失。</li>
+      <li><strong>支払遅延は1回でも即アウト</strong>：カード決済・口座振替（27日）の残高・有効期限切れに注意。</li>
+    </ol>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('monthly', this)">📋 月次アンケート（全11回）</button>
+    <button class="tab-btn" onclick="switchTab('seminar', this)">🎓 Webセミナー（3回）</button>
+    <button class="tab-btn" onclick="switchTab('close', this)">📞 初期確認・解約・返金</button>
+    <button class="tab-btn" onclick="switchTab('growth', this)">🚀 使い切り＆事業拡大</button>
+  </div>
+
+  <!-- Tab 1: Monthly -->
+  <section id="tab-monthly" class="tab-panel active">
+    <div class="card">
+      <h3>📋 毎月のアンケート送付（リピーター様リスト）＆支払チェック（2027年1月〜11月）</h3>
+      <div class="hint">
+        <strong>毎月の30秒ルーティン（毎月10日・リピーター様へ1通手動送信）</strong>：<br>
+        ① 下のリストから今月のリピーター様の <strong>「コピー」ボタン</strong> でお名前・メアドをコピーし、上の「✉️ メール管理」から1通送信<br>
+        ② 書類フォルダ内の <strong><code>アンケート送付履歴スクショを撮る.app</code></strong> をダブルクリック →「OK（3秒後に撮影）」で <code>01_月次アンケート送付履歴スクショ/</code> へ自動保存<br>
+        ③ 当月の支払完了を確認して3つにチェック！（入力したお名前・メアドはこのブラウザ内に自動保存されます）
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>対象月</th>
+              <th style="min-width:155px;">送付リピーター様（名前）</th>
+              <th style="min-width:210px;">メールアドレス</th>
+              <th class="center">送信</th>
+              <th class="center">スクショ</th>
+              <th class="center">支払</th>
+              <th style="min-width:130px;">実施日・メモ</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 2: Seminar -->
+  <section id="tab-seminar" class="tab-panel">
+    <div class="card">
+      <h3>🎓 指定Webセミナー3種（1月・3月・5月・すべて別種が必須）</h3>
+      <div class="hint">
+        <strong>Zoom登録時の最重要ルール</strong>：登録フォームの <strong><code>口コミットくんご登録メールアドレス</code></strong> 欄には、必ず口コミットくんのログイン用メールアドレスを入力（所要30〜60分・開始10分入室なしで中止）。<br>
+        <strong>保存先</strong>：<code>書類/口コミットくん証拠保管/02_Webセミナー参加証拠/</code> に ①登録完了画面スクショ ②確認メール（件名：<code>口コミットくん_WEBセミナー確認</code>） ③視聴中画面スクショ の3点を保存。
+      </div>
+      <div id="seminarList"></div>
+    </div>
+  </section>
+
+  <!-- Tab 3: Initial + Close + Cashback -->
+  <section id="tab-close" class="tab-panel">
+    <div class="card">
+      <h3>🗂️ 初期証拠チェック（2026年12月中）</h3>
+      <ul class="checklist" id="initialList"></ul>
+    </div>
+
+    <div class="card">
+      <h3>📞 契約満了に伴う解約手続き（2027年11月1日〜11月30日）</h3>
+      <div class="hint">
+        <strong>解約窓口</strong>：口コミットくん運営窓口 <strong><code>0120-695-794</code></strong>（平日 10:00〜19:00）<br>
+        ※必ず<strong>11月分のアンケート送付＆スクショ保存を終えてから</strong>お電話ください。
+      </div>
+      <ul class="checklist" id="cancelList"></ul>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">解約電話 通話日時</label>
+          <input type="text" data-key="cancel_datetime" placeholder="例：2027/11/04 10:15">
+        </div>
+        <div>
+          <label class="field-label">担当者名・受付番号メモ</label>
+          <input type="text" data-key="cancel_staff" placeholder="例：〇〇様／受付完了確認済み">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💰 キャッシュバック電話申請＆着金確認（2028年1月1日〜1月31日）</h3>
+      <div class="hint">
+        <strong>申請窓口</strong>：販売取次代理店 株式会社J&amp;C <strong><code>050-5784-5792</code></strong>（平日 12:00〜19:00／土日祝・年末年始除く）<br>
+        ※電話申請のみ・期間経過後は原則対象外。振込は<strong>2028年2月末日まで</strong>に税込 <strong>393,360円</strong>。
+      </div>
+      <ul class="checklist" id="cashbackList"></ul>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">申請電話 通話日時</label>
+          <input type="text" data-key="cb_datetime" placeholder="例：2028/01/06 12:10">
+        </div>
+        <div>
+          <label class="field-label">担当者名・振込口座確認メモ</label>
+          <input type="text" data-key="cb_staff" placeholder="例：〇〇様／2月末振込予定">
+        </div>
+        <div>
+          <label class="field-label">着金確認日・入金額</label>
+          <input type="text" data-key="cb_paid" placeholder="例：2028/02/28 ¥393,360 着金確認！">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 4: Growth Strategy -->
+  <section id="tab-growth" class="tab-panel">
+    <div class="card">
+      <h3>🚀 使い切り＆事業拡大 6つの攻略チェック（MEO・AIO・集客資産化）</h3>
+      <div class="hint">
+        2027年11月に解約しても、この1年で Google ビジネスプロフィールに積み上げたクチコミはすべてレゾナンスの永久資産になります。実質コストゼロで代々木公園エリア最強の信頼資産を作りましょう。
+      </div>
+      <ul class="checklist" id="growthList"></ul>
+      <div style="margin-top:14px;">
+        <label class="field-label">運用メモ・気づき（自由記入）</label>
+        <textarea rows="4" data-key="growth_memo" placeholder="例：来院2時間後の予約送信で回答率が上がった、SNSリンクにInstagram設定済み など"></textarea>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">保存しました</div>
+
+<script>
+const STORAGE_KEY = 'rcl_kuchicommit_board_v1';
+
+const MONTHS = [
+  { id: '2027-01', label: '2027年1月' },
+  { id: '2027-02', label: '2027年2月' },
+  { id: '2027-03', label: '2027年3月' },
+  { id: '2027-04', label: '2027年4月' },
+  { id: '2027-05', label: '2027年5月' },
+  { id: '2027-06', label: '2027年6月' },
+  { id: '2027-07', label: '2027年7月' },
+  { id: '2027-08', label: '2027年8月' },
+  { id: '2027-09', label: '2027年9月' },
+  { id: '2027-10', label: '2027年10月' },
+  { id: '2027-11', label: '2027年11月（満了月）', note: '※解約電話より先に実施！' }
+];
+
+const SEMINARS = [
+  {
+    id: 'sem1',
+    month: '2027年1月（第2月）',
+    title: '① 口コミットくん_WEBセミナー（設定ご案内）',
+    links: [
+      { label: '毎週火曜 11:00 登録', url: 'https://us06web.zoom.us/webinar/register/WN_I6uMwOJLQKu7Q3MH-v8QbQ' },
+      { label: '毎週木曜 15:00 登録', url: 'https://us06web.zoom.us/webinar/register/WN__zdTlvrDRrCuJNb5vMZang' }
+    ]
+  },
+  {
+    id: 'sem2',
+    month: '2027年3月（第4月）',
+    title: '② もう迷わない！”コロナ禍で商圏1人勝ち”する為の店舗集客の方法とは',
+    links: [
+      { label: '毎週水曜 12:00 登録', url: 'https://us06web.zoom.us/webinar/register/WN_VXurJy3PRbC2JuNGn78rdA' },
+      { label: '毎週金曜 16:00 登録', url: 'https://us06web.zoom.us/webinar/register/WN_B5-vRU8OQbuwr7iJ_UfIOw' }
+    ]
+  },
+  {
+    id: 'sem3',
+    month: '2027年5月（第6月・最終）',
+    title: '③ 競合差別化戦略Googleビジネスプロフィール 上位表示で新規顧客増加',
+    links: [
+      { label: '毎週月曜 13:00 登録', url: 'https://us06web.zoom.us/webinar/register/WN_T1HsQTWeR3mq9fBQlJAQVQ' },
+      { label: '毎週金曜 14:00 登録', url: 'https://us06web.zoom.us/webinar/register/WN_FbzshFyUTxqhKxDuqPXSpA' }
+    ]
+  }
+];
+
+const INITIAL_ITEMS = [
+  { id: 'init_pdf', text: 'キャッシュバック規約PDF・本規約PDFを 00_契約書・規約・初期画面 へ保存' },
+  { id: 'init_enddate', text: '「契約満了日：2027年11月30日／解約窓口：0120-695-794」の案内スクショを保存' },
+  { id: 'init_account', text: 'アカウント編集画面（課金開始日・決済登録完了日 2026/12/18）のスクショを保存' },
+  { id: 'init_app', text: 'アンケート送付履歴スクショを撮る.app のテスト撮影＆Mac画面収録許可を完了' }
+];
+
+const CANCEL_ITEMS = [
+  { id: 'can_prep', text: '2027年10月：HPウィジェット撤去・店頭QRコード差し替え準備（※10月中の解約はNG）' },
+  { id: 'can_nov_mail', text: '2027年11月：11月分のアンケート送付＆履歴スクショ保存を先に完了' },
+  { id: 'can_call', text: '2027年11月1日〜30日：運営窓口（0120-695-794）へ満了解約の電話を完了' },
+  { id: 'can_proof', text: '発信履歴スクショ・解約完了メール等を 04_解約・キャッシュバック通話記録 へ保存' },
+  { id: 'can_cleanup', text: '解約後、HPウィジェット撤去・店頭QRコード差し替えを完了' }
+];
+
+const CASHBACK_ITEMS = [
+  { id: 'cb_call', text: '2028年1月1日〜31日：株式会社J&C（050-5784-5792）へキャッシュバック電話申請を完了' },
+  { id: 'cb_proof', text: '申請電話の発信履歴スクショを 04_解約・キャッシュバック通話記録 へ保存' },
+  { id: 'cb_deposit', text: '2028年2月末日まで：指定口座へ税込 393,360円の着金を確認！' }
+];
+
+const GROWTH_ITEMS = [
+  { id: 'gr_guide', text: '【口コミ質問設定】自由記述欄に「来院前のお悩みや施術・パワープレート後の変化」を引き出すガイドを設定（分岐点は1・クーポン発行しないを維持）' },
+  { id: 'gr_mail', text: '【メール管理】レゾナンスの世界観（「挑戦できる身体へ」）の定型文を設定し、来院2〜3時間後の予約送信で運用' },
+  { id: 'gr_source', text: '【アンケート質問設定】「何で当院を知りましたか？（Google検索/Googleマップ/Instagram/YouTube/紹介 等）」の1問を追加' },
+  { id: 'gr_sns', text: '【SNSリンク設定】完了画面に公式Instagram（@resonance_powerplate）・公式LINE・HP（powerplate-news.com）を設定' },
+  { id: 'gr_gbp', text: '【施設・店舗編集＆QR】GBP連携を接続し、受付・待合にQRコードPOPを設置（多言語自動翻訳もインバウンドに活用）' },
+  { id: 'gr_widget', text: '【ウィジェット＆マチアカリ】ウィジェットは広告LPには貼らない（必要時のみ事務局へ手動発行依頼）。マチアカリは完全無料のおまけ以外は断る' }
+];
+
+let state = loadState();
+
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveState(showToastMsg = true) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateKPIs();
+  if (showToastMsg) showToast('自動保存しました');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderMonthly() {
+  const tbody = document.getElementById('monthlyTableBody');
+  tbody.innerHTML = MONTHS.map(m => {
+    const kName  = `m_${m.id}_name`;
+    const kEmail = `m_${m.id}_email`;
+    const kMail  = `m_${m.id}_mail`;
+    const kShot  = `m_${m.id}_shot`;
+    const kPay   = `m_${m.id}_pay`;
+    const kMemo  = `m_${m.id}_memo`;
+    const done = state[kMail] && state[kShot] && state[kPay];
+    return `
+      <tr class="${done ? 'row-done' : ''}">
+        <td style="white-space:nowrap;"><strong>${m.label}</strong>${m.note ? `<div style="font-size:11px;color:#b91c1c;">${m.note}</div>` : ''}</td>
+        <td>
+          <div class="copy-wrap">
+            <input type="text" data-key="${kName}" value="${escapeHtml(state[kName] || '')}" placeholder="例：山田 太郎">
+            <button type="button" class="btn-copy" onclick="copyField('${kName}', 'お名前')" title="お名前をコピー">📋</button>
+          </div>
+        </td>
+        <td>
+          <div class="copy-wrap">
+            <input type="text" data-key="${kEmail}" value="${escapeHtml(state[kEmail] || '')}" placeholder="example@mail.com">
+            <button type="button" class="btn-copy" onclick="copyField('${kEmail}', 'メアド')" title="メアドをコピー">📋</button>
+          </div>
+        </td>
+        <td class="center"><input type="checkbox" data-key="${kMail}" ${state[kMail] ? 'checked' : ''}></td>
+        <td class="center"><input type="checkbox" data-key="${kShot}" ${state[kShot] ? 'checked' : ''}></td>
+        <td class="center"><input type="checkbox" data-key="${kPay}" ${state[kPay] ? 'checked' : ''}></td>
+        <td><input type="text" data-key="${kMemo}" value="${escapeHtml(state[kMemo] || '')}" placeholder="例：1/10送付済"></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function copyField(key, label) {
+  const val = (state[key] || '').trim();
+  if (!val) {
+    showToast(label + 'が未入力です');
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(() => showToast(label + 'をコピーしました'));
+  } else {
+    const tmp = document.createElement('textarea');
+    tmp.value = val;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    showToast(label + 'をコピーしました');
+  }
+}
+
+function renderSeminars() {
+  const wrap = document.getElementById('seminarList');
+  wrap.innerHTML = SEMINARS.map(s => {
+    const kReg  = `${s.id}_reg`;
+    const kMail = `${s.id}_mail`;
+    const kShot = `${s.id}_shot`;
+    const kMemo = `${s.id}_memo`;
+    const done = state[kReg] && state[kMail] && state[kShot];
+    return `
+      <div class="seminar-card ${done ? 'done' : ''}">
+        <div class="seminar-head">
+          <div class="seminar-title"><span class="badge badge-gold">${s.month}</span>${s.title}</div>
+          ${done ? '<span class="badge badge-teal">✓ 証拠3点完了</span>' : '<span class="badge badge-navy">未完了</span>'}
+        </div>
+        <div class="zoom-links">
+          ${s.links.map(l => `<a class="zoom-btn" href="${l.url}" target="_blank" rel="noopener">🔗 ${l.label}</a>`).join('')}
+        </div>
+        <div class="seminar-checks">
+          <label><input type="checkbox" data-key="${kReg}" ${state[kReg] ? 'checked' : ''}> Zoom申込完了画面スクショ</label>
+          <label><input type="checkbox" data-key="${kMail}" ${state[kMail] ? 'checked' : ''}> 確認メール保存</label>
+          <label><input type="checkbox" data-key="${kShot}" ${state[kShot] ? 'checked' : ''}> 当日視聴中スクショ</label>
+        </div>
+        <input type="text" data-key="${kMemo}" value="${escapeHtml(state[kMemo] || '')}" placeholder="参加日時・参加者名メモ（例：2027/1/12 11:00 参加）">
+      </div>
+    `;
+  }).join('');
+}
+
+function renderChecklist(elId, items) {
+  const ul = document.getElementById(elId);
+  ul.innerHTML = items.map(item => `
+    <li class="${state[item.id] ? 'done' : ''}">
+      <input type="checkbox" id="chk_${item.id}" data-key="${item.id}" ${state[item.id] ? 'checked' : ''}>
+      <label for="chk_${item.id}">${item.text}</label>
+    </li>
+  `).join('');
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function updateKPIs() {
+  let monthlyDone = 0;
+  MONTHS.forEach(m => {
+    if (state[`m_${m.id}_mail`] && state[`m_${m.id}_shot`] && state[`m_${m.id}_pay`]) monthlyDone++;
+  });
+  document.getElementById('kpiMonthly').textContent = `${monthlyDone} / 11 完了`;
+
+  let semDone = 0;
+  SEMINARS.forEach(s => {
+    if (state[`${s.id}_reg`] && state[`${s.id}_mail`] && state[`${s.id}_shot`]) semDone++;
+  });
+  document.getElementById('kpiSeminar').textContent = `${semDone} / 3 完了`;
+
+  if (state['cb_deposit']) {
+    document.getElementById('kpiFinal').textContent = '回収完了！';
+  } else if (state['cb_call']) {
+    document.getElementById('kpiFinal').textContent = '振込待ち';
+  } else if (state['can_call']) {
+    document.getElementById('kpiFinal').textContent = '解約完了';
+  } else {
+    document.getElementById('kpiFinal').textContent = '2027/11 解約';
+  }
+
+  // Overall cashback-critical checkboxes (33 monthly + 9 seminar + 4 initial + 5 cancel + 3 cashback = 54)
+  const criticalKeys = [];
+  MONTHS.forEach(m => criticalKeys.push(`m_${m.id}_mail`, `m_${m.id}_shot`, `m_${m.id}_pay`));
+  SEMINARS.forEach(s => criticalKeys.push(`${s.id}_reg`, `${s.id}_mail`, `${s.id}_shot`));
+  INITIAL_ITEMS.forEach(i => criticalKeys.push(i.id));
+  CANCEL_ITEMS.forEach(i => criticalKeys.push(i.id));
+  CASHBACK_ITEMS.forEach(i => criticalKeys.push(i.id));
+
+  const doneCount = criticalKeys.filter(k => !!state[k]).length;
+  const pct = Math.round((doneCount / criticalKeys.length) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${pct}% (${doneCount} / ${criticalKeys.length})`;
+}
+
+function bindEvents() {
+  document.addEventListener('change', (e) => {
+    const key = e.target.dataset && e.target.dataset.key;
+    if (!key) return;
+    if (e.target.type === 'checkbox') {
+      state[key] = e.target.checked;
+      saveState();
+      renderAll(false);
+    }
+  });
+  document.addEventListener('input', (e) => {
+    const key = e.target.dataset && e.target.dataset.key;
+    if (!key || e.target.type === 'checkbox') return;
+    state[key] = e.target.value;
+    saveState(false);
+  });
+}
+
+function hydrateStaticInputs() {
+  document.querySelectorAll('input[type="text"][data-key], textarea[data-key]').forEach(el => {
+    const key = el.dataset.key;
+    if (state[key] !== undefined) el.value = state[key];
+  });
+}
+
+function renderAll(withHydrate = true) {
+  renderMonthly();
+  renderSeminars();
+  renderChecklist('initialList', INITIAL_ITEMS);
+  renderChecklist('cancelList', CANCEL_ITEMS);
+  renderChecklist('cashbackList', CASHBACK_ITEMS);
+  renderChecklist('growthList', GROWTH_ITEMS);
+  if (withHydrate) hydrateStaticInputs();
+  updateKPIs();
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kuchicommit_board_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('バックアップを書き出しました');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      state = JSON.parse(reader.result);
+      saveState(false);
+      renderAll(true);
+      showToast('バックアップを復元しました');
+    } catch (err) {
+      alert('JSONファイルの読み込みに失敗しました');
+    }
+  };
+  reader.readAsText(file);
+}
+
+bindEvents();
+renderAll(true);
+</script>
+</body>
+</html>
