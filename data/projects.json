@@ -114,8 +114,8 @@
       "decision": "",
       "variants": [
         {
-          "label": "本番 (9:16・v15: ぽっちゃり公式ハンナ＆全5シーン個別口パク・1.0x適正速度・音声修正版)",
-          "videoPath": "videos/docs_videos_risukoi-h19.mp4?v=15"
+          "label": "本番 (9:16・v16: 全シーンぽっちゃり公式ハンナ＆自然な間・リック抑揚修正版)",
+          "videoPath": "videos/docs_videos_risukoi-h19.mp4?v=16"
         }
       ],
       "sns": {
@@ -202,8 +202,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "導入〜第3章 完全動くアニメ版 v9（約3分04秒 / Flow新規2本適用・1:42キャラ崩れ解消・倒れた犬口閉じフル画角・自然な1.0x音声＆全編BGM）",
-          "videoPath": "videos/risukoi-book02-block1.mp4?v=9",
+          "label": "導入〜第3章 完全動くアニメ版 v10（約3分05秒 / 40秒ハンナ声修正・1:06クロエ→エマ黄金の間0.70秒確保・Flow新規2本＆全編シームレスBGM）",
+          "videoPath": "videos/risukoi-book02-block1.mp4?v=10",
           "recommended": true
         }
       ],
@@ -211,7 +211,7 @@
         "caption": "今夜は宮沢賢治『注文の多い料理店』導入〜第3章をりす恋メンバーで夜更かし読書会📖✨\n山奥で見つけた立派な西洋料理店「山猫軒」。「遠慮はいらない」＝タダだと喜ぶ二人だけど……！？",
         "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #読書 #大人女子"
       },
-      "memo": "v9（03:03.89 / 13.89MB）: Google Flow新規2本（02A_dogs_silent_v2：倒れた犬＋2人完全口閉じ微モーション / 01D_dango_v2：公式衣装リック＆エド団子シーン）を適用。1:20〜1:51の全矛盾・1:42キャラ崩れ・冒頭BGM途切れ・音声加工感をすべて解消。verify_video_sync PASS（diff=0.09s）＆全点目視検品合格。"
+      "memo": "v10（03:04.64 / 13.94MB）: 01-Cハンナ声を本来の優しい声(pitch=1.14)へ差し替え、1:06クロエ→エマの境目に0.70s場面転換の黄金の間を確保（BGMシームレス継続）。Flow新規2本・1:42キャラ一致・verify_video_sync PASS（diff=0.08s）＆40s/66s実音声試聴検品合格。"
     },
     {
       "id": "risukoi-book02-block2",
