@@ -376,10 +376,17 @@
         ? currentVariant.videoPath
         : `${currentVariant.videoPath}#t=0.1`;
       video.controls = true;
+      video.muted = false;
+      video.defaultMuted = false;
+      video.volume = 1.0;
       video.playsInline = true;
       video.setAttribute("playsinline", "");
       video.setAttribute("webkit-playsinline", "");
       video.preload = "auto";
+      video.addEventListener("play", () => {
+        video.muted = false;
+        if (video.volume === 0) video.volume = 1.0;
+      });
       stage.appendChild(video);
     } else {
       const ph = createEl("div", "video-placeholder");

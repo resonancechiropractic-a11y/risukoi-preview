@@ -31,8 +31,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "冒頭(案1)〜第1章 動くアニメ版 v2（約1分07秒 / 影のみ・雪玄関・猫タイトル・BGM修正済み）",
-          "videoPath": "videos/risukoi-book02-ep01-anim.mp4?v=2",
+          "label": "冒頭(案1)〜第1章 動くアニメ版 v3（約1分07秒 / 雪順再生・枠なしバズ文字・48kHz音声）",
+          "videoPath": "videos/risukoi-book02-ep01-anim.mp4?v=3",
           "recommended": true
         }
       ],
