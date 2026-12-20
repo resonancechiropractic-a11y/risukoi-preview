@@ -160,12 +160,12 @@
       "format": "long",
       "genre": "夜更かし読書会",
       "aspectRatio": "16:9",
-      "updatedAt": "2026-12-18",
+      "updatedAt": "2026-12-20",
       "status": "試写確認中",
       "variants": [
         {
-          "label": "導入〜第3章 v1（約3分30秒 / 上下2画面・山猫軒の玄関まで）",
-          "videoPath": "videos/risukoi-book02-block1.mp4?v=1",
+          "label": "導入〜第3章 完全動くアニメ版 v2（約3分22秒 / 全カットFlowアニメ・48kHz音声・字幕完全同期）",
+          "videoPath": "videos/risukoi-book02-block1.mp4?v=2",
           "recommended": true
         }
       ],
@@ -173,7 +173,7 @@
         "caption": "今夜は宮沢賢治『注文の多い料理店』導入〜第3章をりす恋メンバーで夜更かし読書会📖✨\n山奥で見つけた立派な西洋料理店「山猫軒」。「遠慮はいらない」＝タダだと喜ぶ二人だけど……！？",
         "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #読書 #大人女子"
       },
-      "memo": "導入〜第3章（0:00〜3:30.4 / 15カット）。上段75%物語＋下段25%読書会。完成音声 chumon_audio_pro_v1.mp3 使用。"
+      "memo": "冒頭(案1)〜第1章(ep01-anim v3)と第2〜3章(02-A〜03-E・Flowアニメ＆b1_latter_aligned.json字幕完全同期)を合体した完全動くアニメ版（03:21.90）。"
     },
     {
       "id": "risukoi-book02-block2",
