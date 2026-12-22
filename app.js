@@ -1150,6 +1150,47 @@
         }
       }
 
+      // 1-C. Instagram インサイト分析（ジャンル別平均反応）
+      const igSum = rep.ig_insights_summary || {};
+      const genreBreakdown = igSum.genre_breakdown || {};
+      const genreEntries = Object.entries(genreBreakdown);
+      if (genreEntries.length > 0) {
+        const hasPerm = Boolean(igSum.has_insights_permission);
+        panel.appendChild(
+          createEl(
+            "h3",
+            "",
+            `📸 Instagram ジャンル別分析（${hasPerm ? "詳細インサイト連携中" : "いいね・コメント集計中 / 再生・保存は要 instagram_manage_insights 権限"}）`
+          )
+        );
+        const gWrap = createEl("div", "trend-table-wrap");
+        const gTbl = createEl("table", "trend-table");
+        const gHead = createEl("thead");
+        const gHr = createEl("tr");
+        const gCols = hasPerm
+          ? ["ジャンル", "投稿数", "平均再生", "平均いいね", "保存", "シェア", "コメント"]
+          : ["ジャンル", "投稿数", "平均いいね", "合計いいね", "コメント"];
+        gCols.forEach((h) => gHr.appendChild(createEl("th", "", h)));
+        gHead.appendChild(gHr);
+        gTbl.appendChild(gHead);
+        const gBody = createEl("tbody");
+        genreEntries
+          .sort((a, b) => (b[1].avg_views || b[1].avg_likes || 0) - (a[1].avg_views || a[1].avg_likes || 0))
+          .forEach(([gName, gs]) => {
+            const tr = createEl("tr");
+            const label = gName === igSum.best_genre ? `🏆 ${gName}` : gName;
+            tr.appendChild(createEl("td", "", label));
+            const vals = hasPerm
+              ? [gs.count, gs.avg_views ?? 0, gs.avg_likes ?? 0, gs.saves ?? 0, gs.shares ?? 0, gs.comments ?? 0]
+              : [gs.count, gs.avg_likes ?? 0, gs.likes ?? 0, gs.comments ?? 0];
+            vals.forEach((n) => tr.appendChild(createEl("td", "num", String(n))));
+            gBody.appendChild(tr);
+          });
+        gTbl.appendChild(gBody);
+        gWrap.appendChild(gTbl);
+        panel.appendChild(gWrap);
+      }
+
       // 2. 傾向分析 ＆ 次回おすすめ企画
       const grid = createEl("div", "trend-grid");
       const analysisCard = createEl("div", "trend-card");
