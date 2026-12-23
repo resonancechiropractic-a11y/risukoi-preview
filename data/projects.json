@@ -245,8 +245,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "第4〜5章 完全動くアニメ版 v6（約2分19秒 / 04-B櫛シーンを04-C後ろへ移動・7秒ドア勝手開き除去・全修正反映）",
-          "videoPath": "videos/risukoi-book02-block2.mp4?v=6",
+          "label": "第4〜5章 完全動くアニメ版 v7（約2分19秒 / 04-Aロシア式・へぇ〜単体TTS化で途切れ解消・全修正反映）",
+          "videoPath": "videos/risukoi-book02-block2.mp4?v=7",
           "recommended": true
         }
       ],
