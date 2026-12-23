@@ -10,8 +10,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "再現VTR＋エマ動く丸枠ワイプ版 v3（ワイプ明るさ補正＋①〜③見出し文字大型化・CFR30fps）",
-          "videoPath": "videos/risukoi-c11.mp4?v=3",
+          "label": "再現VTR＋エマ動く丸枠ワイプ版 v4（ワイプ内側影の除去でくっきり明るく修正＋見出し大型化・CFR30fps）",
+          "videoPath": "videos/risukoi-c11.mp4?v=4",
           "recommended": true
         }
       ],
