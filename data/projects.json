@@ -10,8 +10,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "超高速22.0秒スペック＋スライド切替＆読みやすい番号カード＋ハンナ丸ワイプ版 v2（CFR30fps）",
-          "videoPath": "videos/risukoi-c16.mp4?v=2",
+          "label": "超高速22.0秒＋カード→上部移動バトンタッチ＋ハンナ丸ワイプ版 v3（CFR30fps）",
+          "videoPath": "videos/risukoi-c16.mp4?v=3",
           "recommended": true
         }
       ],
@@ -32,8 +32,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "超高速21.1秒スペック＋スライド切替＆読みやすい番号カード＋クロエ丸ワイプ版 v2（CFR30fps）",
-          "videoPath": "videos/risukoi-c15.mp4?v=2",
+          "label": "超高速21.1秒＋カード→上部移動バトンタッチ＋クロエ丸ワイプ版 v3（CFR30fps）",
+          "videoPath": "videos/risukoi-c15.mp4?v=3",
           "recommended": true
         }
       ],
@@ -54,8 +54,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "超高速21.8秒スペック＋スライド切替＆番号カード＋エマ丸ワイプ版 v1（CFR30fps）",
-          "videoPath": "videos/risukoi-c14.mp4?v=1",
+          "label": "超高速21.8秒＋②満面笑顔＆③ボトル1本修正＋カード→上部移動版 v2（CFR30fps）",
+          "videoPath": "videos/risukoi-c14.mp4?v=2",
           "recommended": true
         }
       ],
@@ -76,8 +76,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "再現VTR＋ハンナ丸ワイプ＋スライド切替＆読みやすい番号カード版 v3（36.1秒・CFR30fps）",
-          "videoPath": "videos/risukoi-c13.mp4?v=3",
+          "label": "再現VTR＋ハンナ丸ワイプ＋カード→上部移動バトンタッチ版 v4（36.1秒・CFR30fps）",
+          "videoPath": "videos/risukoi-c13.mp4?v=4",
           "recommended": true
         }
       ],
