@@ -1,6 +1,75 @@
 {
   "projects": [
     {
+      "id": "risukoi-b03",
+      "title": "「【NG vs OK #3】デートの帰り際 ×冷める女 vs ○また会いたくなる女」",
+      "pattern": "B_ng_ok",
+      "format": "short",
+      "genre": "NG vs OK 15秒対比・完走率＆保存特化",
+      "aspectRatio": "9:16",
+      "updatedAt": "2026-12-27",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "B型・超高速17.4秒＋新セーフゾーン対応 v1（CFR30fps）",
+          "videoPath": "videos/risukoi-b03.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "デートの別れ際の5秒で、次のデートが決まるよ🐿️🌇\n×スマホを見ながら素っ気なくバイバイ → ○数歩歩いてから笑顔で振り返って手を振る！\n\n次のデートで絶対やってみてね♪ 忘れる前に「保存」🔖💕",
+        "comment": "帰り際の振り返りバイバイ、やったことある？コメントで教えてね👇🐿️",
+        "hashtags": "#恋愛心理 #恋愛あるある #デート #彼氏 #モテる女 #恋愛テクニック #りす恋"
+      },
+      "memo": "B型（NG vs OK 15秒対比）1列目#3。新セーフゾーン（グリッド中央タイトル・上部UI回避・ワイプ保護）対応。"
+    },
+    {
+      "id": "risukoi-b02",
+      "title": "「【NG vs OK #2】彼に会いたい時 ×重い女 vs ○溺愛される女」",
+      "pattern": "B_ng_ok",
+      "format": "short",
+      "genre": "NG vs OK 15秒対比・完走率＆保存特化",
+      "aspectRatio": "9:16",
+      "updatedAt": "2026-12-27",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "B型・超高速18.1秒＋新セーフゾーン対応 v1（CFR30fps）",
+          "videoPath": "videos/risukoi-b02.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "彼に会いたい時、言い方ひとつで愛され方が180度変わるの🐿️💕\n×「なんで会えないの？」と責める → ○「声聞けたら元気出るな♪」と可愛く甘えるだけ！\n\n言い換えるだけで激変✨ 忘れる前に「保存」して使ってみてね🔖",
+        "comment": "つい責めちゃう派？可愛く甘える派？コメントで教えてね👇🐿️",
+        "hashtags": "#恋愛心理 #恋愛あるある #溺愛される女 #彼氏 #カップル #恋愛テクニック #りす恋"
+      },
+      "memo": "B型（NG vs OK 15秒対比）1列目#2。新セーフゾーン（グリッド中央タイトル・上部UI回避・ワイプ保護）対応。"
+    },
+    {
+      "id": "risukoi-b01",
+      "title": "「【NG vs OK #1】LINEの返信が遅い時 ×追いLINE vs ○追わせる神返信」",
+      "pattern": "B_ng_ok",
+      "format": "short",
+      "genre": "NG vs OK 15秒対比・完走率＆保存特化",
+      "aspectRatio": "9:16",
+      "updatedAt": "2026-12-27",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "B型・超高速17.5秒＋新セーフゾーン対応 v1（CFR30fps）",
+          "videoPath": "videos/risukoi-b01.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "彼からのLINE返信が遅い時、これ送ったら一発で終わるよ⚠️🐿️\n×「忙しい？何かあった？」と追いLINE → ○あえて放置して次は「お疲れさま♪」と明るく一言だけ！\n\nやってた人は「保存」して今日から直そ🔖✨",
+        "comment": "返信遅いと追いLINEしちゃう？待てる派？コメントで教えてね👇🐿️",
+        "hashtags": "#恋愛心理 #恋愛あるある #LINE術 #追いLINE #彼氏 #恋愛テクニック #りす恋"
+      },
+      "memo": "B型（NG vs OK 15秒対比）1列目#1。新セーフゾーン（グリッド中央タイトル・上部UI回避・ワイプ保護）対応。"
+    },
+    {
       "id": "risukoi-c16",
       "title": "「【恋心理 #7】女が『察して』と思う時、男の頭の中はこうなってる3選」",
       "format": "short",
@@ -10,8 +79,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "超高速23.2秒＋②彼氏のみラーメン＆③『少しね』→涙泣き版 v6（CFR30fps）",
-          "videoPath": "videos/risukoi-c16.mp4?v=6",
+          "label": "新セーフゾーン対応＋②彼氏のみラーメン＆③『少しね』→涙泣き版 v7（CFR30fps）",
+          "videoPath": "videos/risukoi-c16.mp4?v=7",
           "recommended": true
         }
       ],
@@ -33,8 +102,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "超高速21.1秒＋②片手バイバイ＋左目だけ完全片目ウィンク決定版 v9（CFR30fps）",
-          "videoPath": "videos/risukoi-c15.mp4?v=9",
+          "label": "新セーフゾーン対応＋②片手バイバイ＆完全片目ウィンク決定版 v10（CFR30fps）",
+          "videoPath": "videos/risukoi-c15.mp4?v=10",
           "recommended": true
         }
       ],
@@ -56,8 +125,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "超高速23.0秒＋②男の子が一度も目線を外さずニコッ直後に赤面決定版 v9（CFR30fps）",
-          "videoPath": "videos/risukoi-c14.mp4?v=9",
+          "label": "新セーフゾーン対応＋②目線固定＆ラスト赤面決定版 v10（CFR30fps）",
+          "videoPath": "videos/risukoi-c14.mp4?v=10",
           "recommended": true
         }
       ],
@@ -79,8 +148,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "再現VTR＋ハンナ丸ワイプ＋スライド＆飛び上がりカード＋『すうかげつご』読み修正版 v5（CFR30fps）",
-          "videoPath": "videos/risukoi-c13.mp4?v=5",
+          "label": "新セーフゾーン対応＋スライド＆飛び上がりカード＋読み修正版 v6（CFR30fps）",
+          "videoPath": "videos/risukoi-c13.mp4?v=6",
           "recommended": true
         }
       ],
