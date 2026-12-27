@@ -76,8 +76,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "再現VTR＋ハンナ丸ワイプ＋カード→上部移動バトンタッチ版 v4（36.1秒・CFR30fps）",
-          "videoPath": "videos/risukoi-c13.mp4?v=4",
+          "label": "再現VTR＋ハンナ丸ワイプ＋スライド＆飛び上がりカード＋『すうかげつご』読み修正版 v5（CFR30fps）",
+          "videoPath": "videos/risukoi-c13.mp4?v=5",
           "recommended": true
         }
       ],
@@ -98,8 +98,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "再現VTR＋クロエ丸ワイプ＋スライド切替＆カード→上部移動版 v2（39.2秒・CFR30fps）",
-          "videoPath": "videos/risukoi-c12.mp4?v=2",
+          "label": "再現VTR＋クロエ丸ワイプ＋スライド＆飛び上がりカード＋『できあい』読み修正版 v3（CFR30fps）",
+          "videoPath": "videos/risukoi-c12.mp4?v=3",
           "recommended": true
         }
       ],
