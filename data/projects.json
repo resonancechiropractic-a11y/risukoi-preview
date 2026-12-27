@@ -11,8 +11,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "B型・超高速17.4秒＋新セーフゾーン対応 v1（CFR30fps）",
-          "videoPath": "videos/risukoi-b03.mp4?v=1",
+          "label": "B型・×NG vs ○沼らせパターン＋明瞭タイトルコール版 v2（CFR30fps）",
+          "videoPath": "videos/risukoi-b03.mp4?v=2",
           "recommended": true
         }
       ],
@@ -34,8 +34,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "B型・超高速18.1秒＋新セーフゾーン対応 v1（CFR30fps）",
-          "videoPath": "videos/risukoi-b02.mp4?v=1",
+          "label": "B型・×NG vs ○沼らせパターン＋明瞭タイトルコール版 v2（CFR30fps）",
+          "videoPath": "videos/risukoi-b02.mp4?v=2",
           "recommended": true
         }
       ],
@@ -57,8 +57,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "B型・超高速20.5秒＋彼に奢ってもらった時（新セーフゾーン対応）v2（CFR30fps）",
-          "videoPath": "videos/risukoi-b01.mp4?v=2",
+          "label": "B型・×NG vs ○沼らせパターン＋明瞭タイトルコール版 v3（CFR30fps）",
+          "videoPath": "videos/risukoi-b01.mp4?v=3",
           "recommended": true
         }
       ],
