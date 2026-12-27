@@ -94,12 +94,12 @@
       "format": "short",
       "genre": "恋愛心理・保存特化",
       "aspectRatio": "9:16",
-      "updatedAt": "2026-12-25",
+      "updatedAt": "2026-12-27",
       "status": "試写確認中",
       "variants": [
         {
-          "label": "再現VTR＋クロエ動く丸枠ワイプ版 v1（39.2秒・CFR30fps）",
-          "videoPath": "videos/risukoi-c12.mp4?v=1",
+          "label": "再現VTR＋クロエ丸ワイプ＋スライド切替＆カード→上部移動版 v2（39.2秒・CFR30fps）",
+          "videoPath": "videos/risukoi-c12.mp4?v=2",
           "recommended": true
         }
       ],
