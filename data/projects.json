@@ -11,8 +11,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "D型・恋ミニドラマ #3（公式エマ・B案「あなたといる時だけ」＋去り際余韻＋気になる人＋アップ片目ウィンク）v10（CFR30fps）",
-          "videoPath": "videos/risukoi-d03.mp4?v=10",
+          "label": "D型・恋ミニドラマ #3（公式エマ・B案「あなたといる時だけ」＋去り際余韻＋気になる人＋後ろ姿振り返りズーム片目ウィンク）v11（CFR30fps）",
+          "videoPath": "videos/risukoi-d03.mp4?v=11",
           "recommended": true
         }
       ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "risukoi-b03",
-      "title": "「【NG vs OK #3】デートの帰り際 ×冷める女 vs ○また会いたくなる女」",
+      "title": "「【NG vs OK #1】デートの帰り際 ×冷める女 vs ○また会いたくなる女」",
       "pattern": "B_ng_ok",
       "format": "short",
       "genre": "NG vs OK 15秒対比・完走率＆保存特化",
@@ -186,7 +186,7 @@
     },
     {
       "id": "risukoi-b01",
-      "title": "「【NG vs OK #1】彼に奢ってもらった時 ×恐縮する女 vs ○可愛く喜ぶ女」",
+      "title": "「【NG vs OK #3】彼に奢ってもらった時 ×恐縮する女 vs ○可愛く喜ぶ女」",
       "pattern": "B_ng_ok",
       "format": "short",
       "genre": "NG vs OK 15秒対比・完走率＆保存特化",
