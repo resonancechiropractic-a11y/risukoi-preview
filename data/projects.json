@@ -630,12 +630,12 @@
       "format": "long",
       "genre": "夜更かし読書会",
       "aspectRatio": "16:9",
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "status": "試写確認中",
       "variants": [
         {
-          "label": "第6〜8章 完結編 完全動くアニメ版 v7（約3分24秒 / 47秒全力絶叫・51秒クロエ修正・55秒エド大喜び・59秒怯える猫4人・1分10秒枝の服＆小吹雪反映）",
-          "videoPath": "videos/risukoi-book02-block3.mp4?v=7",
+          "label": "v8（Pro TTS感情爆発9セリフ＋06Gグルグル回り＋調理室バック＋ズーム位置修正）",
+          "videoPath": "videos/risukoi-book02-block3.mp4?v=8",
           "recommended": true
         }
       ],
@@ -643,10 +643,7 @@
         "caption": "宮沢賢治『注文の多い料理店』ついに完結！第6〜8章（ブロック3）📖✨\n自分たちが料理だと気づいた絶体絶命の瞬間、助けに来たのは……！？最後にポポが投げかける一言が胸に残る名作読書会🐿️",
         "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #読書 #大人女子"
       },
-      "memo": "第6〜8章（6:27.8〜10:39.2 / 17カット）。上段75%物語＋下段25%読書会。",
-      "video_url": "videos/risukoi-book02-block3.mp4?v=8",
-      "duration": "3分29秒",
-      "updated_at": "2026-12-29"
+      "memo": "第6〜8章（6:27.8〜10:39.2 / 17カット）。上段75%物語＋下段25%読書会。"
     },
     {
       "id": "risukoi-book02-chumon",
