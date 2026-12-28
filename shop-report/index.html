@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>りす恋の森 ショップレポート（リアルタイム集計）</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --card: #fffdf8;
+      --border: #e5d6bc;
+      --ink: #2f2419;
+      --muted: #6e5e4d;
+      --gold: #b8842f;
+      --gold-soft: #fdf2d6;
+      --forest: #35523b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #35523b 0%, #273e2c 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(39, 62, 44, 0.16);
+    }
+    .head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    header h1 {
+      margin: 4px 0 6px;
+      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+    }
+    header p {
+      margin: 0;
+      font-size: 0.84rem;
+      opacity: 0.9;
+    }
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+      cursor: pointer;
+    }
+    .nav-btn.primary {
+      background: #dfb35e;
+      color: #2f2419;
+      border-color: #dfb35e;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0 2px 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(62, 47, 32, 0.04);
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 4px 0 2px;
+      line-height: 1.2;
+    }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.forest { color: var(--forest); }
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(62, 47, 32, 0.04);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 130px;
+      padding-top: 14px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .bar-num { font-size: 0.68rem; color: var(--muted); }
+    .bar-fill {
+      width: 100%;
+      max-width: 30px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, #d7a64d 0%, #b8842f 100%);
+    }
+    .bar-fill.zero { background: #ebe4d6; }
+    .bar-date { font-size: 0.62rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #eee5d6;
+      text-align: left;
+    }
+    th { font-size: 0.74rem; color: var(--muted); }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .empty {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 4px 0;
+    }
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-tag {
+      background: #f5efe2;
+      border: 1px solid #e4d6bd;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+    .stat-tag strong { color: var(--gold); margin-left: 4px; }
+    .err-box {
+      background: #fdeceb;
+      border: 1px solid #f2b8b5;
+      color: #8c261c;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="head-top">
+        <span class="pill">🌲 RISUKOI FOREST SHOP REPORT（非公開・個人情報ゼロ）</span>
+      </div>
+      <h1>📊 りす恋の森 ショップ＆アクセスレポート</h1>
+      <p>開くたびに WordPress から最新の集計データ（訪問数・滞在時間・流入元・売れた商品・会員傾向）を自動取得します。</p>
+      <div class="nav-row">
+        <button type="button" class="nav-btn primary" id="refreshBtn">🔄 最新データに更新</button>
+        <a class="nav-btn" href="../">🎬 動画試写室へ戻る</a>
+        <a class="nav-btn" href="https://powerplate-news.com/risukoi-forest/" target="_blank" rel="noopener">🌲 りす恋の森を開く</a>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span id="statusText">最新データを読み込み中...</span>
+      <span id="updatedAt"></span>
+    </div>
+
+    <div id="errBox" class="err-box" hidden></div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">今日のアクセス</div>
+        <div class="kpi-val forest" id="kpiToday">-</div>
+        <div class="kpi-sub" id="kpiYesterday">昨日：- PV</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">累計アクセス</div>
+        <div class="kpi-val" id="kpiTotal">-</div>
+        <div class="kpi-sub" id="kpiLast7">過去7日間：- PV</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">平均滞在時間</div>
+        <div class="kpi-val gold" id="kpiDwell">-</div>
+        <div class="kpi-sub" id="kpiDwellSamples">計測サンプル：- 件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">累計売上（確定注文）</div>
+        <div class="kpi-val gold" id="kpiRevenue">-</div>
+        <div class="kpi-sub" id="kpiOrders">注文数：- 件 ／ 客単価：-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">直近30日の売上</div>
+        <div class="kpi-val" id="kpiRev30">-</div>
+        <div class="kpi-sub" id="kpiOrd30">30日注文数：- 件</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">無料会員登録数</div>
+        <div class="kpi-val forest" id="kpiMembers">-</div>
+        <div class="kpi-sub" id="kpiConsults">美肌相談室：- 件</div>
+      </div>
+    </div>
+
+    <!-- 14-day Trend -->
+    <section class="panel">
+      <h2>📈 直近14日間のアクセス推移（PV）</h2>
+      <div class="chart-bars" id="chart14"></div>
+    </section>
+
+    <!-- Sold Products -->
+    <section class="panel">
+      <h2>🛍️ 売れた商品ランキング（累計）</h2>
+      <div id="productsWrap"><p class="empty">読み込み中...</p></div>
+    </section>
+
+    <!-- Referrers & Top Pages -->
+    <div class="two-col">
+      <section class="panel">
+        <h2>📣 どこから来たか（流入元）</h2>
+        <div id="referrersWrap"><p class="empty">読み込み中...</p></div>
+      </section>
+      <section class="panel">
+        <h2>🏆 よく見られているページ（TOP 15）</h2>
+        <div id="pagesWrap"><p class="empty">読み込み中...</p></div>
+      </section>
+    </div>
+
+    <!-- Member Profile Insights -->
+    <section class="panel">
+      <h2>🐿️ 会員の傾向（推しキャラ・診断タイプ）</h2>
+      <div style="margin-bottom:12px;">
+        <div class="kpi-label" style="margin-bottom:6px;">推しキャラ人気</div>
+        <div class="tag-grid" id="favCharsWrap"></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div class="kpi-label" style="margin-bottom:6px;">肌タイプ診断の保存分布</div>
+        <div class="tag-grid" id="skinTypesWrap"></div>
+      </div>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">恋タイプ診断の保存分布</div>
+        <div class="tag-grid" id="loveTypesWrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function(){
+    var API_URL = 'https://powerplate-news.com/risukoi-forest/?risukoi_shop_report_json=1';
+    var charNames = { emma: 'エマ', chloe: 'クロエ', hannah: 'ハンナ', popo: 'ポポ' };
+    var skinNames = { dry: '💧 乾燥タイプ', inner_dry: '🌿 インナードライ', sensitive: '🌸 ゆらぎ肌', aging: '✨ ハリ・ツヤ', pores: '🫧 毛穴リセット', balanced: '🌰 バランス肌' };
+    var loveNames = { emma: '🐿️ エマ型', chloe: '✨ クロエ型', hannah: '🌸 ハンナ型', popo: '🌰 ポポ型', moonlight: '🌙 月あかり型', teatime: '🎀 ティータイム型' };
+
+    function fmtNum(n){ return Number(n || 0).toLocaleString('ja-JP'); }
+    function fmtYen(n){ return '¥' + fmtNum(n); }
+    function fmtDwell(sec){
+      sec = Number(sec || 0);
+      if (sec <= 0) return '計測待ち';
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return m > 0 ? (m + '分' + s + '秒') : (s + '秒');
+    }
+    function esc(s){
+      return String(s || '').replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+    function renderTagMap(elId, obj, labels){
+      var el = document.getElementById(elId);
+      var keys = obj ? Object.keys(obj) : [];
+      if (!keys.length) { el.innerHTML = '<span class="empty">まだデータがありません</span>'; return; }
+      keys.sort(function(a,b){ return (obj[b]||0) - (obj[a]||0); });
+      el.innerHTML = keys.map(function(k){
+        return '<span class="stat-tag">' + esc(labels[k] || k) + '<strong>' + fmtNum(obj[k]) + '人</strong></span>';
+      }).join('');
+    }
+
+    async function loadReport(){
+      var statusEl = document.getElementById('statusText');
+      var errEl = document.getElementById('errBox');
+      statusEl.textContent = '最新データを取得中...';
+      errEl.hidden = true;
+      try {
+        var res = await fetch(API_URL + '&_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var d = await res.json();
+        var tr = d.traffic || {}, sl = d.sales || {}, mb = d.members || {};
+
+        document.getElementById('updatedAt').textContent = '最終取得：' + (d.updated_at || '-');
+        statusEl.textContent = '✅ リアルタイム同期完了（管理者アクセス＆ボット除外済み）';
+
+        document.getElementById('kpiToday').textContent = fmtNum(tr.today_pv) + ' PV';
+        document.getElementById('kpiYesterday').textContent = '昨日：' + fmtNum(tr.yesterday_pv) + ' PV';
+        document.getElementById('kpiTotal').textContent = fmtNum(tr.total_pv) + ' PV';
+        document.getElementById('kpiLast7').textContent = '過去7日間：' + fmtNum(tr.last7_pv) + ' PV';
+        document.getElementById('kpiDwell').textContent = fmtDwell(tr.avg_dwell_sec);
+        document.getElementById('kpiDwellSamples').textContent = '計測サンプル：' + fmtNum(tr.dwell_samples) + ' 件';
+        document.getElementById('kpiRevenue').textContent = fmtYen(sl.total_revenue);
+        document.getElementById('kpiOrders').textContent = '注文数：' + fmtNum(sl.order_count) + ' 件 ／ 客単価：' + fmtYen(sl.avg_order_value);
+        document.getElementById('kpiRev30').textContent = fmtYen(sl.recent_30d_revenue);
+        document.getElementById('kpiOrd30').textContent = '30日注文数：' + fmtNum(sl.recent_30d_orders) + ' 件';
+        document.getElementById('kpiMembers').textContent = fmtNum(mb.total_customers) + ' 人';
+        document.getElementById('kpiConsults').textContent = '美肌相談室：' + fmtNum(mb.consultations) + ' 件';
+
+        // 14-day chart
+        var list14 = tr.last14 || [];
+        var maxV = Math.max(1, Math.max.apply(null, list14.map(function(x){ return x.pv || 0; })));
+        document.getElementById('chart14').innerHTML = list14.map(function(x){
+          var h = x.pv > 0 ? Math.max(8, Math.round((x.pv / maxV) * 95)) : 3;
+          return '<div class="bar-col"><span class="bar-num">' + x.pv + '</span><div class="bar-fill' + (x.pv ? '' : ' zero') + '" style="height:' + h + 'px"></div><span class="bar-date">' + esc(x.date) + '</span></div>';
+        }).join('');
+
+        // Sold products
+        var prods = sl.top_products || [];
+        document.getElementById('productsWrap').innerHTML = prods.length
+          ? '<table><thead><tr><th>商品名</th><th class="num">販売数</th><th class="num">売上</th></tr></thead><tbody>' +
+            prods.map(function(p){ return '<tr><td>' + esc(p.name) + '</td><td class="num"><strong>' + fmtNum(p.qty) + '個</strong></td><td class="num">' + fmtYen(p.revenue) + '</td></tr>'; }).join('') +
+            '</tbody></table>'
+          : '<p class="empty">まだ確定注文がありません（注文が入ると自動で商品別ランキングが表示されます）。</p>';
+
+        // Referrers
+        var refs = tr.referrers || [];
+        document.getElementById('referrersWrap').innerHTML = refs.length
+          ? '<table><thead><tr><th>流入元</th><th class="num">訪問数</th></tr></thead><tbody>' +
+            refs.map(function(r){ return '<tr><td><strong>' + esc(r.source) + '</strong></td><td class="num">' + fmtNum(r.count) + '</td></tr>'; }).join('') +
+            '</tbody></table>'
+          : '<p class="empty">まだ外部流入データがありません。</p>';
+
+        // Top pages
+        var pgs = tr.top_pages || [];
+        document.getElementById('pagesWrap').innerHTML = pgs.length
+          ? '<table><thead><tr><th>ページ</th><th class="num">PV</th></tr></thead><tbody>' +
+            pgs.map(function(p){ return '<tr><td style="word-break:break-all;">' + esc(p.path) + '</td><td class="num">' + fmtNum(p.pv) + '</td></tr>'; }).join('') +
+            '</tbody></table>'
+          : '<p class="empty">まだアクセスデータがありません。</p>';
+
+        renderTagMap('favCharsWrap', mb.fav_chars, charNames);
+        renderTagMap('skinTypesWrap', mb.skin_types, skinNames);
+        renderTagMap('loveTypesWrap', mb.love_types, loveNames);
+      } catch (e) {
+        statusEl.textContent = '⚠️ データの取得に失敗しました';
+        errEl.textContent = '最新データの取得中にエラーが発生しました（' + e.message + '）。時間をおいて「最新データに更新」を押してください。';
+        errEl.hidden = false;
+      }
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadReport);
+    loadReport();
+  })();
+  </script>
+</body>
+</html>
