@@ -15,6 +15,7 @@
       --gold: #b8842f;
       --gold-soft: #fdf2d6;
       --forest: #35523b;
+      --forest-soft: #eaf2ec;
     }
     * { box-sizing: border-box; }
     body {
@@ -96,7 +97,13 @@
       gap: 8px;
       font-size: 0.78rem;
       color: var(--muted);
-      margin: 0 2px 14px;
+      margin: 0 2px 10px;
+    }
+    .tap-hint {
+      font-size: 0.76rem;
+      color: var(--forest);
+      font-weight: 700;
+      margin: 0 2px 10px;
     }
     .kpi-grid {
       display: grid;
@@ -108,19 +115,56 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .kpi {
+      position: relative;
+      text-align: left;
+      width: 100%;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
       box-shadow: 0 4px 14px rgba(62, 47, 32, 0.04);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .kpi:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(62, 47, 32, 0.08);
+      }
+    }
+    .kpi.active {
+      border-color: var(--forest);
+      background: linear-gradient(180deg, #fffdf8 0%, #f3f8f4 100%);
+      box-shadow: 0 6px 18px rgba(53, 82, 59, 0.14);
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
     .kpi-label {
       font-size: 0.76rem;
       color: var(--muted);
       font-weight: 700;
     }
+    .kpi-chip {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .kpi.active .kpi-chip {
+      background: var(--forest);
+      color: #fff;
+    }
     .kpi-val {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--ink);
       margin: 4px 0 2px;
@@ -145,17 +189,81 @@
       font-size: 1.02rem;
       color: var(--ink);
     }
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .chart-header h2 { margin: 0; }
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: #f6efe2;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    .chart-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .dot.uu { background: #35523b; }
+    .dot.pv { background: #c99438; }
+    .dot.gold { background: #c99438; }
+    .dot.forest { background: #35523b; }
+    .chart-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
     .chart-bars {
       display: flex;
       align-items: flex-end;
       gap: 5px;
-      height: 130px;
-      padding-top: 14px;
+      height: 155px;
+      padding-top: 22px;
+      min-width: 100%;
+    }
+    .chart-bars.wide {
+      min-width: 760px;
     }
     .bar-col {
       flex: 1;
@@ -163,17 +271,53 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      min-width: 0;
+      min-width: 22px;
     }
-    .bar-num { font-size: 0.68rem; color: var(--muted); }
-    .bar-fill {
+    .bar-num {
+      font-size: 0.64rem;
+      color: var(--muted);
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .bar-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
       width: 100%;
       max-width: 30px;
+      height: 100px;
+    }
+    .bar-single {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      max-width: 30px;
+      height: 100px;
+    }
+    .bar-fill {
+      width: 100%;
       border-radius: 5px 5px 0 0;
       background: linear-gradient(180deg, #d7a64d 0%, #b8842f 100%);
+      transition: height 0.25s ease;
     }
-    .bar-fill.zero { background: #ebe4d6; }
-    .bar-date { font-size: 0.62rem; color: var(--muted); }
+    .bar-fill.forest {
+      background: linear-gradient(180deg, #4f7858 0%, #35523b 100%);
+    }
+    .bar-fill.zero {
+      background: #ebe4d6;
+    }
+    .bar-date {
+      font-size: 0.62rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -238,44 +382,76 @@
 
     <div id="errBox" class="err-box" hidden></div>
 
+    <div class="tap-hint">👆 各カードをタップすると、下のグラフが日付別の推移に切り替わります</div>
+
     <!-- KPI Cards -->
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">今日のアクセス</div>
+    <div class="kpi-grid" id="kpiGrid">
+      <button type="button" class="kpi active" data-metric="traffic_daily">
+        <div class="kpi-head">
+          <div class="kpi-label">今日のアクセス</div>
+          <span class="kpi-chip">表示中</span>
+        </div>
         <div class="kpi-val forest" id="kpiToday">-</div>
-        <div class="kpi-sub" id="kpiYesterday">昨日：- PV</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">累計アクセス</div>
+        <div class="kpi-sub" id="kpiYesterday">昨日：-</div>
+      </button>
+      <button type="button" class="kpi" data-metric="traffic_cum">
+        <div class="kpi-head">
+          <div class="kpi-label">累計アクセス</div>
+          <span class="kpi-chip">📈 推移</span>
+        </div>
         <div class="kpi-val" id="kpiTotal">-</div>
-        <div class="kpi-sub" id="kpiLast7">過去7日間：- PV</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">平均滞在時間</div>
+        <div class="kpi-sub" id="kpiLast7">過去7日間：-</div>
+      </button>
+      <button type="button" class="kpi" data-metric="dwell">
+        <div class="kpi-head">
+          <div class="kpi-label">平均滞在時間</div>
+          <span class="kpi-chip">📈 推移</span>
+        </div>
         <div class="kpi-val gold" id="kpiDwell">-</div>
         <div class="kpi-sub" id="kpiDwellSamples">計測サンプル：- 件</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">累計売上（確定注文）</div>
+      </button>
+      <button type="button" class="kpi" data-metric="sales_cum">
+        <div class="kpi-head">
+          <div class="kpi-label">累計売上（確定注文）</div>
+          <span class="kpi-chip">📈 推移</span>
+        </div>
         <div class="kpi-val gold" id="kpiRevenue">-</div>
         <div class="kpi-sub" id="kpiOrders">注文数：- 件 ／ 客単価：-</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">直近30日の売上</div>
+      </button>
+      <button type="button" class="kpi" data-metric="sales_daily">
+        <div class="kpi-head">
+          <div class="kpi-label">直近30日の売上</div>
+          <span class="kpi-chip">📈 推移</span>
+        </div>
         <div class="kpi-val" id="kpiRev30">-</div>
         <div class="kpi-sub" id="kpiOrd30">30日注文数：- 件</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">無料会員登録数</div>
+      </button>
+      <button type="button" class="kpi" data-metric="members">
+        <div class="kpi-head">
+          <div class="kpi-label">無料会員登録数</div>
+          <span class="kpi-chip">📈 推移</span>
+        </div>
         <div class="kpi-val forest" id="kpiMembers">-</div>
         <div class="kpi-sub" id="kpiConsults">美肌相談室：- 件</div>
-      </div>
+      </button>
     </div>
 
-    <!-- 14-day Trend -->
-    <section class="panel">
-      <h2>📈 直近14日間のアクセス推移（PV）</h2>
-      <div class="chart-bars" id="chart14"></div>
+    <!-- Interactive Daily Chart -->
+    <section class="panel" id="trendPanel">
+      <div class="chart-header">
+        <h2 id="chartTitle">📈 日別アクセス推移（人数 / PV）</h2>
+        <div class="chart-controls">
+          <button type="button" class="seg-btn active" data-days="14">14日間</button>
+          <button type="button" class="seg-btn" data-days="30">30日間</button>
+        </div>
+      </div>
+      <div class="chart-meta">
+        <div class="legend" id="chartLegend"></div>
+        <div id="chartSummary"></div>
+      </div>
+      <div class="chart-scroll">
+        <div class="chart-bars" id="chartBars"></div>
+      </div>
     </section>
 
     <!-- Sold Products -->
@@ -321,8 +497,18 @@
     var skinNames = { dry: '💧 乾燥タイプ', inner_dry: '🌿 インナードライ', sensitive: '🌸 ゆらぎ肌', aging: '✨ ハリ・ツヤ', pores: '🫧 毛穴リセット', balanced: '🌰 バランス肌' };
     var loveNames = { emma: '🐿️ エマ型', chloe: '✨ クロエ型', hannah: '🌸 ハンナ型', popo: '🌰 ポポ型', moonlight: '🌙 月あかり型', teatime: '🎀 ティータイム型' };
 
+    var lastData = null;
+    var activeMetric = 'traffic_daily';
+    var activeDays = 14;
+
     function fmtNum(n){ return Number(n || 0).toLocaleString('ja-JP'); }
     function fmtYen(n){ return '¥' + fmtNum(n); }
+    function fmtShortYen(n){
+      n = Number(n || 0);
+      if (n <= 0) return '0';
+      if (n >= 10000) return (n / 10000).toFixed(n % 10000 === 0 ? 0 : 1) + '万';
+      return fmtNum(n);
+    }
     function fmtDwell(sec){
       sec = Number(sec || 0);
       if (sec <= 0) return '計測待ち';
@@ -344,6 +530,183 @@
       }).join('');
     }
 
+    function getSeries(){
+      if (!lastData) return [];
+      var full = Array.isArray(lastData.daily_30) && lastData.daily_30.length
+        ? lastData.daily_30
+        : (lastData.traffic && lastData.traffic.last14 ? lastData.traffic.last14.map(function(x){
+            return { date: x.date, pv: x.pv || 0, uu: 0, avg_dwell: 0, dwell_samples: 0, revenue: 0, orders: 0, members: 0 };
+          }) : []);
+      return full.slice(-activeDays);
+    }
+
+    function renderChart(){
+      if (!lastData) return;
+      var rows = getSeries();
+      var tr = lastData.traffic || {}, sl = lastData.sales || {}, mb = lastData.members || {};
+      var titleEl = document.getElementById('chartTitle');
+      var legendEl = document.getElementById('chartLegend');
+      var sumEl = document.getElementById('chartSummary');
+      var barsEl = document.getElementById('chartBars');
+      barsEl.className = 'chart-bars' + (activeDays > 14 ? ' wide' : '');
+
+      if (!rows.length) {
+        barsEl.innerHTML = '<p class="empty">日別データがありません。</p>';
+        return;
+      }
+
+      if (activeMetric === 'traffic_daily') {
+        titleEl.textContent = '📈 日別アクセス推移（人数 / PV）';
+        legendEl.innerHTML = '<span class="legend-item"><i class="dot uu"></i>人数（UU）</span><span class="legend-item"><i class="dot pv"></i>閲覧数（PV）</span>';
+        var sumUu = rows.reduce(function(a,r){ return a + (r.uu||0); }, 0);
+        var sumPv = rows.reduce(function(a,r){ return a + (r.pv||0); }, 0);
+        sumEl.textContent = '期間合計：' + fmtNum(sumUu) + '人 / ' + fmtNum(sumPv) + ' PV';
+        var maxV = Math.max(1, Math.max.apply(null, rows.map(function(r){ return Math.max(r.pv||0, r.uu||0); })));
+        barsEl.innerHTML = rows.map(function(r){
+          var hUu = r.uu > 0 ? Math.max(8, Math.round((r.uu / maxV) * 96)) : 3;
+          var hPv = r.pv > 0 ? Math.max(8, Math.round((r.pv / maxV) * 96)) : 3;
+          var lbl = (r.uu > 0 || r.pv > 0) ? (r.uu + '/' + r.pv) : '0';
+          return '<div class="bar-col" title="' + esc(r.date) + '：' + r.uu + '人 / ' + r.pv + ' PV">' +
+            '<span class="bar-num">' + lbl + '</span>' +
+            '<div class="bar-pair">' +
+              '<div class="bar-fill forest' + (r.uu ? '' : ' zero') + '" style="height:' + hUu + 'px"></div>' +
+              '<div class="bar-fill' + (r.pv ? '' : ' zero') + '" style="height:' + hPv + 'px"></div>' +
+            '</div>' +
+            '<span class="bar-date">' + esc(r.date) + '</span>' +
+          '</div>';
+        }).join('');
+        return;
+      }
+
+      if (activeMetric === 'traffic_cum') {
+        titleEl.textContent = '📈 累計アクセス推移（PVの積み上げ）';
+        legendEl.innerHTML = '<span class="legend-item"><i class="dot gold"></i>累計 PV</span>';
+        var windowPv = rows.reduce(function(a,r){ return a + (r.pv||0); }, 0);
+        var basePv = Math.max(0, (tr.total_pv || 0) - windowPv);
+        var running = basePv;
+        var cumRows = rows.map(function(r){
+          running += (r.pv || 0);
+          return { date: r.date, val: running };
+        });
+        sumEl.textContent = '最新累計：' + fmtNum(tr.total_uu) + '人 / ' + fmtNum(tr.total_pv) + ' PV';
+        var maxC = Math.max(1, Math.max.apply(null, cumRows.map(function(r){ return r.val; })));
+        barsEl.innerHTML = cumRows.map(function(r){
+          var h = r.val > 0 ? Math.max(8, Math.round((r.val / maxC) * 96)) : 3;
+          return '<div class="bar-col" title="' + esc(r.date) + ' 時点：累計 ' + fmtNum(r.val) + ' PV">' +
+            '<span class="bar-num">' + fmtNum(r.val) + '</span>' +
+            '<div class="bar-single"><div class="bar-fill' + (r.val ? '' : ' zero') + '" style="height:' + h + 'px"></div></div>' +
+            '<span class="bar-date">' + esc(r.date) + '</span>' +
+          '</div>';
+        }).join('');
+        return;
+      }
+
+      if (activeMetric === 'dwell') {
+        titleEl.textContent = '⏱️ 日別・平均滞在時間（秒）';
+        legendEl.innerHTML = '<span class="legend-item"><i class="dot gold"></i>平均滞在（秒）</span>';
+        var validDays = rows.filter(function(r){ return (r.avg_dwell||0) > 0; });
+        sumEl.textContent = validDays.length ? ('全体平均：' + fmtDwell(tr.avg_dwell_sec)) : '滞在データ蓄積中（一般訪問で自動記録）';
+        var maxD = Math.max(1, Math.max.apply(null, rows.map(function(r){ return r.avg_dwell || 0; })));
+        barsEl.innerHTML = rows.map(function(r){
+          var v = r.avg_dwell || 0;
+          var h = v > 0 ? Math.max(8, Math.round((v / maxD) * 96)) : 3;
+          return '<div class="bar-col" title="' + esc(r.date) + '：平均 ' + fmtDwell(v) + '（' + (r.dwell_samples||0) + '件）">' +
+            '<span class="bar-num">' + (v > 0 ? (v + '秒') : '0') + '</span>' +
+            '<div class="bar-single"><div class="bar-fill' + (v ? '' : ' zero') + '" style="height:' + h + 'px"></div></div>' +
+            '<span class="bar-date">' + esc(r.date) + '</span>' +
+          '</div>';
+        }).join('');
+        return;
+      }
+
+      if (activeMetric === 'sales_cum' || activeMetric === 'sales_daily') {
+        var isCum = activeMetric === 'sales_cum';
+        titleEl.textContent = isCum ? '💰 累計売上の推移（確定注文）' : '💰 日別売上の推移（確定注文）';
+        legendEl.innerHTML = '<span class="legend-item"><i class="dot gold"></i>' + (isCum ? '累計売上（円）' : '日別売上（円）') + '</span>';
+        var winRev = rows.reduce(function(a,r){ return a + (r.revenue||0); }, 0);
+        var winOrd = rows.reduce(function(a,r){ return a + (r.orders||0); }, 0);
+        var baseRev = Math.max(0, (sl.total_revenue || 0) - winRev);
+        var runRev = baseRev;
+        var sRows = rows.map(function(r){
+          runRev += (r.revenue || 0);
+          return { date: r.date, val: isCum ? runRev : (r.revenue || 0), orders: r.orders || 0 };
+        });
+        sumEl.textContent = isCum
+          ? ('累計売上：' + fmtYen(sl.total_revenue) + '（' + fmtNum(sl.order_count) + '件）')
+          : ('期間売上：' + fmtYen(winRev) + '（' + fmtNum(winOrd) + '件）');
+        var maxS = Math.max(1, Math.max.apply(null, sRows.map(function(r){ return r.val; })));
+        barsEl.innerHTML = sRows.map(function(r){
+          var h = r.val > 0 ? Math.max(8, Math.round((r.val / maxS) * 96)) : 3;
+          return '<div class="bar-col" title="' + esc(r.date) + '：' + fmtYen(r.val) + (isCum ? '' : (' / ' + r.orders + '件')) + '">' +
+            '<span class="bar-num">' + fmtShortYen(r.val) + '</span>' +
+            '<div class="bar-single"><div class="bar-fill' + (r.val ? '' : ' zero') + '" style="height:' + h + 'px"></div></div>' +
+            '<span class="bar-date">' + esc(r.date) + '</span>' +
+          '</div>';
+        }).join('');
+        return;
+      }
+
+      if (activeMetric === 'members') {
+        titleEl.textContent = '🐿️ 日別・新規会員登録数（人）';
+        legendEl.innerHTML = '<span class="legend-item"><i class="dot forest"></i>新規登録（人）</span>';
+        var winMem = rows.reduce(function(a,r){ return a + (r.members||0); }, 0);
+        sumEl.textContent = '期間新規：' + fmtNum(winMem) + '人 ／ 累計会員：' + fmtNum(mb.total_customers) + '人';
+        var maxM = Math.max(1, Math.max.apply(null, rows.map(function(r){ return r.members || 0; })));
+        barsEl.innerHTML = rows.map(function(r){
+          var v = r.members || 0;
+          var h = v > 0 ? Math.max(10, Math.round((v / maxM) * 96)) : 3;
+          return '<div class="bar-col" title="' + esc(r.date) + '：新規登録 ' + v + '人">' +
+            '<span class="bar-num">' + v + '</span>' +
+            '<div class="bar-single"><div class="bar-fill forest' + (v ? '' : ' zero') + '" style="height:' + h + 'px"></div></div>' +
+            '<span class="bar-date">' + esc(r.date) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    function selectMetric(metric, shouldScroll){
+      activeMetric = metric;
+      if (metric === 'sales_daily' && activeDays < 30) {
+        activeDays = 30;
+        updateDayButtons();
+      }
+      var cards = document.querySelectorAll('#kpiGrid .kpi');
+      cards.forEach(function(c){
+        var isOn = c.getAttribute('data-metric') === metric;
+        c.classList.toggle('active', isOn);
+        var chip = c.querySelector('.kpi-chip');
+        if (chip) chip.textContent = isOn ? '表示中' : '📈 推移';
+      });
+      renderChart();
+      if (shouldScroll) {
+        var panel = document.getElementById('trendPanel');
+        if (panel && panel.scrollIntoView) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function updateDayButtons(){
+      document.querySelectorAll('.seg-btn[data-days]').forEach(function(b){
+        b.classList.toggle('active', Number(b.getAttribute('data-days')) === activeDays);
+      });
+    }
+
+    document.querySelectorAll('#kpiGrid .kpi').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        btn.blur();
+        selectMetric(btn.getAttribute('data-metric'), true);
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-days]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeDays = Number(btn.getAttribute('data-days')) || 14;
+        updateDayButtons();
+        renderChart();
+      });
+    });
+
     async function loadReport(){
       var statusEl = document.getElementById('statusText');
       var errEl = document.getElementById('errBox');
@@ -353,6 +716,7 @@
         var res = await fetch(API_URL + '&_=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var d = await res.json();
+        lastData = d;
         var tr = d.traffic || {}, sl = d.sales || {}, mb = d.members || {};
 
         document.getElementById('updatedAt').textContent = '最終取得：' + (d.updated_at || '-');
@@ -371,13 +735,7 @@
         document.getElementById('kpiMembers').textContent = fmtNum(mb.total_customers) + ' 人';
         document.getElementById('kpiConsults').textContent = '美肌相談室：' + fmtNum(mb.consultations) + ' 件';
 
-        // 14-day chart
-        var list14 = tr.last14 || [];
-        var maxV = Math.max(1, Math.max.apply(null, list14.map(function(x){ return x.pv || 0; })));
-        document.getElementById('chart14').innerHTML = list14.map(function(x){
-          var h = x.pv > 0 ? Math.max(8, Math.round((x.pv / maxV) * 95)) : 3;
-          return '<div class="bar-col"><span class="bar-num">' + x.pv + '</span><div class="bar-fill' + (x.pv ? '' : ' zero') + '" style="height:' + h + 'px"></div><span class="bar-date">' + esc(x.date) + '</span></div>';
-        }).join('');
+        renderChart();
 
         // Sold products
         var prods = sl.top_products || [];
