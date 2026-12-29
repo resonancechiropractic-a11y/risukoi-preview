@@ -19,7 +19,7 @@
     },
     {
       "id": "risukoi-book02-chumon-full",
-      "title": "「【夜更かし読書会・完全版】宮沢賢治『注文の多い料理店』全編（7分59秒・1.12x黄金テンポ）」",
+      "title": "「【夜更かし読書会・完全版＋MV】宮沢賢治『注文の多い料理店』全編（10分25秒）」",
       "format": "long",
       "genre": "夜更かし読書会",
       "aspectRatio": "16:9",
@@ -27,8 +27,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "完全版 v2（8分00秒 / 冒頭BGM等速＋全セリフ音量均一化＋2:39ポポ保護＋3:31ハンナ＆6:08エド修正＋3:39ドア削除＋境目フェード）",
-          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=2",
+          "label": "完全版 v3＋MV（10分25秒 / 案Bゴールド明朝テロップ＋1.14x＋猫ハンナ＆3:38修正＋4:50緊迫ホラーBGM＋6:24字幕調整＋ED『注文の多い恋の扉』MV付き）",
+          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=3",
           "recommended": true
         }
       ],
