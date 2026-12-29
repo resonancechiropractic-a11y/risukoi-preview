@@ -358,10 +358,10 @@
         document.getElementById('updatedAt').textContent = '最終取得：' + (d.updated_at || '-');
         statusEl.textContent = '✅ リアルタイム同期完了（管理者アクセス＆ボット除外済み）';
 
-        document.getElementById('kpiToday').textContent = fmtNum(tr.today_pv) + ' PV';
-        document.getElementById('kpiYesterday').textContent = '昨日：' + fmtNum(tr.yesterday_pv) + ' PV';
-        document.getElementById('kpiTotal').textContent = fmtNum(tr.total_pv) + ' PV';
-        document.getElementById('kpiLast7').textContent = '過去7日間：' + fmtNum(tr.last7_pv) + ' PV';
+        document.getElementById('kpiToday').textContent = fmtNum(tr.today_uu) + '人 / ' + fmtNum(tr.today_pv) + ' PV';
+        document.getElementById('kpiYesterday').textContent = '昨日：' + fmtNum(tr.yesterday_uu) + '人 / ' + fmtNum(tr.yesterday_pv) + ' PV';
+        document.getElementById('kpiTotal').textContent = fmtNum(tr.total_uu) + '人 / ' + fmtNum(tr.total_pv) + ' PV';
+        document.getElementById('kpiLast7').textContent = '過去7日間：' + fmtNum(tr.last7_uu) + '人 / ' + fmtNum(tr.last7_pv) + ' PV';
         document.getElementById('kpiDwell').textContent = fmtDwell(tr.avg_dwell_sec);
         document.getElementById('kpiDwellSamples').textContent = '計測サンプル：' + fmtNum(tr.dwell_samples) + ' 件';
         document.getElementById('kpiRevenue').textContent = fmtYen(sl.total_revenue);
