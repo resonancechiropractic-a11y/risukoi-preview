@@ -19,7 +19,7 @@
     },
     {
       "id": "risukoi-book02-chumon-full",
-      "title": "「【夜更かし読書会・完全版＋MV】宮沢賢治『注文の多い料理店』全編（10分25秒）」",
+      "title": "「【夜更かし読書会・完全版＋MV】宮沢賢治『注文の多い料理店』全編（10分30秒）」",
       "format": "long",
       "genre": "夜更かし読書会",
       "aspectRatio": "16:9",
@@ -27,8 +27,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "完全版 v7＋MV（10分25秒 / 料理店・大物を狙うぞ・フライにしましょうか全3箇所を自然な人間味音声へ修正＋2倍速バグ解消＋ED MV付き）",
-          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=7",
+          "label": "完全版 v8＋MV（10分30秒 / 冒頭は元の抑揚豊かな正式音声へ復元＋後半2倍速バグ解消＆全修正＋ED『注文の多い恋の扉』MV付き）",
+          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=8",
           "recommended": true
         }
       ],
