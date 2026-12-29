@@ -10,8 +10,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "完全版 v1（7分59秒 / ブロック1〜3完全結合・話速1.12x・黄金の間0.18s/0.30s/0.42s・繋ぎ目滑らか）",
-          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=1",
+          "label": "完全版 v2（8分00秒 / 冒頭BGM等速＋全セリフ音量均一化＋2:39ポポ保護＋3:31ハンナ＆6:08エド修正＋3:39ドア削除＋境目フェード）",
+          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=2",
           "recommended": true
         }
       ],
