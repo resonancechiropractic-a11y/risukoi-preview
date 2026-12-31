@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "risukoi-series01-ep02",
-      "title": "「【思い出のどんぐり #2】売れない彼氏の深夜のネタ帳」",
+      "title": "「【思い出のどんぐり #2】売れない彼氏のボロアパートとネタ帳」",
       "pattern": "D_mini_drama",
       "format": "short",
       "genre": "連続恋愛ショートドラマ（全10話シーズン1・第2話）",
@@ -11,8 +11,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "思い出のどんぐり #2（『大切なお守りだよ』語尾修正・公式衣装＆3.5秒余韻）v2",
-          "videoPath": "videos/risukoi-series01-ep02.mp4?v=2",
+          "label": "思い出のどんぐり #2（築50年ボロアパート・展開拡張43秒版・思ってた修正＆予告重複解消）v3",
+          "videoPath": "videos/risukoi-series01-ep02.mp4?v=3",
           "recommended": true
         }
       ],
