@@ -1,27 +1,6 @@
 {
   "projects": [
     {
-      "id": "risukoi-book02-chumon-full",
-      "title": "「【夜更かし読書会・完全版＋MV】宮沢賢治『注文の多い料理店』全編（10分14秒）」",
-      "format": "long",
-      "genre": "夜更かし読書会",
-      "aspectRatio": "16:9",
-      "updatedAt": "2026-12-31",
-      "status": "試写確認中",
-      "variants": [
-        {
-          "label": "完全版 v10＋MV（10分14秒 / 冒頭Pro TTS抑揚たっぷり＆全誤読修正＋0:43＆1:06 BGM途切れ解消＋全編1.14x統一＋ED『注文の多い恋の扉』MV付き）",
-          "videoPath": "videos/risukoi-book02-chumon-full.mp4?v=10",
-          "recommended": true
-        }
-      ],
-      "sns": {
-        "caption": "宮沢賢治『注文の多い料理店』を、りす恋メンバーの夜更かし読書会で完全アニメ化📖✨\n不思議な洋館『山猫軒』で次々と出される奇妙な注文……その本当の意味に気づいた瞬間、背筋がゾッとする名作ホラー×コメディ！🐿️",
-        "hashtags": "#りす恋 #夜更かし読書会 #注文の多い料理店 #宮沢賢治 #アニメ #大人女子"
-      },
-      "memo": "ブロック1〜3全編＋エンディングテーマソングMV結合（10分14秒）。"
-    },
-    {
       "id": "risukoi-series01-ep04",
       "title": "「【思い出のどんぐり #4】雨の日の帰り道、消えたキーホルダー」",
       "pattern": "D_mini_drama",
@@ -32,8 +11,8 @@
       "status": "試写確認中",
       "variants": [
         {
-          "label": "思い出のどんぐり #4（雨歩き＋女子会回想＋部屋回想前半・38.76秒）v3",
-          "videoPath": "videos/risukoi-series01-ep04.mp4?v=3",
+          "label": "思い出のどんぐり #4（雨歩き＋女子会回想＋手固定部屋回想・38.76秒）v4",
+          "videoPath": "videos/risukoi-series01-ep04.mp4?v=4",
           "recommended": true
         }
       ],
