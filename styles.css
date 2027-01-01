@@ -858,6 +858,11 @@ html, body {
   }
 }
 
+/* [hidden] 属性が display:grid 等に負けないよう強制非表示 */
+[hidden] {
+  display: none !important;
+}
+
 /* 長尺動画（16:9）プレビューセクション */
 .long-layout {
   margin-top: 16px;

@@ -1061,8 +1061,14 @@
     const longSec = document.getElementById("long-video-section");
     const tabShort = document.getElementById("main-tab-short");
     const tabLong = document.getElementById("main-tab-long");
-    if (shortSec) shortSec.hidden = activeMainMode !== "short";
-    if (longSec) longSec.hidden = activeMainMode !== "long";
+    if (shortSec) {
+      shortSec.hidden = activeMainMode !== "short";
+      shortSec.style.display = activeMainMode === "short" ? "" : "none";
+    }
+    if (longSec) {
+      longSec.hidden = activeMainMode !== "long";
+      longSec.style.display = activeMainMode === "long" ? "" : "none";
+    }
     if (tabShort) {
       tabShort.classList.toggle("is-active", activeMainMode === "short");
       tabShort.setAttribute("aria-selected", activeMainMode === "short" ? "true" : "false");
