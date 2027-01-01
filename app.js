@@ -1052,11 +1052,12 @@
     }
   }
 
-  async function loadSnsReport() {
+  async function loadSnsReport(forceFresh = false) {
     const sec = document.getElementById("sns-trend-section");
     if (!sec) return;
     try {
-      const res = await fetch("./data/sns_report.json", { cache: "no-store" });
+      const url = `./data/sns_report.json?t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) return;
       const rep = await res.json();
       sec.innerHTML = "";
@@ -1066,7 +1067,38 @@
       const titleEl = createEl("h2", "", "📊 SNS上位動画分析 ＆ 次回企画レポート");
       titleEl.id = "trend-heading";
       header.appendChild(titleEl);
-      header.appendChild(createEl("span", "count-pill", `更新: ${rep.updated_at || "-"}`));
+
+      const headerActions = createEl("div", "");
+      headerActions.style.display = "flex";
+      headerActions.style.alignItems = "center";
+      headerActions.style.gap = "8px";
+      headerActions.style.flexWrap = "wrap";
+
+      headerActions.appendChild(createEl("span", "count-pill", `更新: ${rep.updated_at || "-"}`));
+
+      const refreshBtn = createEl(
+        "button",
+        "filter-pill",
+        forceFresh ? "✅ 最新データ取得済み" : "🔄 最新データに更新"
+      );
+      refreshBtn.type = "button";
+      refreshBtn.style.cursor = "pointer";
+      refreshBtn.addEventListener("click", async () => {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "⏳ 更新中…";
+        await loadSnsReport(true);
+      });
+      headerActions.appendChild(refreshBtn);
+
+      const triggerLink = createEl("a", "filter-pill", "⚡ 今すぐ再集計");
+      triggerLink.href = "https://github.com/resonancechiropractic-a11y/movie-project/actions/workflows/daily_publish.yml";
+      triggerLink.target = "_blank";
+      triggerLink.rel = "noopener noreferrer";
+      triggerLink.title = "GitHub Actions で YouTube / Instagram の最新データを今すぐ再集計します";
+      triggerLink.style.textDecoration = "none";
+      headerActions.appendChild(triggerLink);
+
+      header.appendChild(headerActions);
       panel.appendChild(header);
 
       const cs = rep.channel_stats || {};
