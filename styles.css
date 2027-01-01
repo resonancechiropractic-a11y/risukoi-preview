@@ -860,7 +860,105 @@ html, body {
 
 /* 長尺動画（16:9）プレビューセクション */
 .long-layout {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 2px dashed rgba(139, 94, 60, 0.22);
+  margin-top: 16px;
+}
+
+/* 上部メインモード切替タブ（ショート / 長尺） */
+.main-mode-nav {
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+.main-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  background: #f3eadf;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid #e2d5c3;
+}
+.main-mode-tab {
+  border: none;
+  background: transparent;
+  color: #5b4b3e;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.main-mode-tab:hover {
+  background: rgba(255, 253, 249, 0.7);
+}
+.main-mode-tab.is-active {
+  background: #8c5a3c;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(140, 90, 60, 0.25);
+}
+
+/* 長尺動画 時間経過伸び率カード＆チャート */
+.growth-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.growth-card {
+  background: #fffdf9;
+  border: 1px solid #e8dfd3;
+  border-radius: 12px;
+  padding: 14px;
+}
+.growth-card-title {
+  margin: 0 0 8px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3a2e25;
+  line-height: 1.4;
+}
+.growth-kpi-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #5c4b3b;
+}
+.growth-kpi-val {
+  font-size: 17px;
+  font-weight: 800;
+  color: #8c4a27;
+}
+.growth-chart-wrap {
+  background: #fffdf9;
+  border: 1px solid #e8dfd3;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.growth-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: #4a3d33;
+}
+.growth-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.growth-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+@media (max-width: 639px) {
+  .main-mode-tab {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
 }

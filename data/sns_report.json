@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 09:23",
+  "updated_at": "2027-01-01 09:36",
   "channel_stats": {
     "youtube_subscribers": 4,
     "youtube_views": 1448,
@@ -11,6 +11,7 @@
   },
   "long_videos": [
     {
+      "video_id": "JzduH1xEr4M",
       "platform": "YouTube (長尺)",
       "is_long": true,
       "title": "『注文の多い料理店』親切すぎる店の正体とは？【10分3Dアニメ】",
@@ -22,9 +23,14 @@
       "saves": 0,
       "shares": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=JzduH1xEr4M"
+      "url": "https://www.youtube.com/watch?v=JzduH1xEr4M",
+      "hours_since_publish": 15.4,
+      "views_per_hour": 0.45,
+      "recent_delta_views": 7,
+      "recent_interval_vph": 0.45
     },
     {
+      "video_id": "7PJYr5ro1tw",
       "platform": "YouTube (長尺)",
       "is_long": true,
       "title": "【夜更かし読書会】夏目漱石『坊っちゃん』全編まとめ｜りす恋アニメ",
@@ -36,11 +42,74 @@
       "saves": 0,
       "shares": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=7PJYr5ro1tw"
+      "url": "https://www.youtube.com/watch?v=7PJYr5ro1tw",
+      "hours_since_publish": 385.8,
+      "views_per_hour": 0.07,
+      "recent_delta_views": 28,
+      "recent_interval_vph": 0.07
     }
   ],
+  "long_video_history": {
+    "JzduH1xEr4M": {
+      "video_id": "JzduH1xEr4M",
+      "title": "『注文の多い料理店』親切すぎる店の正体とは？【10分3Dアニメ】",
+      "url": "https://www.youtube.com/watch?v=JzduH1xEr4M",
+      "published_at": "12/31 18:11",
+      "published_iso": "2026-12-31T09:11:43Z",
+      "duration": "10:15",
+      "points": [
+        {
+          "ts": "2026-12-31 18:11",
+          "hours_since_publish": 0.0,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "delta_views": 0,
+          "interval_vph": 0.0
+        },
+        {
+          "ts": "2027-01-01 09:36",
+          "hours_since_publish": 15.4,
+          "views": 7,
+          "likes": 2,
+          "comments": 0,
+          "delta_views": 7,
+          "interval_vph": 0.45
+        }
+      ]
+    },
+    "7PJYr5ro1tw": {
+      "video_id": "7PJYr5ro1tw",
+      "title": "【夜更かし読書会】夏目漱石『坊っちゃん』全編まとめ｜りす恋アニメ",
+      "url": "https://www.youtube.com/watch?v=7PJYr5ro1tw",
+      "published_at": "12/16 07:49",
+      "published_iso": "2026-12-15T22:49:41Z",
+      "duration": "13:17",
+      "points": [
+        {
+          "ts": "2026-12-16 07:49",
+          "hours_since_publish": 0.0,
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "delta_views": 0,
+          "interval_vph": 0.0
+        },
+        {
+          "ts": "2027-01-01 09:36",
+          "hours_since_publish": 385.8,
+          "views": 28,
+          "likes": 2,
+          "comments": 0,
+          "delta_views": 28,
+          "interval_vph": 0.07
+        }
+      ]
+    }
+  },
   "videos": [
     {
+      "video_id": "JzduH1xEr4M",
       "platform": "YouTube (長尺)",
       "is_long": true,
       "title": "『注文の多い料理店』親切すぎる店の正体とは？【10分3Dアニメ】",
@@ -52,9 +121,14 @@
       "saves": 0,
       "shares": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=JzduH1xEr4M"
+      "url": "https://www.youtube.com/watch?v=JzduH1xEr4M",
+      "hours_since_publish": 15.4,
+      "views_per_hour": 0.45,
+      "recent_delta_views": 7,
+      "recent_interval_vph": 0.45
     },
     {
+      "video_id": "7PJYr5ro1tw",
       "platform": "YouTube (長尺)",
       "is_long": true,
       "title": "【夜更かし読書会】夏目漱石『坊っちゃん』全編まとめ｜りす恋アニメ",
@@ -66,7 +140,11 @@
       "saves": 0,
       "shares": 0,
       "comments": 0,
-      "url": "https://www.youtube.com/watch?v=7PJYr5ro1tw"
+      "url": "https://www.youtube.com/watch?v=7PJYr5ro1tw",
+      "hours_since_publish": 385.8,
+      "views_per_hour": 0.07,
+      "recent_delta_views": 28,
+      "recent_interval_vph": 0.07
     },
     {
       "platform": "Instagram",
@@ -237,6 +315,7 @@
       "url": "https://www.instagram.com/reel/Dg4xCi3ufgj/"
     },
     {
+      "video_id": "6ffv1OWw90w",
       "platform": "YouTube",
       "is_long": false,
       "title": "これやってる彼、100%あなたのことが好きです（本命サイン3選）｜恋心理#1 #Shorts",
@@ -272,6 +351,7 @@
       "url": "https://www.instagram.com/reel/DhFoHWDTeBd/"
     },
     {
+      "video_id": "t7yZy8Aa8Ok",
       "platform": "YouTube",
       "is_long": false,
       "title": "パソコン詳しくありません #Shorts",
@@ -370,6 +450,7 @@
       "url": "https://www.instagram.com/reel/Dg7aM4EhjZJ/"
     },
     {
+      "video_id": "II-pNKri2pM",
       "platform": "YouTube",
       "is_long": false,
       "title": "最新版が分からない会社 #Shorts",
@@ -573,6 +654,7 @@
       "url": "https://www.instagram.com/reel/DhnGcmmB4Li/"
     },
     {
+      "video_id": "xyPKgSsNpF4",
       "platform": "YouTube",
       "is_long": false,
       "title": "※当てはまったら要注意 彼氏が冷め始めてるサイン3選｜恋心理#2 #Shorts",
@@ -692,6 +774,7 @@
       "url": "https://www.instagram.com/reel/DhNWeSYTM9j/"
     },
     {
+      "video_id": "iOMr0FwSw7w",
       "platform": "YouTube",
       "is_long": false,
       "title": "溺愛される女と『都合のいい女』の決定的な違い3選｜恋心理#3 #Shorts",
@@ -706,6 +789,7 @@
       "url": "https://youtube.com/shorts/iOMr0FwSw7w"
     },
     {
+      "video_id": "7I2bMa8qTYU",
       "platform": "YouTube",
       "is_long": false,
       "title": "デートの帰り際 ×冷める女 vs ○また会いたくなる女｜NGvsOK#1 #Shorts",
@@ -720,6 +804,7 @@
       "url": "https://youtube.com/shorts/7I2bMa8qTYU"
     },
     {
+      "video_id": "UHC_D-LJWVE",
       "platform": "YouTube",
       "is_long": false,
       "title": "彼に奢ってもらった時 ×恐縮する女 vs ○可愛く喜ぶ女｜NGvsOK#3 #Shorts",
@@ -734,6 +819,7 @@
       "url": "https://youtube.com/shorts/UHC_D-LJWVE"
     },
     {
+      "video_id": "oy-N21arrns",
       "platform": "YouTube",
       "is_long": false,
       "title": "彼にまた会いたい時 ×重い女 vs ○溺愛される女｜NGvsOK#2 #Shorts",
@@ -748,6 +834,7 @@
       "url": "https://youtube.com/shorts/oy-N21arrns"
     },
     {
+      "video_id": "n-Cwyc_LNpI",
       "platform": "YouTube",
       "is_long": false,
       "title": "元カノと連絡する彼氏、許せる？即アウト？｜女子会討論#1 #Shorts",
@@ -762,6 +849,7 @@
       "url": "https://youtube.com/shorts/n-Cwyc_LNpI"
     },
     {
+      "video_id": "5CW7qmZBuw4",
       "platform": "YouTube",
       "is_long": false,
       "title": "料理した気分 #Shorts",
@@ -776,6 +864,7 @@
       "url": "https://youtube.com/shorts/5CW7qmZBuw4"
     },
     {
+      "video_id": "eGkzhcPF-2I",
       "platform": "YouTube",
       "is_long": false,
       "title": "食べ放題デート（前編）",
@@ -790,6 +879,7 @@
       "url": "https://youtube.com/shorts/eGkzhcPF-2I"
     },
     {
+      "video_id": "7K8L_2kwFRw",
       "platform": "YouTube",
       "is_long": false,
       "title": "食べ放題デート（後編） #Shorts",
@@ -804,6 +894,7 @@
       "url": "https://youtube.com/shorts/7K8L_2kwFRw"
     },
     {
+      "video_id": "ISwL-F_VZBw",
       "platform": "YouTube",
       "is_long": false,
       "title": "服はあるのに、着たい服がない。#shorts",
@@ -818,6 +909,7 @@
       "url": "https://youtube.com/shorts/ISwL-F_VZBw"
     },
     {
+      "video_id": "_Qsa-NjYx-o",
       "platform": "YouTube",
       "is_long": false,
       "title": "部屋を移動すると記憶が消える件 #Shorts",
@@ -832,6 +924,7 @@
       "url": "https://youtube.com/shorts/_Qsa-NjYx-o"
     },
     {
+      "video_id": "PmbgxwB5xCo",
       "platform": "YouTube",
       "is_long": false,
       "title": "喧嘩中のアイス #Shorts",
@@ -846,6 +939,7 @@
       "url": "https://youtube.com/shorts/PmbgxwB5xCo"
     },
     {
+      "video_id": "xjOpBe4m2os",
       "platform": "YouTube",
       "is_long": false,
       "title": "未読スルーを待っていた女 #Shorts",
@@ -860,6 +954,7 @@
       "url": "https://youtube.com/shorts/xjOpBe4m2os"
     },
     {
+      "video_id": "QnDwa0-EXwc",
       "platform": "YouTube",
       "is_long": false,
       "title": "推しの言いつけ、守れない女 #Shorts #りす恋 #大人女子    #あるある #推し活",
@@ -874,6 +969,7 @@
       "url": "https://youtube.com/shorts/QnDwa0-EXwc"
     },
     {
+      "video_id": "RlmxQqvu4_s",
       "platform": "YouTube",
       "is_long": false,
       "title": "今日は奢るよ！ #Shorts",
@@ -888,6 +984,7 @@
       "url": "https://youtube.com/shorts/RlmxQqvu4_s"
     },
     {
+      "video_id": "h0nDX-xS8tI",
       "platform": "YouTube",
       "is_long": false,
       "title": "高級パックの元を取りたい #Shorts",
@@ -902,6 +999,7 @@
       "url": "https://youtube.com/shorts/h0nDX-xS8tI"
     },
     {
+      "video_id": "BouC-Mpk_Pk",
       "platform": "YouTube",
       "is_long": false,
       "title": "【ハンナとリックの恋日常 #1】『すっぴん風』に1時間かけたのに… #Shorts",
@@ -916,6 +1014,7 @@
       "url": "https://youtube.com/shorts/BouC-Mpk_Pk"
     },
     {
+      "video_id": "GR2UDVQEUPI",
       "platform": "YouTube",
       "is_long": false,
       "title": "眉毛、どこでやめればよかった？ #Shorts",
@@ -930,6 +1029,7 @@
       "url": "https://youtube.com/shorts/GR2UDVQEUPI"
     },
     {
+      "video_id": "45mU0PHl2Dg",
       "platform": "YouTube",
       "is_long": false,
       "title": "有給休暇とは #shorts",
@@ -944,6 +1044,7 @@
       "url": "https://youtube.com/shorts/45mU0PHl2Dg"
     },
     {
+      "video_id": "NqWH7orL12U",
       "platform": "YouTube",
       "is_long": false,
       "title": "優しさを愛だと思った女 #Shorts",
@@ -958,6 +1059,7 @@
       "url": "https://youtube.com/shorts/NqWH7orL12U"
     },
     {
+      "video_id": "LUd11mZbvY0",
       "platform": "YouTube",
       "is_long": false,
       "title": "ランダムグッズの罠 #Shorts",
@@ -972,6 +1074,7 @@
       "url": "https://youtube.com/shorts/LUd11mZbvY0"
     },
     {
+      "video_id": "JvFbKu1YoZg",
       "platform": "YouTube",
       "is_long": false,
       "title": "好きな人の前で大口 #Shorts",
@@ -986,6 +1089,7 @@
       "url": "https://youtube.com/shorts/JvFbKu1YoZg"
     },
     {
+      "video_id": "V_yeP1T8aHg",
       "platform": "YouTube",
       "is_long": false,
       "title": "美容オタクに相談した結果 #Shorts",
@@ -1000,6 +1104,7 @@
       "url": "https://youtube.com/shorts/V_yeP1T8aHg"
     },
     {
+      "video_id": "Yn7OiU11DzY",
       "platform": "YouTube",
       "is_long": false,
       "title": "懐メロ？ #Shorts",
@@ -1148,40 +1253,11 @@
       }
     }
   },
-  "analysis_markdown": "最新の全動画実績（計 56件）を集計しました。YouTube Shortsでは「これやってる彼、100%あなたのことが好きです（本命サイン3選）｜恋心理#1 #Shorts」が 383回再生と初動のショートフィード流入が始まっています。長尺動画（2本）の合計再生数は 35回です。\nInstagram（@risu.koi / 27件）の反応1位は「高級パックの元を取りたい」（いいね 6 / コメント 0 / 再生 1847 / 保存 0）です。ジャンル別では「恋愛あるある」の1投稿あたり反応が最も高く、詳細インサイト（再生・リーチ・保存・シェア・平均視聴時間）を取得済みです。\n今後は『りす恋〜リス女子の恋する日常〜』の反応が良い恋愛・デート系と実用美容系を軸に、1日2本ペースで保存・コメントを伸ばします。",
+  "analysis_markdown": "最新の全動画実績（計 56件）を集計しました。YouTube Shortsでは「これやってる彼、100%あなたのことが好きです（本命サイン3選）｜恋心理#1 #Shorts」が 383回再生と初動のショートフィード流入が始まっています。長尺動画（2本）の合計再生数は 35回です。\nInstagram（@risu.koi / 27件）の反応1位は「高級パックの元を取りたい」（いいね 6 / コメント 0 / 再生 1847 / 保存 0）です。ジャンル別では「恋愛あるある」の1投稿あたり反応が最も高く、詳細インサイト（再生・リーチ・保存・シェア・平均視聴時間）を取得済みです。\n今後は『りす恋〜リス女子の恋する日常〜』の反応が良い恋愛・デート系と実用美容系を軸に、1日1本ペース（毎日20:15）で保存・コメントを伸ばします。",
   "next_ideas": [
     "【恋愛・デート系強化】「高級パックの元を取りたい」に続く、デート中の気まずい本音・ギャップあるある（例：会計や沈黙の瞬間）",
     "【保存狙い美容系】『ドラストで買える神コスパ美容』や『朝の3分時短テク』など保存率を意識した実用×クスッと系",
     "【コメント誘発型】「みんなはどっち派？」と1コメ目で問いかける恋愛・日常の二択あるある"
   ],
-  "selected_plan": {
-    "project_id": "risukoi-auto-1213",
-    "title": "「カートに入れたまま一晩寝かせたのに、朝起きたら勝手に…」",
-    "summary": "「一晩冷静になろう」とカートに入れたアイテムを、翌朝寝ぼけ眼で見たら「購入完了」になっていた大人のホラー（自業自得）を描く3秒×3シーンの共感ショート。",
-    "sns_caption": "「一晩寝かそう」ってカートに入れたのに、朝起きたら買ってあるのなんで？💸🐿️\n同じ罪を犯した人、正直に手を挙げて！🙋‍♀️😂",
-    "sns_hashtags": "#りす恋 #ショートアニメ #ネットショッピング #大人女子のあるある #あるある #3Dアニメ",
-    "scenes": [
-      {
-        "scene_no": 1,
-        "character": "chloe",
-        "duration_sec": 3.0,
-        "subtitle": "一番冷静な、夜の一覧画面。",
-        "camera_direction": "ダークトーンの部屋でスマホの光を浴びるクロエのバストショット、真剣な表情"
-      },
-      {
-        "scene_no": 2,
-        "character": "chloe",
-        "duration_sec": 3.5,
-        "subtitle": "「よくよく考えよう」って、カートに入れたはずなのに…！",
-        "camera_direction": "スマホ画面を二度見して、冷や汗をかくクロエのアップ"
-      },
-      {
-        "scene_no": 3,
-        "character": "chloe",
-        "duration_sec": 3.5,
-        "subtitle": "「おはようございまーす、発送通知早いっ！」",
-        "camera_direction": "朝の光の中、スマホの通知を見て絶望しながら作り笑いをするクロエ"
-      }
-    ]
-  }
+  "selected_plan": {}
 }

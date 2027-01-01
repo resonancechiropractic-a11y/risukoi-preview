@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow">
   <title>りす恋 マスターページ | 専用試写室</title>
-  <link rel="stylesheet" href="styles.css?v=20261213-2">
+  <link rel="stylesheet" href="styles.css?v=20270101-2">
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +22,18 @@
     </div>
   </header>
 
-  <main class="container main-layout">
+  <nav class="container main-mode-nav" aria-label="表示モード切替">
+    <div class="main-mode-tabs" role="tablist">
+      <button id="main-tab-short" class="main-mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="short">
+        📱 ショート動画 ＆ レポート
+      </button>
+      <button id="main-tab-long" class="main-mode-tab" type="button" role="tab" aria-selected="false" data-mode="long">
+        📖 長尺動画 ＆ 伸び率レポート
+      </button>
+    </div>
+  </nav>
+
+  <main id="short-video-section" class="container main-layout">
     <!-- 作品一覧（ショート） -->
     <section class="panel project-list-panel" aria-labelledby="project-list-heading">
       <div class="panel-header">
@@ -42,7 +53,7 @@
   </main>
 
   <!-- 長尺動画（16:9・夜更かし読書会など） -->
-  <section id="long-video-section" class="container main-layout long-layout" aria-labelledby="long-project-list-heading">
+  <section id="long-video-section" class="container main-layout long-layout" aria-labelledby="long-project-list-heading" hidden>
     <section class="panel project-list-panel" aria-labelledby="long-project-list-heading">
       <div class="panel-header">
         <h2 id="long-project-list-heading">📖 長尺動画（16:9）</h2>
@@ -69,6 +80,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=20270101-1"></script>
+  <script src="app.js?v=20270101-2"></script>
 </body>
 </html>

@@ -1052,6 +1052,59 @@
     }
   }
 
+  let activeMainMode = "short";
+  let cachedSnsReport = null;
+
+  function applyMainMode(mode, persist = true) {
+    activeMainMode = mode === "long" ? "long" : "short";
+    const shortSec = document.getElementById("short-video-section");
+    const longSec = document.getElementById("long-video-section");
+    const tabShort = document.getElementById("main-tab-short");
+    const tabLong = document.getElementById("main-tab-long");
+    if (shortSec) shortSec.hidden = activeMainMode !== "short";
+    if (longSec) longSec.hidden = activeMainMode !== "long";
+    if (tabShort) {
+      tabShort.classList.toggle("is-active", activeMainMode === "short");
+      tabShort.setAttribute("aria-selected", activeMainMode === "short" ? "true" : "false");
+    }
+    if (tabLong) {
+      tabLong.classList.toggle("is-active", activeMainMode === "long");
+      tabLong.setAttribute("aria-selected", activeMainMode === "long" ? "true" : "false");
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("risukoi-main-mode", activeMainMode);
+      } catch (_) {}
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `#${activeMainMode}`);
+        }
+      } catch (_) {}
+    }
+    if (cachedSnsReport) {
+      renderSnsReport(cachedSnsReport, false);
+    }
+  }
+
+  function setupMainModeTabs() {
+    const tabShort = document.getElementById("main-tab-short");
+    const tabLong = document.getElementById("main-tab-long");
+    if (tabShort) tabShort.addEventListener("click", () => applyMainMode("short", true));
+    if (tabLong) tabLong.addEventListener("click", () => applyMainMode("long", true));
+
+    let initial = "short";
+    const hash = (window.location.hash || "").replace("#", "").toLowerCase();
+    if (hash === "long" || hash === "short") {
+      initial = hash;
+    } else {
+      try {
+        const saved = localStorage.getItem("risukoi-main-mode");
+        if (saved === "long" || saved === "short") initial = saved;
+      } catch (_) {}
+    }
+    applyMainMode(initial, false);
+  }
+
   async function loadSnsReport(forceFresh = false) {
     const sec = document.getElementById("sns-trend-section");
     if (!sec) return;
@@ -1060,113 +1113,344 @@
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) return;
       const rep = await res.json();
-      sec.innerHTML = "";
+      cachedSnsReport = rep;
+      renderSnsReport(rep, forceFresh);
+    } catch (_) {
+      // レポート未生成時は非表示のまま
+    }
+  }
 
-      const panel = createEl("div", "panel trend-panel");
-      const header = createEl("div", "panel-header trend-header");
-      const titleEl = createEl("h2", "", "📊 SNS上位動画分析 ＆ 次回企画レポート");
-      titleEl.id = "trend-heading";
-      header.appendChild(titleEl);
+  function formatElapsedHours(h) {
+    const num = Number(h || 0);
+    if (num < 24) return `${num.toFixed(1)}時間`;
+    const days = Math.floor(num / 24);
+    const rem = Math.round(num % 24);
+    return rem > 0 ? `${days}日${rem}時間` : `${days}日`;
+  }
 
-      const headerActions = createEl("div", "");
-      headerActions.style.display = "flex";
-      headerActions.style.alignItems = "center";
-      headerActions.style.gap = "8px";
-      headerActions.style.flexWrap = "wrap";
+  function buildLongGrowthChart(historyList) {
+    const wrap = createEl("div", "growth-chart-wrap");
+    const colors = ["#8c5a3c", "#1c7aa8", "#d63a6c", "#2e8555", "#c46210"];
 
-      headerActions.appendChild(createEl("span", "count-pill", `更新: ${rep.updated_at || "-"}`));
+    const legend = createEl("div", "growth-legend");
+    historyList.forEach((item, idx) => {
+      const li = createEl("span", "growth-legend-item");
+      const dot = createEl("span", "growth-legend-dot");
+      dot.style.background = colors[idx % colors.length];
+      li.appendChild(dot);
+      const shortTitle = (item.title || "").slice(0, 26) + ((item.title || "").length > 26 ? "…" : "");
+      li.appendChild(document.createTextNode(shortTitle));
+      legend.appendChild(li);
+    });
+    wrap.appendChild(legend);
 
-      const refreshBtn = createEl(
-        "button",
-        "filter-pill",
-        forceFresh ? "✅ 最新データ取得済み" : "🔄 最新データに更新"
-      );
-      refreshBtn.type = "button";
-      refreshBtn.style.cursor = "pointer";
-      refreshBtn.addEventListener("click", async () => {
-        refreshBtn.disabled = true;
-        refreshBtn.textContent = "⏳ 更新中…";
-        await loadSnsReport(true);
+    const allPts = historyList.flatMap((h) => h.points || []);
+    const maxH = Math.max(24, ...allPts.map((p) => Number(p.hours_since_publish || 0)));
+    const maxV = Math.max(10, ...allPts.map((p) => Number(p.views || 0)));
+
+    const W = 680;
+    const H = 230;
+    const padL = 46;
+    const padR = 20;
+    const padT = 18;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const xOf = (h) => padL + (Math.min(h, maxH) / maxH) * plotW;
+    const yOf = (v) => padT + plotH - (Math.min(v, maxV) / maxV) * plotH;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.style.width = "100%";
+    svg.style.minWidth = "440px";
+    svg.style.height = "auto";
+    svg.style.display = "block";
+
+    // Y軸グリッド（4本）
+    for (let i = 0; i <= 4; i++) {
+      const val = Math.round((maxV * i) / 4);
+      const y = yOf(val);
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", String(padL));
+      line.setAttribute("x2", String(W - padR));
+      line.setAttribute("y1", String(y));
+      line.setAttribute("y2", String(y));
+      line.setAttribute("stroke", "#ece3d7");
+      line.setAttribute("stroke-width", "1");
+      svg.appendChild(line);
+
+      const txt = document.createElementNS(svgNS, "text");
+      txt.setAttribute("x", String(padL - 6));
+      txt.setAttribute("y", String(y + 4));
+      txt.setAttribute("text-anchor", "end");
+      txt.setAttribute("font-size", "11");
+      txt.setAttribute("fill", "#7a6858");
+      txt.textContent = String(val);
+      svg.appendChild(txt);
+    }
+
+    // X軸ラベル（公開後経過時間）
+    for (let i = 0; i <= 4; i++) {
+      const hVal = Math.round((maxH * i) / 4);
+      const x = xOf(hVal);
+      const txt = document.createElementNS(svgNS, "text");
+      txt.setAttribute("x", String(x));
+      txt.setAttribute("y", String(H - 10));
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("font-size", "11");
+      txt.setAttribute("fill", "#7a6858");
+      txt.textContent = hVal >= 48 ? `${Math.round(hVal / 24)}日` : `${hVal}h`;
+      svg.appendChild(txt);
+    }
+
+    // 各動画の折れ線＆点
+    historyList.forEach((item, idx) => {
+      const pts = item.points || [];
+      if (pts.length === 0) return;
+      const color = colors[idx % colors.length];
+      const d = pts
+        .map((p, i) => `${i === 0 ? "M" : "L"}${xOf(Number(p.hours_since_publish || 0)).toFixed(1)},${yOf(Number(p.views || 0)).toFixed(1)}`)
+        .join(" ");
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", "2.6");
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(path);
+
+      pts.forEach((p) => {
+        const cx = xOf(Number(p.hours_since_publish || 0));
+        const cy = yOf(Number(p.views || 0));
+        const c = document.createElementNS(svgNS, "circle");
+        c.setAttribute("cx", cx.toFixed(1));
+        c.setAttribute("cy", cy.toFixed(1));
+        c.setAttribute("r", "3.8");
+        c.setAttribute("fill", color);
+        c.setAttribute("stroke", "#fff");
+        c.setAttribute("stroke-width", "1.5");
+        const titleNode = document.createElementNS(svgNS, "title");
+        titleNode.textContent = `${item.title}\n${p.ts}（公開後 ${formatElapsedHours(p.hours_since_publish)}）: ${p.views}回（+${p.delta_views ?? 0}）`;
+        c.appendChild(titleNode);
+        svg.appendChild(c);
       });
-      headerActions.appendChild(refreshBtn);
+    });
 
-      const triggerLink = createEl("a", "filter-pill", "⚡ 今すぐ再集計");
-      triggerLink.href = "https://github.com/resonancechiropractic-a11y/movie-project/actions/workflows/daily_publish.yml";
-      triggerLink.target = "_blank";
-      triggerLink.rel = "noopener noreferrer";
-      triggerLink.title = "GitHub Actions で YouTube / Instagram の最新データを今すぐ再集計します";
-      triggerLink.style.textDecoration = "none";
-      headerActions.appendChild(triggerLink);
+    wrap.appendChild(svg);
+    return wrap;
+  }
 
-      header.appendChild(headerActions);
-      panel.appendChild(header);
+  function renderSnsReport(rep, forceFresh = false) {
+    const sec = document.getElementById("sns-trend-section");
+    if (!sec || !rep) return;
+    sec.innerHTML = "";
 
-      const cs = rep.channel_stats || {};
-      const statsSummary = [];
-      if (cs.youtube_videos !== undefined) {
-        statsSummary.push(`YouTube 登録者 ${cs.youtube_subscribers ?? 0}人 / 総再生 ${cs.youtube_views ?? 0}回 / 動画 ${cs.youtube_videos}本`);
-      }
-      if (cs.ig_media !== undefined) {
-        statsSummary.push(`Instagram フォロワー ${cs.ig_followers ?? 0}人 / 投稿 ${cs.ig_media}件`);
-      }
-      if (statsSummary.length > 0) {
-        panel.appendChild(createEl("p", "project-item-sub", statsSummary.join("　｜　")));
-      }
+    const isLongMode = activeMainMode === "long";
+    const panel = createEl("div", "panel trend-panel");
+    const header = createEl("div", "panel-header trend-header");
+    const titleEl = createEl(
+      "h2",
+      "",
+      isLongMode
+        ? "📖 長尺動画（16:9）分析 ＆ 時間経過伸び率レポート"
+        : "📊 ショート・リール SNS分析レポート"
+    );
+    titleEl.id = "trend-heading";
+    header.appendChild(titleEl);
 
-      const buildVideoTable = (list, includeDuration) => {
-        const tblWrap = createEl("div", "trend-table-wrap");
-        const tbl = createEl("table", "trend-table");
-        const thead = createEl("thead");
-        const hr = createEl("tr");
-        const headers = includeDuration
-          ? ["公開", "媒体", "タイトル", "尺", "再生", "いいね", "コメント"]
-          : ["公開", "媒体", "タイトル", "再生", "いいね", "保存", "シェア", "コメント"];
-        headers.forEach((h) => hr.appendChild(createEl("th", "", h)));
-        thead.appendChild(hr);
-        tbl.appendChild(thead);
-        const tbody = createEl("tbody");
-        list.forEach((v) => {
-          const tr = createEl("tr");
-          tr.appendChild(createEl("td", "", v.published_at || "-"));
+    const headerActions = createEl("div", "");
+    headerActions.style.display = "flex";
+    headerActions.style.alignItems = "center";
+    headerActions.style.gap = "8px";
+    headerActions.style.flexWrap = "wrap";
+
+    headerActions.appendChild(createEl("span", "count-pill", `更新: ${rep.updated_at || "-"}`));
+
+    const refreshBtn = createEl(
+      "button",
+      "filter-pill",
+      forceFresh ? "✅ 最新データ取得済み" : "🔄 最新データに更新"
+    );
+    refreshBtn.type = "button";
+    refreshBtn.style.cursor = "pointer";
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "⏳ 更新中…";
+      await loadSnsReport(true);
+    });
+    headerActions.appendChild(refreshBtn);
+
+    const triggerLink = createEl("a", "filter-pill", "⚡ 今すぐ再集計");
+    triggerLink.href = "https://github.com/resonancechiropractic-a11y/movie-project/actions/workflows/daily_publish.yml";
+    triggerLink.target = "_blank";
+    triggerLink.rel = "noopener noreferrer";
+    triggerLink.title = "GitHub Actions で YouTube / Instagram の最新データを今すぐ再集計します";
+    triggerLink.style.textDecoration = "none";
+    headerActions.appendChild(triggerLink);
+
+    header.appendChild(headerActions);
+    panel.appendChild(header);
+
+    const cs = rep.channel_stats || {};
+    const statsSummary = [];
+    if (cs.youtube_videos !== undefined) {
+      statsSummary.push(`YouTube 登録者 ${cs.youtube_subscribers ?? 0}人 / 総再生 ${cs.youtube_views ?? 0}回 / 動画 ${cs.youtube_videos}本`);
+    }
+    if (!isLongMode && cs.ig_media !== undefined) {
+      statsSummary.push(`Instagram フォロワー ${cs.ig_followers ?? 0}人 / 投稿 ${cs.ig_media}件`);
+    }
+    if (statsSummary.length > 0) {
+      panel.appendChild(createEl("p", "project-item-sub", statsSummary.join("　｜　")));
+    }
+
+    const buildVideoTable = (list, includeDuration) => {
+      const tblWrap = createEl("div", "trend-table-wrap");
+      const tbl = createEl("table", "trend-table");
+      const thead = createEl("thead");
+      const hr = createEl("tr");
+      const headers = includeDuration
+        ? ["公開", "タイトル", "尺", "経過", "再生", "伸び率(回/時)", "いいね", "コメント"]
+        : ["公開", "媒体", "タイトル", "再生", "いいね", "保存", "シェア", "コメント"];
+      headers.forEach((h) => hr.appendChild(createEl("th", "", h)));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tbody = createEl("tbody");
+      list.forEach((v) => {
+        const tr = createEl("tr");
+        tr.appendChild(createEl("td", "", v.published_at || "-"));
+        if (!includeDuration) {
           tr.appendChild(createEl("td", "", v.platform || ""));
-          const titleTd = createEl("td");
-          if (v.url) {
-            const a = createEl("a", "trend-link", v.title || "");
-            a.href = v.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            titleTd.appendChild(a);
-          } else {
-            titleTd.textContent = v.title || "";
-          }
-          tr.appendChild(titleTd);
-          const nums = includeDuration
-            ? [v.duration || "-", v.views, v.likes, v.comments]
-            : [v.views, v.likes, v.saves, v.shares, v.comments];
-          nums.forEach((n) => {
-            tr.appendChild(createEl("td", "num", String(n ?? 0)));
-          });
-          tbody.appendChild(tr);
+        }
+        const titleTd = createEl("td");
+        if (v.url) {
+          const a = createEl("a", "trend-link", v.title || "");
+          a.href = v.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          titleTd.appendChild(a);
+        } else {
+          titleTd.textContent = v.title || "";
+        }
+        tr.appendChild(titleTd);
+        const nums = includeDuration
+          ? [
+              v.duration || "-",
+              v.hours_since_publish !== undefined ? formatElapsedHours(v.hours_since_publish) : "-",
+              v.views,
+              v.views_per_hour !== undefined ? `${v.views_per_hour}` : "-",
+              v.likes,
+              v.comments,
+            ]
+          : [v.views, v.likes, v.saves, v.shares, v.comments];
+        nums.forEach((n) => {
+          tr.appendChild(createEl("td", "num", String(n ?? 0)));
         });
-        tbl.appendChild(tbody);
-        tblWrap.appendChild(tbl);
-        return tblWrap;
-      };
+        tbody.appendChild(tr);
+      });
+      tbl.appendChild(tbody);
+      tblWrap.appendChild(tbl);
+      return tblWrap;
+    };
 
-      // 1-A. 長尺動画（16:9）の再生数セクション
+    if (isLongMode) {
+      // ===== 長尺専用レポート =====
       const longVideos = Array.isArray(rep.long_videos) ? rep.long_videos : [];
       if (longVideos.length > 0) {
-        panel.appendChild(createEl("h3", "", `📖 長尺動画の再生数（${longVideos.length}件）`));
+        panel.appendChild(createEl("h3", "", `📖 公開中の長尺動画（${longVideos.length}本）`));
         panel.appendChild(buildVideoTable(longVideos, true));
-      }
 
-      // 1-B. ショート・リール成績テーブル（ベスト5表示＋6位以降は折りたたみ）
+        // 時間経過ごとの伸び率サマリーカード＆推移グラフ
+        const histMap = rep.long_video_history || {};
+        const historyList = longVideos
+          .map((lv) => {
+            const vid = lv.video_id || (lv.url || "").split("v=").pop();
+            return histMap[vid] || {
+              video_id: vid,
+              title: lv.title,
+              url: lv.url,
+              published_at: lv.published_at,
+              points: [
+                { ts: lv.published_at || "-", hours_since_publish: 0, views: 0, delta_views: 0, interval_vph: 0 },
+                {
+                  ts: rep.updated_at || "-",
+                  hours_since_publish: lv.hours_since_publish || 1,
+                  views: lv.views || 0,
+                  delta_views: lv.views || 0,
+                  interval_vph: lv.views_per_hour || 0,
+                },
+              ],
+            };
+          });
+
+        panel.appendChild(createEl("h3", "", "📈 時間経過ごとの伸び率（公開後経過時間 × 再生数）"));
+
+        const cardGrid = createEl("div", "growth-card-grid");
+        longVideos.forEach((lv) => {
+          const card = createEl("div", "growth-card");
+          card.appendChild(createEl("p", "growth-card-title", lv.title || ""));
+          const kpi = createEl("div", "growth-kpi-row");
+          kpi.innerHTML =
+            `<span>現在 <strong class="growth-kpi-val">${lv.views ?? 0}</strong>回</span>` +
+            `<span>経過 <strong>${formatElapsedHours(lv.hours_since_publish)}</strong></span>` +
+            `<span>平均ペース <strong class="growth-kpi-val">${lv.views_per_hour ?? 0}</strong>回/時</span>` +
+            `<span>直近増分 <strong>+${lv.recent_delta_views ?? 0}回</strong></span>`;
+          card.appendChild(kpi);
+          cardGrid.appendChild(card);
+        });
+        panel.appendChild(cardGrid);
+
+        panel.appendChild(buildLongGrowthChart(historyList));
+
+        // 詳細な時間経過スナップショット履歴（折りたたみ）
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.className = "filter-pill";
+        summary.style.cursor = "pointer";
+        summary.style.display = "inline-block";
+        summary.textContent = "🕒 時間経過の計測ログを見る（毎日11:45・20:15に自動蓄積）";
+        details.appendChild(summary);
+
+        historyList.forEach((h) => {
+          const subTitle = createEl("p", "project-item-sub", `🎬 ${h.title}`);
+          subTitle.style.marginTop = "10px";
+          subTitle.style.fontWeight = "700";
+          details.appendChild(subTitle);
+          const wrap = createEl("div", "trend-table-wrap");
+          const tbl = createEl("table", "trend-table");
+          const thead = createEl("thead");
+          const hr = createEl("tr");
+          ["計測日時", "公開後経過", "再生数", "前回比増分", "区間ペース(回/時)"].forEach((c) => hr.appendChild(createEl("th", "", c)));
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+          const tbody = createEl("tbody");
+          (h.points || []).slice().reverse().forEach((pt) => {
+            const tr = createEl("tr");
+            tr.appendChild(createEl("td", "", pt.ts || "-"));
+            tr.appendChild(createEl("td", "num", formatElapsedHours(pt.hours_since_publish)));
+            tr.appendChild(createEl("td", "num", String(pt.views ?? 0)));
+            tr.appendChild(createEl("td", "num", `+${pt.delta_views ?? 0}`));
+            tr.appendChild(createEl("td", "num", String(pt.interval_vph ?? 0)));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          wrap.appendChild(tbl);
+          details.appendChild(wrap);
+        });
+        panel.appendChild(details);
+      } else {
+        panel.appendChild(createEl("p", "project-item-sub", "公開済みの長尺動画データはまだありません。"));
+      }
+    } else {
+      // ===== ショート・リール専用レポート =====
       const videos = Array.isArray(rep.videos) ? rep.videos : [];
-      const shortOrAll = longVideos.length > 0 ? videos.filter((v) => !v.is_long) : videos;
-      if (shortOrAll.length > 0) {
-        const topShorts = shortOrAll.slice(0, 5);
-        const restShorts = shortOrAll.slice(5);
-        panel.appendChild(createEl("h3", "", `📱 ショート・リール ベスト5（全${shortOrAll.length}件）`));
+      const shortVideos = videos.filter((v) => !v.is_long);
+      if (shortVideos.length > 0) {
+        const topShorts = shortVideos.slice(0, 5);
+        const restShorts = shortVideos.slice(5);
+        panel.appendChild(createEl("h3", "", `📱 ショート・リール ベスト5（全${shortVideos.length}件）`));
         panel.appendChild(buildVideoTable(topShorts, false));
         if (restShorts.length > 0) {
           const details = document.createElement("details");
@@ -1182,7 +1466,7 @@
         }
       }
 
-      // 1-C. Instagram インサイト分析（ジャンル別平均反応）
+      // Instagram インサイト分析（ジャンル別平均反応）
       const igSum = rep.ig_insights_summary || {};
       const genreBreakdown = igSum.genre_breakdown || {};
       const genreEntries = Object.entries(genreBreakdown);
@@ -1192,7 +1476,7 @@
           createEl(
             "h3",
             "",
-            `📸 Instagram ジャンル別分析（${hasPerm ? "詳細インサイト連携中" : "いいね・コメント集計中 / 再生・保存は要 instagram_manage_insights 権限"}）`
+            `📸 Instagram ジャンル別分析（${hasPerm ? "詳細インサイト連携中" : "いいね・コメント集計中"}）`
           )
         );
         const gWrap = createEl("div", "trend-table-wrap");
@@ -1223,7 +1507,7 @@
         panel.appendChild(gWrap);
       }
 
-      // 2. 傾向分析 ＆ 次回おすすめ企画
+      // 傾向分析 ＆ 次回おすすめ企画（自動設計された次回台本は削除）
       const grid = createEl("div", "trend-grid");
       const analysisCard = createEl("div", "trend-card");
       analysisCard.appendChild(createEl("h3", "", "🔍 上位動画の勝ちパターン分析"));
@@ -1238,30 +1522,14 @@
         ol.appendChild(createEl("li", "", idea));
       });
       ideasCard.appendChild(ol);
-
-      const plan = rep.selected_plan || {};
-      if (plan.title) {
-        const planBox = createEl("div", "trend-plan-box");
-        planBox.appendChild(createEl("h4", "", `🎬 自動設計された次回台本：${plan.title}`));
-        if (plan.summary) planBox.appendChild(createEl("p", "trend-plan-summary", plan.summary));
-        (plan.scenes || []).forEach((sc) => {
-          const item = createEl("div", "trend-scene-item");
-          item.appendChild(
-            createEl("strong", "", `シーン${sc.scene_no}（${sc.character} / 約${sc.duration_sec}秒）`)
-          );
-          item.appendChild(createEl("span", "", `：${sc.subtitle}`));
-          planBox.appendChild(item);
-        });
-        ideasCard.appendChild(planBox);
-      }
       grid.appendChild(ideasCard);
       panel.appendChild(grid);
-      sec.appendChild(panel);
-      sec.hidden = false;
-    } catch (_) {
-      // レポート未生成時は非表示のまま
     }
+
+    sec.appendChild(panel);
+    sec.hidden = false;
   }
 
+  setupMainModeTabs();
   init();
 })();
