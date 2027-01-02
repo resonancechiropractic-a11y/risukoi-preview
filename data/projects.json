@@ -70,6 +70,75 @@
       "memo": "English Dub+Sub Ep3: 34.80s / 14.90MB / diff=0.12s PASS."
     },
     {
+      "id": "risukoi-series01-ep04-en",
+      "title": "「【Japanese Anime Ep.4】Rainy Walk Home & a Missing Charm」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.4 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #4 EN (Rainy Walk Home & a Missing Charm・33.01s) v1",
+          "videoPath": "videos/risukoi-series01-ep04-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "The moment I got home and checked my bag... my 300-yen acorn charm was gone. 🌧️💔\nToo afraid to tell him, thinking it's 'just a 300-yen toy'...\n\nJapanese 3D Anime Romance Ep.4! 🇯🇵✨",
+        "comment": "Would you tell him right away if you lost a gift from him? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep4: 33.01s / 19.28MB / diff=0.13s PASS."
+    },
+    {
+      "id": "risukoi-series01-ep05-en",
+      "title": "「【Japanese Anime Ep.5】Unspoken Truth & a Midnight Search」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.5 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #5 EN (Unspoken Truth & a Midnight Search・37.24s) v1",
+          "videoPath": "videos/risukoi-series01-ep05-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "Late at night, I walked back alone with my phone flashlight to search for it... 🔦🌧️\nIt meant everything to me, yet I couldn't even tell Rick how I truly felt anymore.\n\nJapanese 3D Anime Romance Ep.5! 🇯🇵✨",
+        "comment": "Have you ever gone back in the middle of the night looking for something precious? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep5: 37.24s / 20.98MB / diff=0.14s PASS."
+    },
+    {
+      "id": "risukoi-series01-ep06-en",
+      "title": "「【Japanese Anime Ep.6】Late for Our Date & Covered in Mud」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.6 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #6 EN (Late for Our Date & Covered in Mud・30.40s) v1",
+          "videoPath": "videos/risukoi-series01-ep06-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "Way past our meeting time, Rick finally showed up—with muddy shoes, an empty coin pouch, and a dead phone. ☕💔\nWait... was he out messing around somewhere?!\n\nJapanese 3D Anime Romance Ep.6! 🇯🇵✨",
+        "comment": "What would you think if your partner showed up late covered in mud? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep6: 30.40s / 15.89MB / diff=0.15s PASS."
+    },
+    {
       "id": "risukoi-b06",
       "title": "「【NG vs OK #6】彼に『可愛いね』と褒められた時 ×否定する女 vs ○惚れ直させる女」",
       "pattern": "B_ng_ok",
