@@ -1,6 +1,75 @@
 {
   "projects": [
     {
+      "id": "risukoi-series01-ep01-en",
+      "title": "「【Japanese Anime Ep.1】A Stage for Two & a 300-Yen Gift」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.1 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #1 EN (A Stage for Two & a 300-Yen Gift・42.40s) v1",
+          "videoPath": "videos/risukoi-series01-ep01-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "He had only two people in the audience—still, his comedy was my favorite. 🐿️✨\nA 300-yen Gachapon acorn from my broke comedian boyfriend became my greatest treasure.\n\nWatch the full Japanese 3D Anime romance series! 🇯🇵🎬\n🌲Follow & tap the link in bio for more Risukoi stories!",
+        "comment": "Would you treasure a 300-yen Gachapon gift like Hannah? Tell us below! 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep1: 42.40s / 16.03MB / diff=0.11s PASS. JAPANESE ANIME badge + 300-yen Gachapon + © りす恋 / Risukoi (Japan)."
+    },
+    {
+      "id": "risukoi-series01-ep02-en",
+      "title": "「【Japanese Anime Ep.2】Late-Night Jokes & a Tiny Apartment」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.2 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #2 EN (Late-Night Jokes & a Tiny Apartment・43.21s) v1",
+          "videoPath": "videos/risukoi-series01-ep02-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "No money, tiny apartment—but he always made me laugh. 🐿️🌙\nI thought these quiet late nights with my 300-yen acorn charm would last forever...\n\nJapanese 3D Anime Romance Ep.2! 🇯🇵✨",
+        "comment": "Have you ever been happiest in a tiny room with the one you love? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Risukoi #CoupleGoals #Shorts"
+      },
+      "memo": "English Dub+Sub Ep2: 43.21s / 14.82MB / diff=0.11s PASS."
+    },
+    {
+      "id": "risukoi-series01-ep03-en",
+      "title": "「【Japanese Anime Ep.3】Praised by Friends, Hurt by Him」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.3 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #3 EN (Praised by Friends, Hurt by Him・34.80s) v1",
+          "videoPath": "videos/risukoi-series01-ep03-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "\"Wait, you still keep that Gachapon toy on your bag?\" 💔\nHe didn't mean to hurt me... yet it stung a little inside.\n\nJapanese 3D Anime Romance Ep.3! 🇯🇵🎬",
+        "comment": "Has a clueless comment from your partner ever stung like that? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep3: 34.80s / 14.90MB / diff=0.12s PASS."
+    },
+    {
       "id": "risukoi-b06",
       "title": "「【NG vs OK #6】彼に『可愛いね』と褒められた時 ×否定する女 vs ○惚れ直させる女」",
       "pattern": "B_ng_ok",
