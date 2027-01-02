@@ -1217,7 +1217,7 @@
         var tr = d.traffic || {}, sl = d.sales || {}, mb = d.members || {};
 
         document.getElementById('updatedAt').textContent = '最終取得：' + (d.updated_at || '-');
-        statusEl.textContent = '✅ リアルタイム同期完了（管理者アクセス＆ボット除外済み）';
+        statusEl.textContent = '✅ リアルタイム同期完了（JS実ブラウザ専用計測・管理者＆ボット完全除外）';
 
         document.getElementById('kpiToday').textContent = fmtNum(tr.today_pv) + ' PV';
         document.getElementById('kpiYesterday').textContent = '昨日：' + fmtNum(tr.yesterday_pv) + ' PV';
