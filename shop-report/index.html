@@ -719,6 +719,18 @@
       </section>
     </div>
 
+    <!-- Viewed & Wishlisted Product Rankings -->
+    <div class="two-col">
+      <section class="panel">
+        <h2>👀 よく見られている商品ランキング</h2>
+        <div id="viewedProductsWrap"><p class="empty">読み込み中...</p></div>
+      </section>
+      <section class="panel">
+        <h2>❤️ お気に入り登録ランキング</h2>
+        <div id="wishlistProductsWrap"><p class="empty">読み込み中...</p></div>
+      </section>
+    </div>
+
     <!-- Sold Products -->
     <section class="panel">
       <h2>🛍️ 売れた商品ランキング（累計）</h2>
@@ -1224,6 +1236,21 @@
 
         renderChart();
         renderInsights(tr, sl, mb);
+
+        // Viewed & Wishlisted products
+        var vProds = tr.top_viewed_products || [];
+        document.getElementById('viewedProductsWrap').innerHTML = vProds.length
+          ? '<table><thead><tr><th>商品名</th><th class="num">閲覧数</th></tr></thead><tbody>' +
+            vProds.map(function(p, i){ return '<tr><td><strong>' + (i + 1) + '. ' + esc(p.name) + '</strong></td><td class="num">' + fmtNum(p.pv) + ' PV</td></tr>'; }).join('') +
+            '</tbody></table>'
+          : '<p class="empty">まだ個別商品ページの閲覧データがありません。</p>';
+
+        var wProds = mb.top_wishlisted || [];
+        document.getElementById('wishlistProductsWrap').innerHTML = wProds.length
+          ? '<table><thead><tr><th>商品名</th><th class="num">お気に入り</th></tr></thead><tbody>' +
+            wProds.map(function(p, i){ return '<tr><td><strong>' + (i + 1) + '. ' + esc(p.name) + '</strong></td><td class="num"><strong>❤️ ' + fmtNum(p.count) + '人</strong></td></tr>'; }).join('') +
+            '</tbody></table>'
+          : '<p class="empty">まだ会員のお気に入り登録がありません（登録されると自動でランキングが表示されます）。</p>';
 
         // Sold products
         var prods = sl.top_products || [];
