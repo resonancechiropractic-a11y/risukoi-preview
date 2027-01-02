@@ -139,6 +139,98 @@
       "memo": "English Dub+Sub Ep6: 30.40s / 15.89MB / diff=0.15s PASS."
     },
     {
+      "id": "risukoi-series01-ep07-en",
+      "title": "「【Japanese Anime Ep.7】Chloe's Advice & Hannah's Choice」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.7 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #7 EN (Chloe's Advice & Hannah's Choice・32.63s) v1",
+          "videoPath": "videos/risukoi-series01-ep07-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "\"Dump that guy already!\" Chloe's words hit hard... ☕💔\nHeart pounding, Hannah finally sent Rick a message: \"We need to talk tonight.\"\n\nJapanese 3D Anime Romance Ep.7! 🇯🇵✨",
+        "comment": "Have you ever been ready to say goodbye before hearing the whole truth? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep7: 32.63s / 16.09MB / diff=0.13s PASS."
+    },
+    {
+      "id": "risukoi-series01-ep08-en",
+      "title": "「【Japanese Anime Ep.8】Night Park & a Surprise Capsule」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.8 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #8 EN (Night Park & a Surprise Capsule・29.55s) v1",
+          "videoPath": "videos/risukoi-series01-ep08-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "\"Wait, Hannah! Hold on—look at this!\" 🌙✨\nBefore she could say goodbye, Rick pulled out a familiar Gachapon capsule...\n\nJapanese 3D Anime Romance Ep.8! 🇯🇵🎬",
+        "comment": "Did you see that coming?! What happened behind his muddy shoes? 👇🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep8: 29.55s / 11.18MB / diff=0.11s PASS."
+    },
+    {
+      "id": "risukoi-series01-ep09-en",
+      "title": "「【Japanese Anime Ep.9】Until His Last Coin Ran Out」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Ep.9 - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn #9 EN (Until His Last Coin Ran Out・56.38s) v1",
+          "videoPath": "videos/risukoi-series01-ep09-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "Why he was late. Why his shoes were covered in mud. Why his coin pouch was empty... 🌧️🌰\nHe spun that Gachapon machine all morning down to his very last coin—just for her.\n\nJapanese 3D Anime Romance Ep.9! 🇯🇵💖",
+        "comment": "This reveal gets me every time... 😭🌰",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Shorts"
+      },
+      "memo": "English Dub+Sub Ep9: 56.38s / 29.02MB / diff=0.14s PASS."
+    },
+    {
+      "id": "risukoi-series01-ep10-en",
+      "title": "「【Japanese Anime Finale】A Day of Happy Memories」",
+      "pattern": "D_mini_drama",
+      "format": "short",
+      "genre": "Japanese 3D Anime Romance (Season 1 Finale - English)",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "試写確認中",
+      "variants": [
+        {
+          "label": "Acorn Finale EN (A Day of Happy Memories・25.28s) v1",
+          "videoPath": "videos/risukoi-series01-ep10-en.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "\"It wasn't lost... we just made an even happier memory!\" 🌰✨\nSeason 1 Finale of our 3D Japanese Anime Romance!\n\nThank you for watching all 10 episodes! 🇯🇵💖",
+        "comment": "Rate this 10-episode romance from 1 to 10! 👇🌰✨",
+        "hashtags": "#JapaneseAnime #3DAnime #AnimeRomance #Gachapon #Risukoi #Finale #Shorts"
+      },
+      "memo": "English Dub+Sub Ep10 Finale: 25.28s / 11.73MB / diff=0.14s PASS."
+    },
+    {
       "id": "risukoi-b06",
       "title": "「【NG vs OK #6】彼に『可愛いね』と褒められた時 ×否定する女 vs ○惚れ直させる女」",
       "pattern": "B_ng_ok",
