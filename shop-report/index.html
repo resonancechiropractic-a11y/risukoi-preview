@@ -112,7 +112,8 @@
       margin-bottom: 18px;
     }
     @media (max-width: 640px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi.kpi-span-mobile { grid-column: 1 / -1; }
     }
     .kpi {
       position: relative;
@@ -300,43 +301,52 @@
     .chart-bars {
       display: flex;
       align-items: flex-end;
-      gap: 6px;
-      height: 178px;
-      padding-top: 34px;
+      gap: 8px;
+      height: 188px;
+      padding-top: 38px;
       min-width: 100%;
     }
-    .chart-bars.wide {
-      min-width: 860px;
+    .chart-bars.days-14 {
+      min-width: 720px;
+      gap: 6px;
+    }
+    .chart-bars.days-30 {
+      min-width: 1500px;
+      gap: 5px;
     }
     .bar-col {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      min-width: 44px;
+      gap: 5px;
+      min-width: 46px;
     }
     .bar-num {
-      font-size: 0.68rem;
+      font-size: 0.76rem;
       color: var(--muted);
       white-space: nowrap;
-      line-height: 1.2;
+      line-height: 1.25;
       text-align: center;
     }
     .bar-num-uu {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--forest);
-      line-height: 1.15;
+      line-height: 1.2;
     }
     .bar-num-pv {
       display: block;
-      font-size: 0.64rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--gold);
-      line-height: 1.15;
+      line-height: 1.2;
     }
+    .chart-bars.days-14 .bar-num-uu,
+    .chart-bars.days-30 .bar-num-uu { font-size: 0.74rem; }
+    .chart-bars.days-14 .bar-num-pv,
+    .chart-bars.days-30 .bar-num-pv { font-size: 0.64rem; }
     .scale-note {
       font-size: 0.7rem;
       color: var(--muted);
@@ -522,11 +532,19 @@
     <div class="kpi-grid" id="kpiGrid">
       <button type="button" class="kpi active" data-metric="traffic_daily">
         <div class="kpi-head">
-          <div class="kpi-label">今日のアクセス</div>
+          <div class="kpi-label">今日のアクセス（PV）</div>
           <span class="kpi-chip">表示中</span>
         </div>
-        <div class="kpi-val forest" id="kpiToday">-</div>
+        <div class="kpi-val gold" id="kpiToday">-</div>
         <div class="kpi-sub" id="kpiYesterday">昨日：-</div>
+      </button>
+      <button type="button" class="kpi" data-metric="uu_daily">
+        <div class="kpi-head">
+          <div class="kpi-label">今日の訪問人数（UU）</div>
+          <span class="kpi-chip">📈 推移</span>
+        </div>
+        <div class="kpi-val forest" id="kpiTodayUu">-</div>
+        <div class="kpi-sub" id="kpiYesterdayUu">昨日：-</div>
       </button>
       <button type="button" class="kpi" data-metric="traffic_cum">
         <div class="kpi-head">
@@ -560,7 +578,7 @@
         <div class="kpi-val" id="kpiRev30">-</div>
         <div class="kpi-sub" id="kpiOrd30">30日注文数：- 件</div>
       </button>
-      <button type="button" class="kpi" data-metric="members">
+      <button type="button" class="kpi kpi-span-mobile" data-metric="members">
         <div class="kpi-head">
           <div class="kpi-label">無料会員登録数</div>
           <span class="kpi-chip">📈 推移</span>
@@ -582,7 +600,8 @@
           </div>
           <span class="ctrl-sep" id="trafficModeSep"></span>
           <div class="ctrl-group">
-            <button type="button" class="seg-btn active" data-days="14">14日間</button>
+            <button type="button" class="seg-btn active" data-days="5">5日間</button>
+            <button type="button" class="seg-btn" data-days="14">14日間</button>
             <button type="button" class="seg-btn" data-days="30">30日間</button>
           </div>
         </div>
@@ -642,7 +661,7 @@
 
     var lastData = null;
     var activeMetric = 'traffic_daily';
-    var activeDays = 14;
+    var activeDays = 5;
     var trafficMode = 'both';
 
     function fmtNum(n){ return Number(n || 0).toLocaleString('ja-JP'); }
@@ -700,18 +719,24 @@
       var scaleNoteEl = document.getElementById('chartScaleNote');
       var modeGroupEl = document.getElementById('trafficModeGroup');
       var modeSepEl = document.getElementById('trafficModeSep');
-      var isTrafficDaily = (activeMetric === 'traffic_daily');
+      var isTrafficDaily = (activeMetric === 'traffic_daily' || activeMetric === 'uu_daily');
       if (modeGroupEl) modeGroupEl.style.display = isTrafficDaily ? 'inline-flex' : 'none';
       if (modeSepEl) modeSepEl.style.display = isTrafficDaily ? 'inline-block' : 'none';
       if (scaleNoteEl) { scaleNoteEl.hidden = true; scaleNoteEl.textContent = ''; }
-      barsEl.className = 'chart-bars' + (activeDays > 14 ? ' wide' : '');
+      barsEl.className = 'chart-bars' + (activeDays >= 30 ? ' days-30' : (activeDays >= 14 ? ' days-14' : ''));
+      function scrollChartToLatest(){
+        var sc = barsEl.parentElement;
+        if (sc && sc.scrollWidth > sc.clientWidth) {
+          sc.scrollLeft = sc.scrollWidth;
+        }
+      }
 
       if (!rows.length) {
         barsEl.innerHTML = '<p class="empty">日別データがありません。</p>';
         return;
       }
 
-      if (activeMetric === 'traffic_daily') {
+      if (activeMetric === 'traffic_daily' || activeMetric === 'uu_daily') {
         var sumUu = rows.reduce(function(a,r){ return a + (r.uu||0); }, 0);
         var sumPv = rows.reduce(function(a,r){ return a + (r.pv||0); }, 0);
         var maxUu = Math.max(1, Math.max.apply(null, rows.map(function(r){ return r.uu || 0; })));
@@ -730,6 +755,7 @@
               '<span class="bar-date">' + esc(r.date) + '</span>' +
             '</div>';
           }).join('');
+          scrollChartToLatest();
           return;
         }
 
@@ -746,6 +772,7 @@
               '<span class="bar-date">' + esc(r.date) + '</span>' +
             '</div>';
           }).join('');
+          scrollChartToLatest();
           return;
         }
 
@@ -754,7 +781,7 @@
         sumEl.textContent = '期間合計：のべ ' + fmtNum(sumUu) + '人 ／ ' + fmtNum(sumPv) + ' PV';
         if (scaleNoteEl) {
           scaleNoteEl.hidden = false;
-          scaleNoteEl.textContent = '※ 緑の棒（訪問人数・○人）と金の棒（PV）はそれぞれ見やすい独立スケールで表示しています。上の「人数のみ」ボタンで人数だけの推移にも切り替えられます。';
+          scaleNoteEl.textContent = '※ 緑の棒（訪問人数・○人）と金の棒（PV）はそれぞれ見やすい独立スケールで表示しています。14日間・30日間は横スクロールできます。';
         }
         barsEl.innerHTML = rows.map(function(r){
           var u = r.uu || 0;
@@ -773,6 +800,7 @@
             '<span class="bar-date">' + esc(r.date) + '</span>' +
           '</div>';
         }).join('');
+        scrollChartToLatest();
         return;
       }
 
@@ -862,8 +890,21 @@
       }
     }
 
+    function updateTrafficModeButtons(){
+      document.querySelectorAll('.seg-btn[data-tmode]').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-tmode') === trafficMode);
+      });
+    }
+
     function selectMetric(metric, shouldScroll){
       activeMetric = metric;
+      if (metric === 'uu_daily') {
+        trafficMode = 'uu';
+        updateTrafficModeButtons();
+      } else if (metric === 'traffic_daily' && trafficMode === 'uu') {
+        trafficMode = 'both';
+        updateTrafficModeButtons();
+      }
       if (metric === 'sales_daily' && activeDays < 30) {
         activeDays = 30;
         updateDayButtons();
@@ -930,14 +971,12 @@
         document.getElementById('updatedAt').textContent = '最終取得：' + (d.updated_at || '-');
         statusEl.textContent = '✅ リアルタイム同期完了（管理者アクセス＆ボット除外済み）';
 
-        document.getElementById('kpiToday').innerHTML =
-          '<div class="kpi-split"><span class="kpi-uu-badge"><small>訪問人数</small>' + fmtNum(tr.today_uu) + '人</span>' +
-          '<span class="kpi-pv-inline">' + fmtNum(tr.today_pv) + ' PV</span></div>';
-        document.getElementById('kpiYesterday').textContent = '昨日：訪問 ' + fmtNum(tr.yesterday_uu) + '人 ／ ' + fmtNum(tr.yesterday_pv) + ' PV';
-        document.getElementById('kpiTotal').innerHTML =
-          '<div class="kpi-split"><span class="kpi-uu-badge"><small>のべ人数</small>' + fmtNum(tr.total_uu) + '人</span>' +
-          '<span class="kpi-pv-inline">' + fmtNum(tr.total_pv) + ' PV</span></div>';
-        document.getElementById('kpiLast7').textContent = '過去7日間：訪問 ' + fmtNum(tr.last7_uu) + '人 ／ ' + fmtNum(tr.last7_pv) + ' PV';
+        document.getElementById('kpiToday').textContent = fmtNum(tr.today_pv) + ' PV';
+        document.getElementById('kpiYesterday').textContent = '昨日：' + fmtNum(tr.yesterday_pv) + ' PV';
+        document.getElementById('kpiTodayUu').textContent = fmtNum(tr.today_uu) + '人';
+        document.getElementById('kpiYesterdayUu').textContent = '昨日：' + fmtNum(tr.yesterday_uu) + '人 ／ 累計 ' + fmtNum(tr.total_uu) + '人';
+        document.getElementById('kpiTotal').textContent = fmtNum(tr.total_pv) + ' PV';
+        document.getElementById('kpiLast7').textContent = '過去7日間：' + fmtNum(tr.last7_pv) + ' PV（' + fmtNum(tr.last7_uu) + '人）';
         document.getElementById('kpiDwell').textContent = fmtDwell(tr.avg_dwell_sec);
         document.getElementById('kpiDwellSamples').textContent = '計測サンプル：' + fmtNum(tr.dwell_samples) + ' 件';
         document.getElementById('kpiRevenue').textContent = fmtYen(sl.total_revenue);
