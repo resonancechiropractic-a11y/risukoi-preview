@@ -1,6 +1,72 @@
 {
   "projects": [
     {
+      "id": "risukoi-b06",
+      "title": "「【NG vs OK #6】彼に『可愛いね』と褒められた時 ×否定する女 vs ○惚れ直させる女」",
+      "pattern": "B_ng_ok",
+      "format": "short",
+      "genre": "恋愛心理・沼らせ",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "確認待ち",
+      "variants": [
+        {
+          "label": "1万再生仕様 v1（21.2秒・公式テラス席＆全員衣服・靴着用）",
+          "videoPath": "videos/risukoi-b06.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "彼に「可愛いね」と言われた時、つい否定してない？🐿️💕\n\n×NG：「いや私なんて全然…」と全力否定\n○OK：「えっ、もう一回言って？今の録音しとけばよかった♡」\n\nつい否定してた人はいいね♡＆保存して次から使ってみて♪\n🌲ハンナ・クロエ・エマのことをもっと知りたい方はプロフィールの「りす恋の森」へ♪",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛心理 #恋愛あるある #モテる女 #彼氏"
+      },
+      "memo": "B型新3本 #6（クロエ解説・1万再生ブラッシュアップ仕様）：21.21s / 7.94MB / diff=0.08s PASS。公式テラス席カフェ(bg_cafe_terrace_d02)＋全員上下服＆靴着用＋いいね＆保存CTA。"
+    },
+    {
+      "id": "risukoi-b05",
+      "title": "「【NG vs OK #5】彼が仕事で疲れてる時 ×正論女 vs ○癒やし沼らせ女」",
+      "pattern": "B_ng_ok",
+      "format": "short",
+      "genre": "恋愛心理・沼らせ",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "確認待ち",
+      "variants": [
+        {
+          "label": "1万再生仕様 v1（20.3秒・公式リビング＆全員衣服・靴着用）",
+          "videoPath": "videos/risukoi-b05.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "彼が仕事で疲れてる時、一生離れられなくなるひと言🐿️☕️\n\n×NG：「もっと要領よくやったら？」と正論アドバイス\n○OK：「今日も頑張ったね。喋らなくていいから隣にいていい？」\n\nこれ言われたら落ちる！人はいいね♡＆保存して見返してね♪\n🌲ハンナ・クロエ・エマのことをもっと知りたい方はプロフィールの「りす恋の森」へ♪",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛心理 #恋愛あるある #溺愛 #彼氏"
+      },
+      "memo": "B型新3本 #5（エマ解説・1万再生ブラッシュアップ仕様）：20.28s / 8.59MB / diff=0.13s PASS。公式シェアハウスリビング(bg_living_furniture)＋全員上下服＆靴着用＋いいね＆保存CTA。"
+    },
+    {
+      "id": "risukoi-b04",
+      "title": "「【NG vs OK #4】彼からLINEの返信が遅い時 ×追う女 vs ○沼らせる女」",
+      "pattern": "B_ng_ok",
+      "format": "short",
+      "genre": "恋愛心理・沼らせ",
+      "aspectRatio": "9:16",
+      "updatedAt": "2027-01-02",
+      "status": "確認待ち",
+      "variants": [
+        {
+          "label": "1万再生仕様 v1（17.8秒超高速・公式森のカフェ＆全員衣服・靴着用）",
+          "videoPath": "videos/risukoi-b04.mp4?v=1",
+          "recommended": true
+        }
+      ],
+      "sns": {
+        "caption": "彼からLINEの返信が遅い時、沼らせるひと言🐿️📱\n\n×NG：「なんで返事くれないの？」と追いLINE\n○OK：「お疲れさま♪ 返信は明日でいいからちゃんと寝てね」\n\n使えそうと思ったらいいね♡＆保存して見返してね♪\n🌲ハンナ・クロエ・エマのことをもっと知りたい方はプロフィールの「りす恋の森」へ♪",
+        "hashtags": "#りす恋 #ショートアニメ #恋愛心理 #恋愛あるある #LINE術 #彼氏"
+      },
+      "memo": "B型新3本 #4（ハンナ解説・1万再生ブラッシュアップ仕様）：17.76s / 5.76MB / diff=0.13s PASS。公式森のカフェ(bg_cafe_tree)＋全員上下服＆靴着用＋いいね＆保存CTA。"
+    },
+    {
       "id": "risukoi-series01-ep09",
       "title": "「【思い出のどんぐり #9】小銭が尽きるまで回した男」",
       "pattern": "D_mini_drama",
